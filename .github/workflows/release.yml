@@ -45,7 +45,7 @@ jobs:
       fail-fast: false              # one Mac failing does not cancel the other
       matrix:
         include:
-          - runner: macos-14          # Apple Silicon (M1, M2, M3...); built on 14 so it also runs on macOS 14
+          - runner: macos-15          # Apple Silicon (M1, M2, M3...)
             arch: AppleSilicon
           - runner: macos-15-intel    # Intel Macs (last Intel runner on GitHub, available until August 2027)
             arch: Intel
