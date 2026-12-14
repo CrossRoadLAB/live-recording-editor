@@ -1,0 +1,427 @@
+0|Technisches Datenblatt: Kompressor auf dieser Stimme immer vorgesehen.
+1|Für dieses Instrument nicht vorgesehen.
+2|Gleichmäßige Dynamik (LRA {v1:.1f} dB).
+3|Große Dynamik: LRA {v1:.1f} dB > {limit:.0f} dB.
+4|Sehr hohe Spitzen im Verhältnis zum Mittelwert (Crest {v1:.1f} dB).
+5|Export abgeschlossen
+6|Für MP3 wird das Paket 'lameenc' (pip install lameenc) oder ffmpeg benötigt.
+7|Exportiere {label}
+8|Resampling {v1} {sr} -> {target_sr} Hz
+9|Analyse abgeschlossen
+10|Automatischer Mix abgeschlossen
+11|Kompressoren
+12|Messe Mix-Spitzenpegel
+13|Analysiere {v1}
+14|Master-Export abgeschlossen
+15|{label}: Loudness-Kalibrierung
+16|{label}: fertig
+17|EQ über ±{GEQ_WARN:.0f} dB bei {v3} Hz: besser im Mix korrigieren.
+18|Mix zu heiß: Spitze {pk:.1f} dBFS (nötig -6/-3). Senke den MASTER des Mix.
+19|Geringe Stereokorrelation ({v1:+.2f}): Mono-Wiedergabe prüfen.
+20|Stereokorrelation {v1:+.2f} (ok zwischen +0,5 und +1).
+21|Limiter: {gr:.1f} dB Reduktion in vollen Passagen (>5 dB). Senke das LUFS-Ziel.
+22|Limiter: {gr:.1f} dB Reduktion in vollen Passagen (ideal 2-4 dB).
+23|Mix sehr leise: Spitze {pk:.1f} dBFS.
+24|Headroom des Mix: Spitze {pk:.1f} dBFS.
+25|Resampling {out_sr} Hz {f:.0%}
+26| (Durchgang {v1})
+27|Audio (*.wav *.flac *.aif *.aiff *.ogg *.mp3);;Alle Dateien (*)
+28|Live Recording Editor Projekt (*.lrep)
+29|SPUR
+30|Spurname
+31|Dupliziert den Bass in eine verzerrte Spur (HPF 300 Hz + Overdrive) zum Untermischen
+32|ENTFERNEN
+33|Datenblatt-EQ
+34|GRAFIK-EQ ZURÜCKSETZEN
+35|KOMPRESSOR
+36|AKTIV
+37|SCHWELLE
+38|AUS DER ANALYSE VORSCHLAGEN
+39|PEGEL / STEREO
+40|Exportieren
+41|Einzelne gemischte Spur (Stereo)
+42|Einzelspuren (bearbeitet, mit Panorama und Master)
+43|FORMAT
+44|ORDNER
+45|NAME
+46|16 Bit und MP3 mit TPDF-Dither. Die Einzelspuren addiert ergeben den Mix.
+47|EXPORTIEREN
+48|ABBRECHEN
+49|Exportordner
+50|KEINE SPUREN\n\nDATEI > Spuren hinzufügen (Ctrl+I) oder WAV / FLAC / AIFF Dateien hierher ziehen
+51|Bereit.
+52|DATEI  ▾
+53|Spuren und Projekte
+54|SPUREN HINZUFÜGEN
+55|NEUES PROJEKT
+56|PROJEKT ÖFFNEN
+57|LETZTE PROJEKTE
+58|SPEICHERN
+59|SPEICHERN UNTER
+60|BEENDEN
+61|1 ANALYSIEREN
+62|Pegel, Loudness, Dynamik und Kompressionsbedarf
+63|2 NORMALISIEREN
+64|Bringt die Spitze jeder Spur auf das Ziel
+65|3 AUTO-MIX
+66|Wendet das Datenblatt an: Lautstärken, Panorama, EQ, Kompressoren und Master
+67|Mastering der gemischten Spur und Export für Streaming
+68|WAV / FLAC / MP3, Mix oder Einzelspuren
+69|GITARREN
+70|Gitarren-Panorama: Hard Panning oder Club-Panorama
+71|ROBUSTE SPITZE
+72|ECHTE SPITZE
+73|Robust: ignoriert vereinzelte Klicks/Schläge, typisch für Live-Aufnahmen
+74|Ziel der Normalisierung
+75|Wiedergabe / Pause (Leertaste)
+76|Stopp (Pos1)
+77|Master-Gain (Doppelklick = 0 dB)
+78|Spitze --
+79|Spuren hinzufügen
+80|Lade Spuren...
+81|Spur BASS DRIVE erstellt: HPF 300 Hz + Overdrive, leiser als der saubere Bass.
+82|Analyse...
+83|Automatischer Mix...
+84|Export...
+85|Bereite den Mix für das Mastering vor...
+86|Aktuelles Projekt schließen und ein neues beginnen?\n\nNicht gespeicherte Änderungen gehen verloren.
+87|Neues Projekt.
+88|Wähle eine Spur im Mixer.
+89|nicht analysiert
+90|Führe ANALYSIEREN für die Empfehlung aus.
+91|Führe zuerst ANALYSIEREN aus.
+92|Wähle mindestens einen der beiden Modi.
+93|Mixer: Fader, Panorama, EQ, Kompressoren  [F1]
+94|Editor: Spuren untereinander, Schnitte, Ausrichtung  [F2]
+95|Der Schnitt hat sich geändert: Drücke MIX AKTUALISIEREN, um ihn ins Mastering zu übernehmen.
+96|Projekt speichern
+97|KEINE PROJEKTE
+98|Projekt öffnen
+99|Tag   {v1}
+100|DATENBLATT-EQ: {v1}
+101|Datenblatt: Pan {v1:+d}, Meter {lo} / {hi} dB.\n{v7}
+102|Spur „{v1}" aus dem Projekt entfernen?\n\nDie originale Audiodatei wird nicht verändert.
+103|Analyse abgebrochen.
+104|Spuren normalisiert auf {v1:.1f} dBFS ({v3}).
+105|Automatischer Mix unterbrochen.
+106|Export abgebrochen.
+107|Mastering abgebrochen.
+108|Projekt gespeichert: {path}
+109|Dateien nicht gefunden:\n
+110|{f} Hz (Doppelklick = 0)
+111|Spitze     {v1:7.2f} dBFS
+112|rob. Sp.   {v1:7.2f} dBFS
+113|Loudness   {v1:7.2f} LUFS
+114|Crest      {v1:7.2f} dB
+115|Rauschen   {v1:7.2f} dBFS
+116|Aktivität  {v1:6.1f} %
+117|Wiedergabe nicht verfügbar (PortAudio): {v1}
+118|Fehler: {err}
+119|{v0} Spuren geladen @ {v2} Hz.
+120|{label}.  Projektlänge {v2}
+121|Analyse abgeschlossen. Kompressor empfohlen für: {v1}.
+122|{v0}   Spitze {pk:.1f} dBFS
+123|{v1} Dateien exportiert nach {out_dir}
+124|Mix bereit für das Mastering: {v1:.1f} LUFS, Spitze {v3:.1f} dBFS.
+125|Spitze {v1:6.1f} dBFS
+126|! {v1} Clippings in der Quelldatei
+127|! DC-Offset {v1:.3f}
+128|Automatischer Mix angewendet. Master {v1:+.1f} dB (Spitze bei {v3:.1f} dBFS).
+129|ACHTUNG Clipping: {n} ({c} Samples) - Master absenken
+130|Erstelle und analysiere die gemischte Spur
+131|Ungültiges Projekt: {e}
+132|Wiedergabe nicht verfügbar: {v1}
+133|Lade und analysiere {v1} Spuren
+134|Kanal ziehen, um ihn zu verschieben
+135|Instrument-Tag (bestimmt die Vorlage)
+136|Panorama (Doppelklick = Mitte)
+137|Lautstärke (Doppelklick = 0 dB)
+138|Audiodateien hierher ziehen
+139|Nach links verschieben
+140|Nach rechts verschieben
+141|Spur entfernen
+142|Nicht normalisiert
+143|Führe die Analyse für die Empfehlung aus
+144|Normalisierung: {v1:+.2f} dB
+145|Automatische Ausrichtung
+146|ANWENDEN
+147|AUSWAHL
+148|Bereich auswählen (über die Spuren ziehen)
+149|VERSCHIEBEN
+150|Eine Spur zeitlich verschieben (manuelle Ausrichtung)
+151|LÖSCHEN
+152|Löscht die Auswahl und schließt die Lücke  [Entf]
+153|STILLE
+154|Ersetzt die Auswahl durch Stille  [Ctrl+L]
+155|ZUSCHNEIDEN
+156|Behält nur die Auswahl  [Ctrl+T]
+157|Rückgängig  [Ctrl+Z]
+158|WIEDERHOLEN
+159|Wiederholen  [Ctrl+Y]
+160|AUTO-AUSRICHTEN
+161|Richtet die Spuren an der ausgewählten Spur aus (Kreuzkorrelation)
+162|Herauszoomen  [Ctrl+3]  (Strg+Mausrad)
+163|Hineinzoomen  [Ctrl+1]  (Strg+Mausrad)
+164|Auf Auswahl zoomen  [Ctrl+E]
+165|ALLES
+166|Alles anzeigen  [Ctrl+F]
+167|Niedrigere Spuren
+168|Höhere Spuren
+169|AUF ALLE SPUREN
+170|Änderungen gelten für alle Spuren (Synchronität bleibt). Deaktivieren, um nur die ausgewählten Spuren zu bearbeiten.
+171|NORMALISIERTE WELLE
+172|Zeigt jede Wellenform in voller Höhe (nur Anzeige)
+173|ziehen = auswählen · Umschalt+Klick = erweitern · Doppelklick auf Name = umbenennen · Strg+Mausrad = Zoom · Umschalt+Mausrad = scrollen
+174|Stille
+175|Zuschneiden
+176|VERZÖGERUNG
+177|ZUVERLÄSSIGKEIT
+178|Nichts rückgängig zu machen
+179|Nichts zu wiederholen
+180|Keine Spur ausgewählt.
+181|{v0} SPUREN
+182|Referenz: {v1}.  Verschiebungen über 20 ms mit guter Zuverlässigkeit sind ausgewählt: Es sind Aufnahmen, die zu unterschiedlichen Zeiten gestartet wurden. Unter 20 ms ist es fast immer die akustische Verzögerung zwischen Mikrofonen (Teil des Klangs): nicht auswählen.
+183|Lösche {v1}
+184|Verschiebe {ms:+.0f} ms
+185|Umbenennen {v1}
+186|Ausrichtung abgebrochen.
+187|Keine Verschiebung angewendet.
+188|Automatische Ausrichtung (Referenz: {v1})...
+189|AUSWAHL  {v1}  ->  {v3}   DAUER {v5}
+190|CURSOR  {v1}
+191|Rückgängig: {v1}  [Ctrl+Z]
+192|Wiederholen: {v1}  [Ctrl+Y]
+193|Rückgängig gemacht: {label}
+194|Wiederholt: {label}
+195|{v1} Spuren an {v3} ausgerichtet.
+196|Ausrichtung an {v1}
+197|Master exportieren
+198|ZIELE
+199|Plattformen senken Titel, die lauter als ihre Referenz sind, ohne ihre Dichte zu verändern.
+200|DATEI
+201|150 ms saubere Stille am Anfang (QC-Checkliste)
+202|Ordner
+203|Live Recording Editor - Mastering
+204|MIX AKTUALISIEREN
+205|Erstellt die gemischte Spur mit den aktuellen Mixer-Einstellungen neu
+206|Lade einen kommerziellen Titel desselben Genres: Er wird zur Zielkurve des automatischen EQ
+207|Stellt die ganze Kette nach dem Leitfaden ein und erreicht das LUFS-Ziel
+208|MASTER EXPORTIEREN
+209|Streaming, Download, CD, Vinyl, MP3
+210|B · MASTER
+211|A/B: vergleicht den Original-Mix und den Master bei gleicher wahrgenommener Lautheit
+212|1 REINIGUNG  ·  2 STEREO
+213|Eingangsverstärkung der Kette
+214|HOCHPASSFILTER 12 dB/Okt
+215|Entfernt Subsonic-Energie, die den Limiter sättigt (25-30 Hz)
+216|MONO-BÄSSE (HPF auf Side)
+217|UNTER
+218|Bassdrum und Bass in der Mitte: 100-120 Hz (Vinyl 150 Hz)
+219|Stereobreite (Side-Kanal)
+220|Achte darauf, dass sie zwischen +0,5 und +1 bleibt: in Mono dürfen Stimme und Snare nicht leiser werden.
+221|GRAFIK-EQ
+222|Korrektur zur Zielkurve (oder Referenz), max. ±2 dB
+223|Mastering: Korrekturen von 0,5-2 dB. Über ±3 dB (orange) besser im Mix korrigieren.
+224|3 GLUE  ·  4 SÄTTIGUNG
+225|BUS-KOMPRESSOR
+226|Für 1-2 dB Reduktion in den vollsten Passagen einstellen
+227|20-30 ms: lässt den Anschlag von Bassdrum und Snare durch
+228|SÄTTIG.
+229|Ein Hauch Bandsättigung: Dichte und weichere Transienten
+230|SOFT CLIP vor dem Limiter
+231|Glättet vereinzelte Snare-Spitzen um 1-1,5 dB: Der Limiter arbeitet weniger
+232|5 LIMITER  ·  LOUDNESS
+233|Genre-Preset: stellt die ganze Kette ein (EQ und Schwelle aus deinem Mix berechnet)
+234|AUTOMATISCHE VERSTÄRKUNG zum Ziel
+235|EINGANG
+236|Eingangsdruck in den Limiter
+237|STEREO-MIX
+238|Auto Master...
+239|Automatischer EQ angewendet (60 % der Differenz, max. ±2 dB).
+240|Referenzspur
+241|Analysiere Referenz...
+242|Exportiere Master...
+243|Checkliste: Höre die finale Datei auf Monitoren, Kopfhörern, Smartphone und Autoradio;
+244|prüfe Anfang und Ende, Klicks oder Verzerrungen und LUFS-Konsistenz mit den anderen Titeln.
+245|Master exportiert
+246|Wähle mindestens ein Ziel.
+247|KORRELATION
+248|IM STREAMING
+249|A · MIX (LEVEL MATCH)
+250|SO KLINGT ES IM STREAMING  (Master bei {v1:.1f} LUFS)
+251|INTEGRIERT
+252|MASTER-SCHÄTZUNG
+253|MIX  {v1}   {v3} Hz   Spitze {v5:.1f} dBFS   {v7:.1f} LUFS   LRA {v9:.1f}
+254|ZIEL: {v1}
+255|Preset {v1}: Ziel {v3:.0f} LUFS, Glue {v5}:1, EQ zur Genre-Kurve.
+256|Master exportiert nach {out_dir}
+257|{f} Hz{v2}  Doppelklick = 0
+258|Auto Master: Loudness-Kalibrierung
+259|Auto Master: {v1:.1f} LUFS, Limiter {v3:.1f} dB in vollen Passagen.
+260|Aktuelle Referenz: {v1}\n\nEntfernen?
+261|Referenz {v1}: {v3:.1f} LUFS, Spitze {v5:.1f} dBFS. Drücke AUTO EQ oder AUTO MASTER, um sie als Zielkurve zu verwenden.
+262|{v0}\n   {v2}  {v4} Hz   LUFS {v6:.1f} [{v8}]   TP {v10:.1f} dBTP [{v12}]   Anfang {v14:.0f} ms [{v16}]   LRA {v18:.1f}
+263|Analysiere Referenz
+264|Solide Bässe, Dröhnen entfernen.
+265|Unter 80-100 Hz absenken; muss sich im Mix durchsetzen.
+266|Overhead L
+267|Unter 200-300 Hz absenken; Luft und Raum.
+268|Overhead R
+269|Overheads (Stereo)
+270|Stereodatei: Öffnung 100 % L / 100 % R.
+271|Tom R
+272|Matschige Mitten entfernen (300-400 Hz).
+273|Bass
+274|<40-50 Hz absenken; 200-250 Hz ausdünnen; 800 Hz-1.5 kHz anheben.
+275|Bass Drive (Bi-Amp)
+276|Verzerrte Kopie des Basses, unter dem sauberen.
+277|Leadgitarre
+278|Unter 80-100 Hz absenken, um Platz für die Bassdrum zu lassen.
+279|Gitarre 2
+280|Unter 80-100 Hz absenken; +2-3 dB bei Soli.
+281|Keyboard
+282|<120-150 Hz absenken; 1-2.5 kHz ausdünnen. Stereo auf 50 % verengt.
+283|Leadgesang
+284|<100 Hz absenken + Kompressor für gleichmäßigen Pegel.
+285|Backing Vocal 1
+286|<120-150 Hz absenken; 1-2.5 kHz ausdünnen; Kompressor.
+287|Backing Vocal 2
+288|Andere
+289|Keine Standardbearbeitung.
+290|Dicht und kompakt, druckvolles Schlagzeug. Das Datenblatt des Leitfadens.
+291|Sehr dicht: ausgedünnte Mitten, Bassdrum und Präsenz vorne, Bässe eng in Mono.
+292|Roh und direkt: mehr Sättigung, Mitten nach vorne.
+293|Stimme vorne, brillante Höhen und Luft, saubere untere Mitten.
+294|Kompakt, aber mit etwas dynamischem Atem.
+295|Sub und Bässe im Vordergrund, strikt in Mono.
+296|Elektronik / EDM
+297|Laut und breit, schnelle Attacks, Mono-Bässe.
+298|Warmer, runder Bass, weiche Mitten.
+299|Dynamisch und natürlich, leichter Limiter.
+300|Akustik / Folk
+301|Dynamisch (-14/-12 LUFS laut Leitfaden), wenig Kompression.
+302|Klassik / Orchester
+303|Maximale Dynamik: Der Limiter greift nur bei Spitzen ein.
+304|Natürliches Live
+305|Konzert: bewahrt die Energie des Saals, ohne sie zu quetschen.
+306|Bandcamp und digitale Stores (24 Bit + 16 Bit mit Dither)
+307|Red Book: WAV 16 Bit / 44,1 kHz, TPDF-Dither, -0,3 dBTP
+308|VINYL
+309|Eigener Master bei -12 LUFS, Mono-Bässe unter 150 Hz
+310|Vorschau für Social Media, Veranstalter, Clubs
+311|Einstellungen
+312|Version {v}
+313|Open-Source-Software
+314|SPRACHE
+315|JETZT NEU STARTEN
+316|Die neue Sprache wird beim Neustart des Programms übernommen.
+317|LIZENZ
+318|SCHLIESSEN
+319|Neu starten
+320|Projekt vor dem Neustart speichern?
+321|EINSTELLUNGEN
+322|Kick (Bassdrum)
+323|Snare
+324|Kurve {g}
+325|keine Spur
+326|robuste Spitze
+327|echte Spitze
+328|Gewählte Sprache sofort anwenden
+329|Die Sprache wechselt sofort, ohne Neustart: Projekt und Wiedergabe bleiben unverändert.
+330|Warte, bis der laufende Vorgang abgeschlossen ist.
+331|Sprache geändert.
+
+332|Mastering der gemischten Spur und Export für Streaming  [F3]
+
+333|TEILEN
+334|Teilt die Spuren am Cursor (oder an den Auswahlgrenzen) in einzelne Clips, die mit VERSCHIEBEN bewegt werden können  [Ctrl+B]
+335|Setze den Cursor (Klick auf die Spur) an die Stelle, an der geteilt werden soll.
+336|Teilen
+337|Spuren geteilt. Mit VERSCHIEBEN ziehst du einen einzelnen Clip; Doppelklick wählt ihn aus.
+338|Clip verschieben {ms:+.0f} ms
+339|Eine Spur oder einen mit TEILEN erstellten Clip zeitlich verschieben (manuelle Ausrichtung)
+340|Diesen Eingang aufnehmen
+341|Stereopaar mit dem nächsten Eingang: eine einzige Stereodatei (Keyboards, Overheads...)
+342|AUFNAHME
+343|● REC
+344|Aufnahme der scharfgeschalteten Eingänge starten
+345|■ STOP
+346|Spuren bei STOP ins Projekt laden
+347|GERÄTE ERKENNEN
+348|Audio-Interfaces und Mischpulte erneut suchen (nach dem Anschließen oder Einschalten)
+349|QUALITÄT
+350|WAV (empfohlen)
+351|FLAC (weniger Platz)
+352|ZIEL
+353|Name des Aufnahmeordners (Datum und Uhrzeit automatisch vorgeschlagen)
+354|EINGÄNGE
+355|ALLE SCHARF
+356|KEINE
+357|CLIP ZURÜCKSETZEN
+358|Kein Eingabegerät gefunden. Audio-Interface oder Mischpult (USB) anschließen und GERÄTE ERKENNEN drücken.
+359|IN
+360|INSTRUMENT
+361|PEGEL
+362|Aufnahmeordner
+363|TREIBER
+364|SAMPLERATE
+365|AUFLÖSUNG
+366|SESSION
+367|keine Eingänge
+368|Mindestens einen Eingang scharfschalten (Kästchen links der Nummer).
+369|{t} auf {n} Dateien in {folder} aufgenommen
+370|● AUFNAHME
+371|Wohin sollen die aufgenommenen Spuren geladen werden?
+372|ZUM PROJEKT HINZUFÜGEN
+373|NICHT LADEN
+374|Keine ASIO-Treiber gefunden: ASIO-Treiber des Mischpults/Interfaces (z. B. Soundcraft USB Audio ASIO) oder ASIO4ALL installieren, dann GERÄTE ERKENNEN drücken.
+375|{f} Dateien  ·  {n} Eingänge scharf
+376|Aufnahme läuft: {n} Dateien in {folder}
+377|{size} geschrieben  ·  {n} Dateien
+378|die Festplatte kommt nicht hinterher
+379|Eingang aktiv: die Meter zeigen die Pegel. Kanäle scharfschalten und REC drücken.
+380|Kein Gerät: {v}
+381|{n} Eingänge  ·  Treiber {api}
+382|Freier Speicher {free}  ·  {rate}/min  ·  reicht für ~{time}
+383|Freier Speicher {free}
+384|ACHTUNG: {n} Audio-Aussetzer (Puffer)
+385|Eingang nicht verfügbar: {e}
+386|Aussetzer: {n}
+387|Mehrspuraufnahme von Audio-Interface oder Mischpult  [F4]
+388|Aufnahme läuft. Stoppen, Dateien speichern und beenden?
+389|AUDIO
+390|ASIO-Treiber verwenden (Mischpulte und Mehrspur-Interfaces, ASIO4ALL)
+391|Wirksam beim nächsten Start. Nur deaktivieren, wenn ein ASIO-Treiber Probleme macht.
+392|WELLENFORM
+393|RÜCKGÄNGIG
+394|Generischer ASIO-Treiber: solange er geöffnet ist, kann Windows die Soundkarte nicht nutzen (Kopfhörer und Lautsprecher des PCs bleiben stumm). Die Meter starten erst mit REC.
+395|Kein ASIO-Treiber eines Mischpults oder Interfaces. Um alle Kanäle eines Mischpults aufzunehmen, dessen ASIO-Treiber installieren (z. B. Soundcraft, Behringer X-USB) und die App neu starten.
+396|ASIO4ALL und Realtek ASIO belegen die Soundkarte des PCs exklusiv: solange die App offen ist, können Kopfhörer und Lautsprecher stumm bleiben.
+397|Wirksam beim nächsten Start.
+398|ASIO: nur Treiber von Mischpulten und Interfaces (empfohlen)
+399|ASIO: alle, auch ASIO4ALL und Realtek ASIO
+400|ASIO: aus
+401|ANDERE
+402|CHOR 1
+403|CHOR 2
+404|Leitfaden: ratio {r0:g}-{r1:g}:1 · attack {a0:g}-{a1:g} ms · release {l0:g}-{l1:g} ms · Reduktion {g0:g}-{g1:g} dB
+405|Kehrt die Polarität um (Phase 180°): für Mikrofone, die sich auslöschen, z. B. Snare unten
+406|Phasenausrichtung
+407|VERSATZ
+408|POLARITÄT
+409|KORRELATION JETZT
+410|DANACH
+411|Korrelation: +1 = gleiches Signal, 0 = kein Zusammenhang, negative Werte = sie löschen sich aus. Die Polarität lässt sich auch von Hand mit der Taste Ø ändern.
+412|IN PHASE
+413|Richtet Mikrofone derselben Quelle in Phase aus (Schlagzeug mit den Overheads, Snare oben/unten, Bass DI/Amp): kleine Verzögerungen und Polarität. Referenz: Overheads oder ausgewählte Spur
+414|keiner
+415|In Phase
+416|Referenz: {v1}. Für jedes Mikrofon derselben Quelle werden innerhalb von +/-20 ms der Versatz und die Polarität gesucht, mit denen es am besten summiert. Vorgeschlagene Korrekturen sind ausgewählt; Spuren anderer Instrumente bleiben meist unverändert.
+417|UMKEHREN
+418|Phasenausrichtung abgebrochen.
+419|Keine Korrektur angewendet.
+420|Phasenausrichtung (Referenz: {v1})...
+421|In Phase mit {v1}: {n} Spuren korrigiert ({f} mit umgekehrter Polarität).
+422|{ms:.2f} ms verzögern
+423|{ms:.2f} ms vorziehen
+424|Phase gegenüber {v1}

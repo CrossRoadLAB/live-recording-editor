@@ -1,0 +1,427 @@
+0|Fiche technique : compresseur toujours prévu sur cette voix.
+1|Non prévu pour cet instrument.
+2|Dynamique régulière (LRA {v1:.1f} dB).
+3|Dynamique large : LRA {v1:.1f} dB > {limit:.0f} dB.
+4|Crêtes très élevées par rapport à la moyenne (crest {v1:.1f} dB).
+5|Export terminé
+6|Le MP3 nécessite le paquet 'lameenc' (pip install lameenc) ou ffmpeg.
+7|Export de {label}
+8|Rééchantillonnage {v1} {sr} -> {target_sr} Hz
+9|Analyse terminée
+10|Mixage automatique terminé
+11|Compresseurs
+12|Mesure du pic du mix
+13|Analyse de {v1}
+14|Export du master terminé
+15|{label} : calibrage du loudness
+16|{label} : terminé
+17|EQ au-delà de ±{GEQ_WARN:.0f} dB à {v3} Hz : mieux vaut corriger dans le mix.
+18|Mix trop chaud : pic {pk:.1f} dBFS (il faut -6/-3). Baissez le MASTER du mix.
+19|Corrélation stéréo faible ({v1:+.2f}) : vérifiez l'écoute en mono.
+20|Corrélation stéréo {v1:+.2f} (ok entre +0,5 et +1).
+21|Limiteur : {gr:.1f} dB de réduction dans les passages pleins (>5 dB). Baissez la cible LUFS.
+22|Limiteur : {gr:.1f} dB de réduction dans les passages pleins (idéal 2-4 dB).
+23|Mix très bas : pic {pk:.1f} dBFS.
+24|Headroom du mix : pic {pk:.1f} dBFS.
+25|Rééchantillonnage {out_sr} Hz {f:.0%}
+26| (passe {v1})
+27|Audio (*.wav *.flac *.aif *.aiff *.ogg *.mp3);;Tous les fichiers (*)
+28|Projet Live Recording Editor (*.lrep)
+29|PISTE
+30|nom de la piste
+31|Duplique la basse en une piste saturée (HPF 300 Hz + overdrive) à mixer en dessous
+32|SUPPRIMER
+33|EQ de la fiche
+34|RÉINIT. EQ GRAPHIQUE
+35|COMPRESSEUR
+36|ACTIF
+37|SEUIL
+38|SUGGÉRER D'APRÈS L'ANALYSE
+39|NIVEAU / STÉRÉO
+40|Exporter
+41|Piste unique mixée (stéréo)
+42|Pistes séparées (traitées, avec pan et master)
+43|FORMAT
+44|DOSSIER
+45|NOM
+46|16 bits et MP3 avec dither TPDF. Les pistes séparées additionnées donnent le mix.
+47|EXPORTER
+48|ANNULER
+49|Dossier d'export
+50|AUCUNE PISTE\n\nFICHIER > Ajouter des pistes (Ctrl+I) ou glissez ici des fichiers WAV / FLAC / AIFF
+51|Prêt.
+52|FICHIER  ▾
+53|Pistes et projets
+54|AJOUTER DES PISTES
+55|NOUVEAU PROJET
+56|OUVRIR UN PROJET
+57|PROJETS RÉCENTS
+58|ENREGISTRER
+59|ENREGISTRER SOUS
+60|QUITTER
+61|1 ANALYSER
+62|Niveaux, loudness, dynamique et besoin de compression
+63|2 NORMALISER
+64|Amène le pic de chaque piste à la cible
+65|3 MIX AUTO
+66|Applique la fiche : volumes, pan, EQ, compresseurs et master
+67|Mastering de la piste mixée et export pour le streaming
+68|WAV / FLAC / MP3, mix ou pistes séparées
+69|GUITARES
+70|Panoramique des guitares : hard panning ou panoramique de club
+71|PIC ROBUSTE
+72|PIC RÉEL
+73|Robuste : ignore les clics/coups isolés typiques du live
+74|Cible de la normalisation
+75|Lecture / Pause (Espace)
+76|Stop (Début)
+77|Gain master (double clic = 0 dB)
+78|pic --
+79|Ajouter des pistes
+80|Chargement des pistes...
+81|Piste BASSE DRIVE créée : HPF 300 Hz + overdrive, volume sous la basse propre.
+82|Analyse...
+83|Mixage automatique...
+84|Export...
+85|Préparation du mix pour le mastering...
+86|Fermer le projet actuel et en commencer un nouveau ?\n\nLes modifications non enregistrées seront perdues.
+87|Nouveau projet.
+88|Sélectionnez une piste dans la console.
+89|non analysée
+90|Lancez ANALYSER pour la recommandation.
+91|Lancez d'abord ANALYSER.
+92|Sélectionnez au moins un des deux modes.
+93|Console : faders, pan, EQ, compresseurs  [F1]
+94|Éditeur : pistes l'une sous l'autre, coupes, alignement  [F2]
+95|Le montage a changé : appuyez sur METTRE À JOUR LE MIX pour l'envoyer au mastering.
+96|Enregistrer le projet
+97|AUCUN PROJET
+98|Ouvrir un projet
+99|tag   {v1}
+100|EQ FICHE : {v1}
+101|Fiche : pan {v1:+d}, meter {lo} / {hi} dB.\n{v7}
+102|Retirer la piste « {v1} » du projet ?\n\nLe fichier audio d'origine n'est pas modifié.
+103|Analyse annulée.
+104|Pistes normalisées à {v1:.1f} dBFS ({v3}).
+105|Mixage automatique interrompu.
+106|Export annulé.
+107|Mastering annulé.
+108|Projet enregistré : {path}
+109|Fichiers introuvables :\n
+110|{f} Hz (double clic = 0)
+111|pic        {v1:7.2f} dBFS
+112|pic rob.   {v1:7.2f} dBFS
+113|loudness   {v1:7.2f} LUFS
+114|crest      {v1:7.2f} dB
+115|bruit      {v1:7.2f} dBFS
+116|activité   {v1:6.1f} %
+117|Lecture indisponible (PortAudio) : {v1}
+118|Erreur : {err}
+119|{v0} pistes chargées @ {v2} Hz.
+120|{label}.  Durée du projet {v2}
+121|Analyse terminée. Compresseur conseillé sur : {v1}.
+122|{v0}   pic {pk:.1f} dBFS
+123|{v1} fichiers exportés dans {out_dir}
+124|Mix prêt pour le mastering : {v1:.1f} LUFS, pic {v3:.1f} dBFS.
+125|pic {v1:6.1f} dBFS
+126|! {v1} écrêtages dans le fichier source
+127|! offset DC {v1:.3f}
+128|Mixage automatique appliqué. Master {v1:+.1f} dB (pic à {v3:.1f} dBFS).
+129|ATTENTION écrêtage : {n} ({c} échantillons) - baissez le master
+130|Création et analyse de la piste mixée
+131|Projet non valide : {e}
+132|Lecture indisponible : {v1}
+133|Chargement et analyse de {v1} pistes
+134|Faites glisser la tranche pour la déplacer
+135|Tag d'instrument (définit le modèle)
+136|Panoramique (double clic = centre)
+137|Volume (double clic = 0 dB)
+138|glissez ici les fichiers audio
+139|Déplacer à gauche
+140|Déplacer à droite
+141|Supprimer la piste
+142|Non normalisée
+143|Lancez l'analyse pour la recommandation
+144|Normalisation : {v1:+.2f} dB
+145|Alignement automatique
+146|APPLIQUER
+147|SÉLECTION
+148|Sélectionnez un intervalle (glissez sur les pistes)
+149|DÉPLACER
+150|Faites glisser une piste dans le temps (alignement manuel)
+151|SUPPRIMER
+152|Supprime la sélection et referme l'espace  [Suppr]
+153|SILENCE
+154|Remplace la sélection par du silence  [Ctrl+L]
+155|ROGNER
+156|Ne garde que la sélection  [Ctrl+T]
+157|Annuler  [Ctrl+Z]
+158|RÉTABLIR
+159|Rétablir  [Ctrl+Y]
+160|ALIGNER AUTO
+161|Aligne les pistes sur la piste sélectionnée (corrélation croisée)
+162|Zoom arrière  [Ctrl+3]  (Ctrl+molette)
+163|Zoom avant  [Ctrl+1]  (Ctrl+molette)
+164|Zoom sur la sélection  [Ctrl+E]
+165|TOUT
+166|Tout afficher  [Ctrl+F]
+167|Pistes moins hautes
+168|Pistes plus hautes
+169|SUR TOUTES LES PISTES
+170|Les modifications s'appliquent à toutes les pistes (synchronisation préservée). Décochez pour ne modifier que les pistes sélectionnées.
+171|ONDE NORMALISÉE
+172|Affiche chaque forme d'onde en pleine hauteur (affichage seulement)
+173|glisser = sélectionner · Maj+clic = étendre · double clic sur le nom = renommer · Ctrl+molette = zoom · Maj+molette = défiler
+174|Silence
+175|Rogner
+176|DÉCALAGE
+177|CONFIANCE
+178|Rien à annuler
+179|Rien à rétablir
+180|Aucune piste sélectionnée.
+181|{v0} PISTES
+182|Référence : {v1}.  Les décalages de plus de 20 ms avec une bonne confiance sont sélectionnés : ce sont des enregistrements lancés à des moments différents. En dessous de 20 ms, c'est presque toujours le retard acoustique entre micros (il fait partie du son) : laissez-le décoché.
+183|Supprimer {v1}
+184|Déplacer {ms:+.0f} ms
+185|Renommer {v1}
+186|Alignement annulé.
+187|Aucun décalage appliqué.
+188|Alignement automatique (référence : {v1})...
+189|SÉLECTION  {v1}  ->  {v3}   DURÉE {v5}
+190|CURSEUR  {v1}
+191|Annuler : {v1}  [Ctrl+Z]
+192|Rétablir : {v1}  [Ctrl+Y]
+193|Annulé : {label}
+194|Rétabli : {label}
+195|{v1} pistes alignées sur {v3}.
+196|Alignement sur {v1}
+197|Exporter le master
+198|DESTINATIONS
+199|Les plateformes baissent les titres plus forts que leur référence sans en changer la densité.
+200|FICHIER
+201|150 ms de silence propre au début (checklist QC)
+202|Dossier
+203|Live Recording Editor - Mastering
+204|METTRE À JOUR LE MIX
+205|Recrée la piste mixée avec les réglages actuels de la console
+206|Chargez un titre commercial du même genre : il devient la courbe cible de l'EQ automatique
+207|Règle toute la chaîne d'après le guide et atteint la cible LUFS
+208|EXPORTER LE MASTER
+209|Streaming, téléchargement, CD, vinyle, MP3
+210|B · MASTER
+211|A/B : compare le mix d'origine et le master au même loudness perçu
+212|1 NETTOYAGE  ·  2 STÉRÉO
+213|Gain d'entrée de la chaîne
+214|FILTRE PASSE-HAUT 12 dB/oct
+215|Supprime l'énergie subsonique qui sature le limiteur (25-30 Hz)
+216|BASSES EN MONO (HPF sur le Side)
+217|SOUS
+218|Grosse caisse et basse au centre : 100-120 Hz (vinyle 150 Hz)
+219|Largeur stéréo (canal Side)
+220|Vérifiez qu'elle reste entre +0,5 et +1 : en mono, la voix et la caisse claire ne doivent pas perdre de volume.
+221|EQ GRAPHIQUE
+222|Correction vers la courbe cible (ou la référence), max ±2 dB
+223|Mastering : retouches de 0,5-2 dB. Au-delà de ±3 dB (orange), mieux vaut corriger dans le mix.
+224|3 GLUE  ·  4 SATURATION
+225|COMPRESSEUR DE BUS
+226|Réglez pour 1-2 dB de réduction dans les passages les plus pleins
+227|20-30 ms : laisse passer l'attaque de la grosse caisse et de la caisse claire
+228|SATURAT.
+229|Une touche de saturation à bande : densité et transitoires plus doux
+230|SOFT CLIP avant le limiteur
+231|Arrondit de 1-1,5 dB les pics isolés de la caisse claire : le limiteur travaille moins
+232|5 LIMITEUR  ·  LOUDNESS
+233|Preset par genre : règle toute la chaîne (EQ et seuil calculés sur votre mix)
+234|GAIN AUTOMATIQUE vers la cible
+235|ENTRÉE
+236|Poussée en entrée du limiteur
+237|MIX STÉRÉO
+238|Auto master...
+239|EQ automatique appliqué (60 % de la différence, max ±2 dB).
+240|Piste de référence
+241|Analyse de la référence...
+242|Export du master...
+243|Checklist : écoutez le fichier final sur moniteurs, casque, smartphone et autoradio ;
+244|vérifiez l'attaque et la fin, les clics ou distorsions, et la cohérence LUFS avec les autres titres.
+245|Masters exportés
+246|Sélectionnez au moins une destination.
+247|CORRÉLATION
+248|EN STREAMING
+249|A · MIX (LEVEL MATCH)
+250|RENDU EN STREAMING  (master à {v1:.1f} LUFS)
+251|INTÉGRÉ
+252|ESTIMATION MASTER
+253|MIX  {v1}   {v3} Hz   pic {v5:.1f} dBFS   {v7:.1f} LUFS   LRA {v9:.1f}
+254|CIBLE : {v1}
+255|Preset {v1} : cible {v3:.0f} LUFS, glue {v5}:1, EQ vers la courbe du genre.
+256|Masters exportés dans {out_dir}
+257|{f} Hz{v2}  double clic = 0
+258|Auto master : calibrage du loudness
+259|Auto master : {v1:.1f} LUFS, limiteur {v3:.1f} dB dans les passages pleins.
+260|Référence actuelle : {v1}\n\nLa retirer ?
+261|Référence {v1} : {v3:.1f} LUFS, pic {v5:.1f} dBFS. Appuyez sur AUTO EQ ou AUTO MASTER pour l'utiliser comme courbe cible.
+262|{v0}\n   {v2}  {v4} Hz   LUFS {v6:.1f} [{v8}]   TP {v10:.1f} dBTP [{v12}]   début {v14:.0f} ms [{v16}]   LRA {v18:.1f}
+263|Analyse de la référence
+264|Basses solides, nettoyez les résonances.
+265|Coupez sous 80-100 Hz ; elle doit percer le mix.
+266|Overhead G
+267|Coupez sous 200-300 Hz ; air et ambiance.
+268|Overhead D
+269|Overheads (stéréo)
+270|Fichier stéréo : ouverture 100 % L / 100 % R.
+271|Tom D
+272|Nettoyez les médiums boueux (300-400 Hz).
+273|Basse
+274|Coupez <40-50 Hz ; creusez 200-250 Hz ; montez 800 Hz-1.5 kHz.
+275|Basse Drive (bi-amp)
+276|Copie saturée de la basse, sous la basse propre.
+277|Guitare principale
+278|Coupez sous 80-100 Hz pour laisser de la place à la grosse caisse.
+279|Guitare 2
+280|Coupez sous 80-100 Hz ; +2-3 dB sur les solos.
+281|Clavier
+282|Coupez <120-150 Hz ; creusez 1-2.5 kHz. Stéréo resserrée à 50 %.
+283|Voix principale
+284|Coupez <100 Hz + compresseur pour la rendre constante.
+285|Chœur 1
+286|Coupez <120-150 Hz ; creusez 1-2.5 kHz ; compresseur.
+287|Chœur 2
+288|Autre
+289|Aucun traitement par défaut.
+290|Dense et compact, batterie percutante. La fiche du guide.
+291|Très dense : médiums creusés, grosse caisse et présence en avant, basses serrées en mono.
+292|Brut et direct : plus de saturation, médiums en avant.
+293|Voix devant, aigus brillants et air, bas-médiums propres.
+294|Compact mais avec un peu de respiration dynamique.
+295|Sub et basses au premier plan, strictement en mono.
+296|Électronique / EDM
+297|Fort et large, attaques rapides, basses en mono.
+298|Basse chaude et ronde, médiums doux.
+299|Dynamique et naturel, limiteur léger.
+300|Acoustique / Folk
+301|Dynamique (-14/-12 LUFS selon le guide), peu de compression.
+302|Classique / Orchestral
+303|Dynamique maximale : le limiteur n'agit que sur les crêtes.
+304|Live naturel
+305|Concert : garde l'énergie de la salle sans l'écraser.
+306|Bandcamp et boutiques numériques (24 bits + 16 bits avec dither)
+307|Red Book : WAV 16 bits / 44,1 kHz, dither TPDF, -0,3 dBTP
+308|VINYLE
+309|Master dédié à -12 LUFS, basses en mono sous 150 Hz
+310|Aperçu pour réseaux sociaux, promoteurs, salles
+311|Préférences
+312|Version {v}
+313|Logiciel open source
+314|LANGUE
+315|REDÉMARRER
+316|La nouvelle langue s'applique au redémarrage du programme.
+317|LICENCE
+318|FERMER
+319|Redémarrer
+320|Enregistrer le projet avant de redémarrer ?
+321|PRÉFÉRENCES
+322|Kick (Grosse caisse)
+323|Snare (Caisse claire)
+324|courbe {g}
+325|aucune piste
+326|pic robuste
+327|pic réel
+328|Appliquer maintenant la langue choisie
+329|La langue change immédiatement, sans redémarrer : le projet et la lecture restent tels quels.
+330|Attendez la fin de l'opération en cours.
+331|Langue modifiée.
+
+332|Mastering de la piste mixée et export pour le streaming  [F3]
+
+333|DIVISER
+334|Divise les pistes au curseur (ou aux bords de la sélection) en clips séparés, déplaçables avec DÉPLACER  [Ctrl+B]
+335|Placez le curseur (clic sur la piste) là où vous voulez diviser.
+336|Diviser
+337|Pistes divisées. Avec DÉPLACER vous faites glisser un seul clip ; double clic le sélectionne.
+338|Déplacer le clip {ms:+.0f} ms
+339|Faites glisser une piste, ou un clip créé avec DIVISER, dans le temps (alignement manuel)
+340|Enregistrer cette entrée
+341|Paire stéréo avec l'entrée suivante : un seul fichier stéréo (claviers, overheads...)
+342|ENREGISTREMENT
+343|● REC
+344|Lancer l'enregistrement des entrées armées
+345|■ STOP
+346|Charger les pistes dans le projet au STOP
+347|DÉTECTER LES APPAREILS
+348|Rechercher à nouveau interfaces audio et consoles (après les avoir branchées ou allumées)
+349|QUALITÉ
+350|WAV (recommandé)
+351|FLAC (moins d'espace)
+352|DESTINATION
+353|Nom du dossier de l'enregistrement (date et heure proposées automatiquement)
+354|ENTRÉES
+355|TOUT ARMER
+356|AUCUNE
+357|RAZ CLIP
+358|Aucun périphérique d'entrée trouvé. Branchez l'interface audio ou la console (USB) et appuyez sur DÉTECTER LES APPAREILS.
+359|IN
+360|INSTRUMENT
+361|NIVEAU
+362|Dossier des enregistrements
+363|PILOTE
+364|FRÉQUENCE
+365|RÉSOLUTION
+366|SESSION
+367|aucune entrée
+368|Armez au moins une entrée (case à gauche du numéro).
+369|Enregistré {t} sur {n} fichiers dans {folder}
+370|● ENREGISTREMENT
+371|Où charger les pistes enregistrées ?
+372|AJOUTER AU PROJET
+373|NE PAS CHARGER
+374|Pilotes ASIO introuvables : installez le pilote ASIO de la console/interface (ex. Soundcraft USB Audio ASIO) ou ASIO4ALL, puis appuyez sur DÉTECTER LES APPAREILS.
+375|{f} fichiers  ·  {n} entrées armées
+376|Enregistrement : {n} fichiers dans {folder}
+377|{size} écrits  ·  {n} fichiers
+378|le disque ne suit pas
+379|Entrée active : les vumètres montrent les niveaux. Armez les canaux et appuyez sur REC.
+380|Aucun appareil : {v}
+381|{n} entrées  ·  pilote {api}
+382|Espace libre {free}  ·  {rate}/min  ·  autonomie ~{time}
+383|Espace libre {free}
+384|ATTENTION : {n} coupures audio (buffer)
+385|Entrée indisponible : {e}
+386|coupures : {n}
+387|Enregistrement multipiste depuis interface audio ou console  [F4]
+388|Enregistrement en cours. L'arrêter, enregistrer les fichiers et quitter ?
+389|AUDIO
+390|Utiliser les pilotes ASIO (consoles et interfaces multipistes, ASIO4ALL)
+391|Effectif au prochain démarrage. Désactivez-le seulement si un pilote ASIO pose problème.
+392|FORME D'ONDE
+393|ANNULER
+394|Pilote ASIO générique : tant qu'il est ouvert, Windows ne peut pas utiliser la carte son (casque et haut-parleurs du PC restent muets). Les vumètres démarrent seulement avec REC.
+395|Aucun pilote ASIO de console ou d'interface. Pour enregistrer toutes les voies d'une console, installez son pilote ASIO (ex. Soundcraft, Behringer X-USB) et redémarrez l'app.
+396|ASIO4ALL et Realtek ASIO prennent la carte son du PC en exclusivité : app ouverte, casque et haut-parleurs peuvent rester muets.
+397|Effectif au prochain démarrage.
+398|ASIO : uniquement pilotes de consoles et d'interfaces (recommandé)
+399|ASIO : tous, y compris ASIO4ALL et Realtek ASIO
+400|ASIO : désactivé
+401|AUTRE
+402|CHŒUR 1
+403|CHŒUR 2
+404|Guide : ratio {r0:g}-{r1:g}:1 · attack {a0:g}-{a1:g} ms · release {l0:g}-{l1:g} ms · réduction {g0:g}-{g1:g} dB
+405|Inverse la polarité (phase 180°) : pour les micros qui s'annulent, ex. caisse claire dessous
+406|Mise en phase
+407|DÉCALAGE
+408|POLARITÉ
+409|CORRÉLATION ACTUELLE
+410|APRÈS
+411|Corrélation : +1 = même signal, 0 = aucun rapport, valeurs négatives = ils s'annulent. La polarité peut aussi se changer à la main avec le bouton Ø.
+412|EN PHASE
+413|Met en phase les micros d'une même source (batterie avec les overheads, caisse claire dessus/dessous, basse DI/ampli) : petits retards et polarité. Référence : overheads ou piste sélectionnée
+414|aucun
+415|Mise en phase
+416|Référence : {v1}. Pour chaque micro de la même source, on cherche, à +/-20 ms près, le décalage et la polarité qui s'additionnent le mieux. Les corrections proposées sont cochées ; les pistes d'autres instruments ne se touchent généralement pas.
+417|INVERSER
+418|Mise en phase annulée.
+419|Aucune correction appliquée.
+420|Mise en phase (référence : {v1})...
+421|En phase avec {v1} : {n} pistes corrigées ({f} avec polarité inversée).
+422|retarder de {ms:.2f} ms
+423|avancer de {ms:.2f} ms
+424|Phase par rapport à {v1}

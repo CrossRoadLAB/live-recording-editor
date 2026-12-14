@@ -1,0 +1,427 @@
+0|Technical sheet: compressor always required on this voice.
+1|Not planned for this instrument.
+2|Regular dynamics (LRA {v1:.1f} dB).
+3|Wide dynamics: LRA {v1:.1f} dB > {limit:.0f} dB.
+4|Very high peaks compared to the average (crest {v1:.1f} dB).
+5|Export completed
+6|MP3 export needs the 'lameenc' package (pip install lameenc) or ffmpeg.
+7|Exporting {label}
+8|Resampling {v1} {sr} -> {target_sr} Hz
+9|Analysis completed
+10|Auto mix completed
+11|Compressors
+12|Measuring mix peak
+13|Analyzing {v1}
+14|Master export completed
+15|{label}: loudness calibration
+16|{label}: done
+17|EQ beyond ±{GEQ_WARN:.0f} dB at {v3} Hz: better to fix it in the mix.
+18|Mix too hot: peak {pk:.1f} dBFS (needs -6/-3). Lower the mix MASTER.
+19|Low stereo correlation ({v1:+.2f}): check mono playback.
+20|Stereo correlation {v1:+.2f} (ok between +0.5 and +1).
+21|Limiter: {gr:.1f} dB of reduction in loud parts (>5 dB). Lower the LUFS target.
+22|Limiter: {gr:.1f} dB of reduction in loud parts (ideal 2-4 dB).
+23|Mix very quiet: peak {pk:.1f} dBFS.
+24|Mix headroom: peak {pk:.1f} dBFS.
+25|Resampling {out_sr} Hz {f:.0%}
+26| (pass {v1})
+27|Audio (*.wav *.flac *.aif *.aiff *.ogg *.mp3);;All files (*)
+28|Live Recording Editor project (*.lrep)
+29|TRACK
+30|track name
+31|Duplicate the bass into a distorted track (HPF 300 Hz + overdrive) to blend underneath
+32|REMOVE
+33|Sheet EQ
+34|RESET GRAPHIC EQ
+35|COMPRESSOR
+36|ON
+37|THRESHOLD
+38|SUGGEST FROM ANALYSIS
+39|LEVEL / STEREO
+40|Export
+41|Single mixed track (stereo)
+42|Individual tracks (processed, with pan and master)
+43|FORMAT
+44|FOLDER
+45|NAME
+46|16 bit and MP3 with TPDF dither. The individual tracks summed give the mix.
+47|EXPORT
+48|CANCEL
+49|Export folder
+50|NO TRACKS\n\nFILE > Add tracks (Ctrl+I) or drop WAV / FLAC / AIFF files here
+51|Ready.
+52|FILE  ▾
+53|Tracks and projects
+54|ADD TRACKS
+55|NEW PROJECT
+56|OPEN PROJECT
+57|RECENT PROJECTS
+58|SAVE
+59|SAVE AS
+60|QUIT
+61|1 ANALYZE
+62|Levels, loudness, dynamics and need for compression
+63|2 NORMALIZE
+64|Brings each track's peak to the target
+65|3 AUTO MIX
+66|Applies the sheet: volumes, pan, EQ, compressors and master
+67|Mastering of the mixed track and export for streaming
+68|WAV / FLAC / MP3, mix or individual tracks
+69|GUITARS
+70|Guitar panning: hard panning or club panning
+71|ROBUST PEAK
+72|TRUE SAMPLE PEAK
+73|Robust: ignores the isolated clicks/hits typical of live recordings
+74|Normalization target
+75|Play / Pause (Space)
+76|Stop (Home)
+77|Master gain (double click = 0 dB)
+78|peak --
+79|Add tracks
+80|Loading tracks...
+81|BASS DRIVE track created: HPF 300 Hz + overdrive, volume below the clean bass.
+82|Analyzing...
+83|Auto mix...
+84|Exporting...
+85|Preparing the mix for mastering...
+86|Close the current project and start a new one?\n\nUnsaved changes will be lost.
+87|New project.
+88|Select a track in the mixer.
+89|not analyzed
+90|Run ANALYZE for the recommendation.
+91|Run ANALYZE first.
+92|Select at least one of the two modes.
+93|Mixer: faders, pan, EQ, compressors  [F1]
+94|Editor: tracks stacked, cuts, alignment  [F2]
+95|The edit has changed: press UPDATE MIX to bring it into mastering.
+96|Save project
+97|NO PROJECTS
+98|Open project
+99|tag   {v1}
+100|SHEET EQ: {v1}
+101|Sheet: pan {v1:+d}, meter {lo} / {hi} dB.\n{v7}
+102|Remove the track "{v1}" from the project?\n\nThe original audio file is not touched.
+103|Analysis cancelled.
+104|Tracks normalized to {v1:.1f} dBFS ({v3}).
+105|Auto mix interrupted.
+106|Export cancelled.
+107|Mastering cancelled.
+108|Project saved: {path}
+109|Files not found:\n
+110|{f} Hz (double click = 0)
+111|peak       {v1:7.2f} dBFS
+112|rob. peak  {v1:7.2f} dBFS
+113|loudness   {v1:7.2f} LUFS
+114|crest      {v1:7.2f} dB
+115|noise      {v1:7.2f} dBFS
+116|activity   {v1:6.1f} %
+117|Playback not available (PortAudio): {v1}
+118|Error: {err}
+119|{v0} tracks loaded @ {v2} Hz.
+120|{label}.  Project length {v2}
+121|Analysis completed. Compressor recommended on: {v1}.
+122|{v0}   peak {pk:.1f} dBFS
+123|Exported {v1} files to {out_dir}
+124|Mix ready for mastering: {v1:.1f} LUFS, peak {v3:.1f} dBFS.
+125|peak {v1:6.1f} dBFS
+126|! {v1} clips in the source file
+127|! DC offset {v1:.3f}
+128|Auto mix applied. Master {v1:+.1f} dB (peak at {v3:.1f} dBFS).
+129|WARNING clipping: {n} ({c} samples) - lower the master
+130|Creating and analyzing the mixed track
+131|Invalid project: {e}
+132|Playback not available: {v1}
+133|Loading and analyzing {v1} tracks
+134|Drag the channel to move it
+135|Instrument tag (sets the template)
+136|Panning (double click = center)
+137|Volume (double click = 0 dB)
+138|drop audio files here
+139|Move left
+140|Move right
+141|Remove track
+142|Not normalized
+143|Run the analysis for the recommendation
+144|Normalization: {v1:+.2f} dB
+145|Automatic alignment
+146|APPLY
+147|SELECT
+148|Select a range (drag over the tracks)
+149|MOVE
+150|Drag a track in time (manual alignment)
+151|DELETE
+152|Delete the selection and close the gap  [Del]
+153|SILENCE
+154|Replace the selection with silence  [Ctrl+L]
+155|TRIM
+156|Keep only the selection  [Ctrl+T]
+157|Undo  [Ctrl+Z]
+158|REDO
+159|Redo  [Ctrl+Y]
+160|AUTO ALIGN
+161|Align the tracks to the selected track (cross-correlation)
+162|Zoom out  [Ctrl+3]  (Ctrl+wheel)
+163|Zoom in  [Ctrl+1]  (Ctrl+wheel)
+164|Zoom to selection  [Ctrl+E]
+165|ALL
+166|Show everything  [Ctrl+F]
+167|Shorter lanes
+168|Taller lanes
+169|ON ALL TRACKS
+170|Edits apply to all tracks (keeps sync). Turn it off to edit only the selected tracks.
+171|NORMALIZED WAVE
+172|Show every waveform at full height (display only)
+173|drag = select · Shift+click = extend · double click on name = rename · Ctrl+wheel = zoom · Shift+wheel = scroll
+174|Silence
+175|Trim
+176|DELAY
+177|CONFIDENCE
+178|Nothing to undo
+179|Nothing to redo
+180|No track selected.
+181|{v0} TRACKS
+182|Reference: {v1}.  Shifts above 20 ms with good confidence are selected: they are recordings started at different times. Below 20 ms it is almost always the acoustic delay between microphones (part of the sound): leave it unselected.
+183|Delete {v1}
+184|Move {ms:+.0f} ms
+185|Rename {v1}
+186|Alignment cancelled.
+187|No shift applied.
+188|Automatic alignment (reference: {v1})...
+189|SELECTION  {v1}  ->  {v3}   LENGTH {v5}
+190|CURSOR  {v1}
+191|Undo: {v1}  [Ctrl+Z]
+192|Redo: {v1}  [Ctrl+Y]
+193|Undone: {label}
+194|Redone: {label}
+195|Aligned {v1} tracks to {v3}.
+196|Aligning to {v1}
+197|Export master
+198|DESTINATIONS
+199|Platforms turn down tracks louder than their reference without changing their density.
+200|FILE
+201|150 ms of clean silence at the start (QC checklist)
+202|Folder
+203|Live Recording Editor - Mastering
+204|UPDATE MIX
+205|Rebuild the mixed track with the current mixer settings
+206|Load a commercial track of the same genre: it becomes the target curve of the automatic EQ
+207|Sets the whole chain from the guide and reaches the LUFS target
+208|EXPORT MASTER
+209|Streaming, download, CD, vinyl, MP3
+210|B · MASTER
+211|A/B: compare the original mix and the master at the same perceived loudness
+212|1 CLEANUP  ·  2 STEREO
+213|Input gain of the chain
+214|HIGH-PASS FILTER 12 dB/oct
+215|Removes subsonic energy that saturates the limiter (25-30 Hz)
+216|MONO BASS (HPF on Side)
+217|BELOW
+218|Kick and bass in the center: 100-120 Hz (vinyl 150 Hz)
+219|Stereo width (Side channel)
+220|Make sure it stays between +0.5 and +1: in mono, vocals and snare must not lose volume.
+221|GRAPHIC EQ
+222|Correction toward the target curve (or the reference), max ±2 dB
+223|Mastering: touch-ups of 0.5-2 dB. Beyond ±3 dB (orange) it is better to fix it in the mix.
+224|3 GLUE  ·  4 SATURATION
+225|BUS COMPRESSOR
+226|Set for 1-2 dB of reduction in the loudest passages
+227|20-30 ms: lets the kick and snare transients through
+228|SATURAT.
+229|A touch of tape saturation: density and softer transients
+230|SOFT CLIP before the limiter
+231|Shaves 1-1.5 dB off isolated snare peaks: the limiter works less
+232|5 LIMITER  ·  LOUDNESS
+233|Genre preset: sets the whole chain (EQ and threshold computed on your mix)
+234|AUTOMATIC GAIN toward the target
+235|INPUT
+236|Drive into the limiter
+237|STEREO MIX
+238|Auto master...
+239|Automatic EQ applied (60% of the difference, max ±2 dB).
+240|Reference track
+241|Analyzing reference...
+242|Exporting master...
+243|Checklist: listen to the final file on monitors, headphones, smartphone and car stereo;
+244|check the start and the tail, clicks or distortion, and LUFS consistency with the other tracks.
+245|Masters exported
+246|Select at least one destination.
+247|CORRELATION
+248|ON STREAMING
+249|A · MIX (LEVEL MATCH)
+250|HOW IT WILL SOUND ON STREAMING  (master at {v1:.1f} LUFS)
+251|INTEGRATED
+252|MASTER ESTIMATE
+253|MIX  {v1}   {v3} Hz   peak {v5:.1f} dBFS   {v7:.1f} LUFS   LRA {v9:.1f}
+254|TARGET: {v1}
+255|Preset {v1}: target {v3:.0f} LUFS, glue {v5}:1, EQ toward the genre curve.
+256|Masters exported to {out_dir}
+257|{f} Hz{v2}  double click = 0
+258|Auto master: loudness calibration
+259|Auto master: {v1:.1f} LUFS, limiter {v3:.1f} dB in loud parts.
+260|Current reference: {v1}\n\nRemove it?
+261|Reference {v1}: {v3:.1f} LUFS, peak {v5:.1f} dBFS. Press AUTO EQ or AUTO MASTER to use it as the target curve.
+262|{v0}\n   {v2}  {v4} Hz   LUFS {v6:.1f} [{v8}]   TP {v10:.1f} dBTP [{v12}]   start {v14:.0f} ms [{v16}]   LRA {v18:.1f}
+263|Analyzing reference
+264|Solid lows, clean up the boom.
+265|Cut below 80-100 Hz; it must cut through the mix.
+266|Overhead L
+267|Cut below 200-300 Hz; air and ambience.
+268|Overhead R
+269|Overheads (stereo)
+270|Stereo file: spread 100% L / 100% R.
+271|Tom R
+272|Clean up the muddy mids (300-400 Hz).
+273|Bass
+274|Cut <40-50 Hz; dip 200-250 Hz; boost 800 Hz-1.5 kHz.
+275|Bass Drive (bi-amp)
+276|Distorted copy of the bass, under the clean one.
+277|Lead Guitar
+278|Cut below 80-100 Hz to leave room for the kick.
+279|Guitar 2
+280|Cut below 80-100 Hz; +2-3 dB on solos.
+281|Keyboard
+282|Cut <120-150 Hz; dip 1-2.5 kHz. Stereo narrowed to 50%.
+283|Lead Vocal
+284|Cut <100 Hz + compressor to keep it steady.
+285|Backing Vocal 1
+286|Cut <120-150 Hz; dip 1-2.5 kHz; compressor.
+287|Backing Vocal 2
+288|Other
+289|No default processing.
+290|Dense and tight, punchy drums. The guide's sheet.
+291|Very dense: scooped mids, kick and presence up front, lows tight in mono.
+292|Raw and direct: more saturation, mids forward.
+293|Vocals up front, bright highs and air, clean low-mids.
+294|Tight but with some dynamic breathing room.
+295|Sub and lows in the lead, strictly in mono.
+296|Electronic / EDM
+297|Loud and wide, fast attacks, mono lows.
+298|Warm and round bass, soft mids.
+299|Dynamic and natural, light limiting.
+300|Acoustic / Folk
+301|Dynamic (-14/-12 LUFS from the guide), little compression.
+302|Classical / Orchestral
+303|Maximum dynamics: the limiter only catches the peaks.
+304|Natural live
+305|Concert: keeps the energy of the room without squashing it.
+306|Bandcamp and digital stores (24 bit + 16 bit with dither)
+307|Red Book: WAV 16 bit / 44.1 kHz, TPDF dither, -0.3 dBTP
+308|VINYL
+309|Dedicated master at -12 LUFS, mono lows below 150 Hz
+310|Preview for social media, promoters, venues
+311|Preferences
+312|Version {v}
+313|Open source software
+314|LANGUAGE
+315|RESTART NOW
+316|The new language is applied when the program restarts.
+317|LICENSE
+318|CLOSE
+319|Restart
+320|Save the project before restarting?
+321|PREFERENCES
+322|Kick
+323|Snare
+324|{g} curve
+325|no track
+326|robust peak
+327|true sample peak
+328|Apply the selected language now
+329|The language changes immediately, without restarting: project and playback stay as they are.
+330|Wait for the current operation to finish.
+331|Language changed.
+
+332|Mastering of the mixed track and export for streaming  [F3]
+
+333|SPLIT
+334|Split the tracks at the cursor (or at the selection edges) into separate clips you can move with MOVE  [Ctrl+B]
+335|Place the cursor (click on the track) where you want to split.
+336|Split
+337|Tracks split. With MOVE you drag a single clip; double click selects it.
+338|Move clip {ms:+.0f} ms
+339|Drag a track, or a clip created with SPLIT, in time (manual alignment)
+340|Arm this input for recording
+341|Stereo pair with the next input: a single stereo file (keyboards, overheads...)
+342|RECORDING
+343|● REC
+344|Start recording the armed inputs
+345|■ STOP
+346|Load the tracks into the project on STOP
+347|DETECT DEVICES
+348|Search again for audio interfaces and mixers (after connecting or switching them on)
+349|QUALITY
+350|WAV (recommended)
+351|FLAC (less space)
+352|DESTINATION
+353|Name of the recording folder (date and time suggested automatically)
+354|INPUTS
+355|ARM ALL
+356|NONE
+357|RESET CLIP
+358|No input device found. Connect the audio interface or the mixer (USB) and press DETECT DEVICES.
+359|IN
+360|INSTRUMENT
+361|LEVEL
+362|Recordings folder
+363|DRIVER
+364|SAMPLE RATE
+365|BIT DEPTH
+366|SESSION
+367|no inputs
+368|Arm at least one input (checkbox left of the number).
+369|Recorded {t} to {n} files in {folder}
+370|● RECORDING
+371|Where should the recorded tracks be loaded?
+372|ADD TO PROJECT
+373|DON'T LOAD
+374|ASIO drivers not found: install the ASIO driver of the mixer/interface (e.g. Soundcraft USB Audio ASIO) or ASIO4ALL, then press DETECT DEVICES.
+375|{f} files  ·  {n} inputs armed
+376|Recording: {n} files in {folder}
+377|{size} written  ·  {n} files
+378|the disk can't keep up
+379|Input active: the meters show the levels. Arm the channels and press REC.
+380|No device: {v}
+381|{n} inputs  ·  {api} driver
+382|Free space {free}  ·  {rate}/min  ·  about {time} left
+383|Free space {free}
+384|WARNING: {n} audio dropouts (buffer)
+385|Input not available: {e}
+386|dropouts: {n}
+387|Multitrack recording from audio interface or mixer  [F4]
+388|Recording in progress. Stop it, save the files and quit?
+389|AUDIO
+390|Use ASIO drivers (mixers and multitrack interfaces, ASIO4ALL)
+391|Takes effect at next start. Turn it off only if an ASIO driver causes problems.
+392|WAVEFORM
+393|UNDO
+394|Generic ASIO driver: while it is open Windows can't use the sound card (PC headphones and speakers go silent). The meters start only with REC.
+395|No mixer or audio interface ASIO driver. To record every channel of a mixer, install its ASIO driver (e.g. Soundcraft, Behringer X-USB) and restart the app.
+396|ASIO4ALL and Realtek ASIO take exclusive control of the PC sound card: while the app is open, headphones and speakers may go silent.
+397|Takes effect at next start.
+398|ASIO: mixer and audio interface drivers only (recommended)
+399|ASIO: all, including ASIO4ALL and Realtek ASIO
+400|ASIO: off
+401|OTHER
+402|BV 1
+403|BV 2
+404|Guide: ratio {r0:g}-{r1:g}:1 · attack {a0:g}-{a1:g} ms · release {l0:g}-{l1:g} ms · reduction {g0:g}-{g1:g} dB
+405|Inverts the polarity (180° phase): for microphones that cancel out, e.g. snare bottom
+406|Phase alignment
+407|SHIFT
+408|POLARITY
+409|CORRELATION NOW
+410|AFTER
+411|Correlation: +1 = same signal, 0 = unrelated, negative values = they cancel out. Polarity can also be changed by hand with the Ø button.
+412|PHASE ALIGN
+413|Phase-aligns microphones on the same source (drums with the overheads, snare top/bottom, bass DI/amp): small delays and polarity. Reference: overheads or the selected track
+414|none
+415|Phase align
+416|Reference: {v1}. For each microphone on the same source, the shift (within +/-20 ms) and polarity that sum best are searched for. Proposed corrections are selected; tracks of other instruments usually should not be touched.
+417|INVERT
+418|Phase alignment cancelled.
+419|No correction applied.
+420|Phase alignment (reference: {v1})...
+421|In phase with {v1}: {n} tracks corrected ({f} with inverted polarity).
+422|delay {ms:.2f} ms
+423|advance {ms:.2f} ms
+424|Phase against {v1}

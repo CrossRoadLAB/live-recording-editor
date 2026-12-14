@@ -1,0 +1,86 @@
+# Builds the Windows exe and the Mac .dmg files (Apple Silicon and Intel) with the same scripts
+# anyone can run locally (build_exe.bat, build_mac_app.command).
+#
+# - Publish a version: update __version__ in lre/__init__.py, then
+#       git tag v1.8.0 && git push origin v1.8.0
+#   -> a "v1.8.0" Release is created with the files attached.
+# - Test build without publishing: Actions tab > "Build and release" > Run workflow
+#   -> download the files from the run page (Artifacts section).
+
+name: Build and release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build exe
+        shell: cmd
+        run: build_exe.bat
+      - name: File name
+        shell: bash
+        run: |
+          V=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' lre/__init__.py)
+          mkdir -p out
+          cp "dist/Live Recording Editor.exe" "out/Live-Recording-Editor-$V-Windows.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: out/*
+
+  mac:
+    strategy:
+      matrix:
+        include:
+          - runner: macos-15          # Apple Silicon (M1, M2, M3...)
+            arch: AppleSilicon
+          - runner: macos-15-intel    # Intel Macs (last Intel runner on GitHub, available until August 2027)
+            arch: Intel
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build app and dmg
+        run: bash build_mac_app.command
+      - name: File name
+        run: |
+          V=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' lre/__init__.py)
+          mkdir -p out
+          cp dist/*.dmg "out/Live-Recording-Editor-$V-Mac-${{ matrix.arch }}.dmg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-${{ matrix.arch }}
+          path: out/*
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: out/*
+          generate_release_notes: true
+          body: |
+            **Windows**: download the `.exe` and run it (Windows may show "Windows protected your PC": More info > Run anyway).
+            **Mac**: download the `.dmg` for your Mac (Apple Silicon = M1/M2/M3/M4, Intel = Macs up to 2020), drag the app to Applications and on first launch right-click > Open.
+            To record from a USB mixer on Windows, install the manufacturer's ASIO driver.
+
+            **License**: the source code is MIT. The Windows `.exe` includes the Steinberg ASIO SDK, used under the GNU GPL v3, so the Windows executable as a whole is distributed under GPLv3 (see `LICENSE` and `LICENSE-GPL-3.0.txt`). The Mac builds are MIT.

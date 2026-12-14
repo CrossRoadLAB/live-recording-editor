@@ -1,0 +1,25 @@
+# Python environments
+.venv/
+.venv-mac/
+venv/
+__pycache__/
+*.pyc
+
+# PyInstaller output (build_exe / build_mac_app)
+build/
+dist/
+*.spec
+assets/icon.icns
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# test recordings and projects
+*.lrep
+*.wav
+*.flac
+*.mp3
+dispositivi.json
+dispositivi.txt
