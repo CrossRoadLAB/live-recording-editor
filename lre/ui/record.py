@@ -146,6 +146,11 @@ class ChannelRow:
             grid.addWidget(w, row, c)
         self.hold = 0.0
         self.hold_t = 0
+        self.selected = False
+        for w in (self.num, self.wave):
+            w.setCursor(Qt.CursorShape.PointingHandCursor)
+            w.mousePressEvent = lambda e, s=self: s.page.select_row(s)
+        self.num.setToolTip(_("Clic per selezionare la traccia (ELIMINA TRACCIA)"))
         self.update_style()
 
     def widgets(self):
@@ -180,10 +185,19 @@ class ChannelRow:
 
     def update_style(self, paired=False):
         on = self.cfg.armed
-        self.num.setStyleSheet(f"color:{theme.CLIP if on and not paired else (theme.DIM if paired else theme.TEXT)};")
+        sel = f"background:{theme.SEL};border-radius:2px;" if getattr(self, "selected", False) else ""
+        self.num.setStyleSheet(f"color:{theme.CLIP if on and not paired else (theme.DIM if paired else theme.TEXT)};{sel}")
         for w in (self.name, self.tag, self.st):
             w.setEnabled(not paired)
         self.arm.setEnabled(not paired)
+
+    def clear_level(self):
+        """Meter, picco e spia CLIP a zero, subito."""
+        self.meter.reset()
+        self.hold, self.hold_t = 0.0, 0
+        self.peak.setText("-∞")
+        self.peak.setStyleSheet(f"color:{theme.TEXT};")
+        self.clip.setStyleSheet("color:#3c3c42; border:1px solid #26262a; border-radius:2px;")
 
     def set_level(self, pk: float, clipped: bool):
         self.meter.set_peaks([pk])
@@ -214,6 +228,8 @@ class RecordPage(QWidget):
         self._outer.setContentsMargins(0, 0, 0, 0)
         self._content = None
         self._wave_dirty = True
+        self.last_take = None
+        self.cleared = set()           # ingressi la cui traccia e' stata eliminata: niente forma d'onda
         st = QSettings(*SETTINGS)
         self.folder = str(st.value("rec/folder", "") or R.default_folder())
         self._build_content()
@@ -265,6 +281,12 @@ class RecordPage(QWidget):
         row.addWidget(self.b_rec, 1)
         row.addWidget(self.b_stop, 1)
         l0.addLayout(row)
+        self.b_new = QPushButton(_("NUOVA SESSIONE"))
+        self.b_new.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.b_new.setToolTip(_("Dopo uno STOP, REC continua la stessa registrazione dal punto in cui si era fermata. "
+                                "NUOVA SESSIONE riparte da zero con file nuovi."))
+        self.b_new.clicked.connect(self.new_session)
+        l0.addWidget(self.b_new)
         self.c_autoload = QCheckBox(_("Carica le tracce nel progetto allo STOP"))
         self.c_autoload.setChecked(str(QSettings(*SETTINGS).value("rec/autoload", "true")).lower() != "false")
         self.c_autoload.toggled.connect(lambda v: QSettings(*SETTINGS).setValue("rec/autoload", v))
@@ -327,8 +349,9 @@ class RecordPage(QWidget):
         r3 = QHBoxLayout()
         self.e_folder = QLineEdit(self.folder)
         self.e_folder.editingFinished.connect(self._folder_changed)
-        b = QPushButton("...")
-        b.setFixedWidth(34)
+        b = QPushButton("…")
+        b.setToolTip(_("Cartella delle registrazioni"))
+        b.setFixedWidth(max(40, b.sizeHint().width()))
         b.clicked.connect(self._browse)
         r3.addWidget(self.e_folder, 1)
         r3.addWidget(b)
@@ -362,11 +385,21 @@ class RecordPage(QWidget):
         b_all.clicked.connect(lambda: self._arm_all(True))
         b_none = QPushButton(_("NESSUNO"))
         b_none.clicked.connect(lambda: self._arm_all(False))
-        b_clip = QPushButton(_("AZZERA CLIP"))
-        b_clip.clicked.connect(self._reset_clips)
         top.addWidget(b_all)
         top.addWidget(b_none)
-        top.addWidget(b_clip)
+        top.addSpacing(10)
+        self.b_declip = QPushButton(_("ELIMINA CLIP"))
+        self.b_declip.setToolTip(_("Ripara le tracce registrate che hanno clippato: ricostruisce i picchi tagliati "
+                                   "(in una copia, l'originale resta) e spegne spie e segni rossi. Durante la "
+                                   "registrazione spegne solo le spie."))
+        self.b_declip.clicked.connect(self.fix_clips)
+        top.addWidget(self.b_declip)
+        self.b_deltrack = QPushButton(_("ELIMINA TRACCIA"))
+        self.b_deltrack.setToolTip(_("Elimina il file registrato della traccia selezionata (clic sul numero IN o sulla "
+                                     "forma d'onda): va nel Cestino e viene tolta dal progetto"))
+        self.b_deltrack.setEnabled(False)
+        self.b_deltrack.clicked.connect(self.delete_track)
+        top.addWidget(self.b_deltrack)
         top.addStretch(1)
         self.arm_lbl = QLabel("")
         self.arm_lbl.setFont(theme.mono_font(9, True))
@@ -564,6 +597,7 @@ class RecordPage(QWidget):
             self.rows.append(ChannelRow(self, c, self.grid, i + 1))
         self.grid.setRowStretch(n + 1, 1)
         self.empty_lbl.setVisible(n == 0)
+        self._update_delete_button()
         self._wave_dirty = True
         self.refresh_pairs()
         self.config_changed(save=False)
@@ -580,8 +614,178 @@ class RecordPage(QWidget):
         for r in self.rows:
             r.arm.setChecked(v)
 
+    # ------------------------------------------------------------------ elimina traccia registrata
+    def select_row(self, row):
+        for r in self.rows:
+            r.selected = r is row and not r.selected
+        self.refresh_pairs()
+        self._update_delete_button()
+
+    def _selected_row(self):
+        return next((r for r in self.rows if r.selected), None)
+
+    def _take_file_of(self, row) -> int:
+        """Indice del file dell'ultima registrazione che contiene l'ingresso della riga (-1 se nessuno)."""
+        t = self.last_take
+        if t is None or row is None:
+            return -1
+        for i, cols in enumerate(t.cols):
+            if row.cfg.index in cols:
+                return i
+        return -1
+
+    def _update_delete_button(self):
+        if hasattr(self, "b_deltrack"):
+            ok = (not self.rec.recording) and self._take_file_of(self._selected_row()) >= 0
+            self.b_deltrack.setEnabled(ok)
+
+    def delete_track(self):
+        """Elimina il file registrato della traccia selezionata (nel Cestino) e la toglie dal progetto."""
+        row = self._selected_row()
+        i = self._take_file_of(row)
+        if self.rec.recording or i < 0:
+            return
+        take = self.last_take
+        path, name, _tag, _ch = take.files[i]
+        dur = fmt_hms(take.seconds)
+        r = QMessageBox.question(self, _("Elimina traccia"), _(
+            "Eliminare la traccia registrata \"{v1}\" ({file}, {t})?\n\nIl file va nel Cestino e la traccia "
+            "viene tolta dal progetto.").format(v1=name, file=os.path.basename(path), t=dur))
+        if r != QMessageBox.StandardButton.Yes:
+            return
+        main = self.main
+        for t in [t for t in main.engine.tracks if os.path.normcase(t.path) == os.path.normcase(os.path.abspath(path))]:
+            main.remove_track(t)
+        main.editor.refresh()
+        try:
+            from send2trash import send2trash
+            send2trash(path)
+            where = _("nel Cestino")
+        except Exception:
+            try:
+                os.remove(path)
+                where = _("eliminato")
+            except OSError as e:
+                QMessageBox.warning(self, _("Elimina traccia"), str(e))
+                return
+        cols = take.cols[i]
+        # la forma d'onda di quella traccia sparisce e la sua barra torna a zero
+        self.cleared.update(cols)
+        if self.rec.wave is not None:
+            for c in cols:
+                if c < self.rec.wave.channels:
+                    self.rec.wave.data[:, c] = 0.0
+        for rr in self.rows:
+            if rr.cfg.index in cols:
+                rr.clear_level()
+        self._wave_dirty = True
+        del take.files[i]
+        del take.cols[i]
+        if i < len(take.clipped):
+            del take.clipped[i]
+        # l'ingresso viene disarmato: REC puo' ancora continuare la stessa registrazione con le altre tracce
+        for rr in self.rows:
+            if rr.cfg.index in cols:
+                rr.arm.setChecked(False)
+                rr.st.setChecked(False)
+        if not take.files:
+            self.last_take = None
+        if main.project_path and main.engine.tracks:
+            main.save_project()
+        for rr in self.rows:
+            rr.selected = False
+        self.select_row(None)
+        main.status(_('Traccia "{v1}" eliminata ({where}).').format(v1=name, where=where))
+
+    def fix_clips(self):
+        """ELIMINA CLIP: ripara davvero le tracce registrate che hanno clippato e spegne le spie.
+        Durante la registrazione (o senza registrazioni) spegne solo le spie."""
+        self._reset_clips()
+        take = self.last_take
+        if self.rec.recording or take is None:
+            if self.rec.recording:
+                self.main.status(_("Spie azzerate. La riparazione delle clip si fa dopo lo STOP."))
+            return
+        hot = [i for i, c in enumerate(take.clipped) if c]
+        if not hot:
+            self.main.status(_("Nessuna clip nelle tracce registrate: spie azzerate."))
+            return
+        paths = [take.files[i][0] for i in hot]
+        norm = {os.path.normcase(os.path.abspath(p)): p for p in paths}
+        tracks = [t for t in self.main.engine.tracks if os.path.normcase(t.path) in norm]
+        loose = [p for p in paths if os.path.normcase(os.path.abspath(p)) not in
+                 {os.path.normcase(t.path) for t in tracks}]
+
+        def relink(pairs):
+            """Le tracce della ripresa ora sono le copie riparate: REC continuera' a scrivere in quelle."""
+            for old, new in pairs:
+                for k, (p, name, tag, ch) in enumerate(take.files):
+                    if os.path.normcase(os.path.abspath(p)) == os.path.normcase(os.path.abspath(old)):
+                        take.files[k] = (new, name, tag, ch)
+                        take.clipped[k] = False
+            if pairs:
+                take.subtype = "FLOAT"
+
+        def after_tracks(pairs):
+            relink(pairs)
+            if loose:                       # poi i file non caricati nel progetto
+                QTimer.singleShot(0, lambda: self._declip_files(loose, relink))
+
+        if tracks:
+            self.main.declip_tracks(tracks, after=after_tracks)
+        elif loose:
+            self._declip_files(loose, relink)
+
+    def _declip_files(self, paths, relink):
+        """Tracce non caricate nel progetto: si riparano direttamente i file della registrazione
+        (nuova copia accanto all'originale, come per le tracce del progetto)."""
+        from .. import declip
+        from ..track import CACHE_DIR
+        main = self.main
+
+        def work(job):
+            out = []
+            for i, p in enumerate(paths):
+                if job.cancelled():
+                    break
+                job.progress.emit(i / len(paths), _('Ricostruisco i picchi: {v1}').format(v1=os.path.basename(p)))
+                info = declip.scan(p, job.cancelled)
+                if not info or not info["runs"]:
+                    continue
+                dst = declip.output_path(p, CACHE_DIR)
+                declip.declip_file(p, dst, None, job.cancelled)
+                out.append((p, dst))
+            return out
+
+        def done(res, cancelled):
+            if cancelled:
+                return
+            relink(res or [])
+            main.status(_("Elimina clip: {n} tracce riparate.").format(n=len(res or [])))
+
+        main.run_job(work, done, _("Elimina clip..."))
+
+    def _file_index(self, t, take):
+        for i, (p, *_r) in enumerate(take.files):
+            if os.path.normcase(os.path.abspath(p)) == os.path.normcase(t.path):
+                return i
+        return -1
+
+    def _take_clipped(self, t, take) -> bool:
+        """Durante la registrazione la spia CLIP di quel file si e' accesa?"""
+        i = self._file_index(t, take)
+        return 0 <= i < len(take.clipped) and bool(take.clipped[i])
+
     def _reset_clips(self):
         self.rec.reset_clips()
+        if self.rec.wave is not None:
+            self.rec.wave.clip_from = self.rec.wave.n
+        # aggiorna subito le spie, anche se l'ingresso e' chiuso (dopo lo STOP o con un ASIO esclusivo)
+        for r in self.rows:
+            r.hold, r.hold_t = 0.0, 0
+            r.set_level(0.0, False)
+        self._wave_dirty = True
+        self._update_waves()
 
     def config_changed(self, save=True):
         self._wave_dirty = True
@@ -634,11 +838,15 @@ class RecordPage(QWidget):
         self.main.player.pause()
         self.main.master_win.player.pause()
         session = self.e_session.text().strip() or R.default_session()
+        resume = self.last_take if self._resumable() else None
         try:
-            take = self.rec.start(self.cfg, self.folder, session, self.c_bits.currentData(), self.c_fmt.currentData())
+            take = self.rec.start(self.cfg, self.folder, session, self.c_bits.currentData(), self.c_fmt.currentData(),
+                                  resume=resume)
         except Exception as e:
             QMessageBox.critical(self, "REC", str(e))
             return
+        if resume is None:
+            self.cleared.clear()
         self._set_recording_ui(True)
         self.main.status(_("Registrazione in corso: {n} file in {folder}").format(n=len(take.files), folder=take.folder))
 
@@ -646,12 +854,15 @@ class RecordPage(QWidget):
         if not self.rec.recording:
             return
         take = self.rec.stop()
+        if take is not None:
+            d0 = self._dev(self.c_dev.currentData())
+            take.device = d0["name"] if d0 else ""
+            self.last_take = take
         self._set_recording_ui(False)
         d = self._dev(self.c_dev.currentData())
         if d is not None and R.is_exclusive(d):
             self.rec.close()                 # restituisce subito la scheda a Windows
         self._wave_dirty = True
-        self.e_session.setText(R.default_session())
         if take is None:
             return
         msg = _("Registrati {t} su {n} file in {folder}").format(t=fmt_hms(take.seconds), n=len(take.files),
@@ -662,20 +873,61 @@ class RecordPage(QWidget):
         if self.c_autoload.isChecked() and take.files and take.seconds > 0.5:
             self.load_take(take)
 
+    def _resumable(self) -> bool:
+        """REC dopo STOP riprende la stessa registrazione se dispositivo, cartella, sessione, ingressi
+        armati e qualita' sono gli stessi."""
+        t = self.last_take
+        if t is None:
+            return False
+        d = self._dev(self.c_dev.currentData())
+        session = self.e_session.text().strip() or R.default_session()
+        if d is None or d["name"] != t.device:
+            return False
+        if os.path.normcase(os.path.abspath(t.folder)) != os.path.normcase(
+                os.path.abspath(os.path.join(self.folder, R.safe(session)))):
+            return False
+        return self.rec.can_resume(t, self.cfg, self.c_bits.currentData(), self.c_fmt.currentData())
+
+    def new_session(self):
+        """Riparte da zero: nuovo nome di sessione, file nuovi, tempo e forma d'onda azzerati."""
+        if self.rec.recording:
+            return
+        self.last_take = None
+        self.cleared.clear()
+        self.rec.wave = None
+        self.rec.offset = 0
+        self.e_session.setText(R.default_session())
+        self.time_lbl.setText("0:00:00")
+        self._update_delete_button()
+        self._wave_dirty = True
+        self._update_waves()
+
     def _set_recording_ui(self, on: bool):
         self.b_rec.setStyleSheet(f"background:{theme.CLIP}; color:{theme.BG}; border-color:{theme.CLIP};" if on else "")
         self.b_rec.setText(_("● REGISTRAZIONE") if on else _("● REC"))
-        for w in (self.c_api, self.c_dev, self.c_sr, self.c_bits, self.c_fmt, self.e_folder, self.e_session):
+        for w in (self.c_api, self.c_dev, self.c_sr, self.c_bits, self.c_fmt, self.e_folder, self.e_session, self.b_new):
             w.setEnabled(not on)
         for r in self.rows:
             for w in (r.arm, r.st, r.tag):
                 w.setEnabled(not on)
         if not on:
             self.refresh_pairs()
+        self._update_delete_button()
 
     def load_take(self, take: R.TakeResult):
         """Le tracce registrate entrano nel progetto, con nome e strumento scelti nella schermata REC."""
         main = self.main
+        paths = {os.path.normcase(os.path.abspath(p)) for p, *_r in take.files}
+        already = [t for t in main.engine.tracks if os.path.normcase(t.path) in paths]
+        if already:
+            # ripresa dopo uno STOP: le tracce sono gia' nel progetto, si allungano con l'audio nuovo
+            for t in already:
+                t.reload_grown()
+            main.on_edit(already, _("Registrazione ripresa: tracce allungate"))
+            main.editor.refresh()
+            if main.project_path:
+                main.save_project()
+            return
         if main.engine.tracks:
             box = QMessageBox(self)
             box.setWindowTitle("REC")
@@ -704,7 +956,7 @@ class RecordPage(QWidget):
             if was_empty and not main.project_path:
                 main.project_path = project
                 main.save_project()            # progetto salvato accanto alle tracce registrate
-            main.show_view(0)
+            main.status(_("Tracce registrate caricate nel progetto: le trovi in MIXER ed EDITOR."))
 
         main.load_files(files, entries, on_done=after)
 
@@ -751,10 +1003,15 @@ class RecordPage(QWidget):
             cols = np.maximum.reduceat(data, edges, axis=0)       # (k, canali): picco per pixel
             db = 20 * np.log10(np.maximum(cols, 1e-6))
             lev = np.clip((db - WAVE_FLOOR_DB) / -WAVE_FLOOR_DB, 0, 1).astype(np.float32)
-            clp = cols >= 0.999
+            hot = data >= 0.999
+            hot[:min(wv.clip_from, n)] = False                    # azzerati con AZZERA CLIP
+            clp = np.logical_or.reduceat(hot, edges, axis=0)
         cursor = k if n else -1
         for r in self.rows:
             i = r.cfg.index
+            if i in self.cleared:
+                r.wave.set_data(np.zeros(0, np.float32), np.zeros(0, bool), 0, False, False)
+                continue
             if k and i < lev.shape[1]:
                 r.wave.set_data(lev[:, i], clp[:, i], cursor, r.cfg.armed or self._paired(i), self.rec.recording)
             else:
@@ -776,7 +1033,9 @@ class RecordPage(QWidget):
             clips = self.rec.clips
             for r in self.rows:
                 i = r.cfg.index
-                if i < len(pk):
+                if i in self.cleared and not r.cfg.armed:
+                    r.clear_level()               # traccia eliminata: livello fermo a zero (finche' non la riarmi)
+                elif i < len(pk):
                     r.set_level(float(pk[i]), bool(clips[i]))
         if self.rec.recording:
             el = self.rec.elapsed
@@ -791,7 +1050,12 @@ class RecordPage(QWidget):
             self.rec_info.setText(info)
         else:
             self.time_lbl.setStyleSheet("")
-            if self.rec.running:
+            if self.last_take is not None and self._resumable():
+                self.rec_info.setText(_("REC continua la registrazione da {t} negli stessi file. NUOVA SESSIONE per "
+                                        "ripartire da zero.").format(t=fmt_hms(self.last_take.seconds)))
+            elif self.last_take is not None:
+                self.rec_info.setText(_("Impostazioni cambiate: REC inizia una registrazione nuova (file nuovi)."))
+            elif self.rec.running:
                 self.rec_info.setText(_("Ingresso attivo: i meter mostrano i livelli. Arma i canali e premi REC."))
 
     def retranslate(self):

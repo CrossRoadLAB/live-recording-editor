@@ -2,7 +2,7 @@
 
 *[Versione italiana](README.it.md)*
 
-Version 1.8.0 · open source software (MIT license) · © 2026 CrossRoad LAB
+Version 1.8.1 · open source software (MIT license) · © 2026 CrossRoad LAB
 
 Record, edit, mix and master multitrack live concert recordings. Record straight from a digital
 mixer or audio interface, cut and align the tracks, mix them with a template built for live bands
@@ -114,6 +114,14 @@ Record the concert straight from the digital mixer or audio interface, one track
 - **Inputs**: each channel has an arm checkbox, name, instrument (the same tag used by the mixer,
   with the template's pan and settings), **ST** to join two inputs into one stereo file, and a meter
   with peak and CLIP. Names and choices are remembered for each device.
+- **DECLIP** repairs the recorded tracks that clipped: it rebuilds the clipped peaks (in a copy, see
+  *Declip* below) and turns off the CLIP lights and the red marks on the waveform. It works whether or
+  not the tracks are loaded in the project; if you continue the recording with REC, it goes on in the
+  repaired files. While recording it only turns off the lights.
+- **DELETE TRACK**: click the IN number (or the waveform) of a recorded channel to select it, then press
+  DELETE TRACK. After a confirmation the recorded file goes to the Recycle Bin (Trash on Mac), its
+  waveform disappears and its progress and level go back to zero (the meter comes back if you arm the input again), the track is removed from the project and the input is disarmed, so REC can still continue the recording with the
+  other tracks.
 - **Waveform**: while recording, each input draws its own waveform as it builds up
   (dB scale, so quiet channels are visible too; yellow above -6 dBFS, red where it clips).
   The view starts at 1 minute and doubles when it fills up, so the whole concert is always visible.
@@ -131,7 +139,12 @@ Record the concert straight from the digital mixer or audio interface, one track
   for every interface/mixer ever seen its driver, exact name, inputs, supported sample rates, when
   it was seen and the last error. Handy for support.
 - **After STOP** the tracks are loaded into the project (if a project is already open you can
-  choose new project / add / don't load) and the `.lrep` project is saved in the session folder.
+  choose new project / add / don't load) and the `.lrep` project is saved in the session folder. The
+  REC screen stays open, ready to continue; the tracks are in MIXER and EDITOR.
+- **STOP and REC again** continues the same recording from where it stopped: same files, time and
+  waveform carry on, and the tracks already in the project get longer. **NEW SESSION** starts again from
+  zero with new files. If you change the armed inputs, the quality or the device, REC starts a new
+  recording (continuing is possible with WAV; FLAC files cannot be reopened to add audio).
 
 ## Editor (EDITOR button or F2)
 
@@ -156,6 +169,7 @@ audio right away.
 | **MOVE** | Drags a track in time; if it is split, moves only the clip under the mouse, within the empty space, without covering other audio |
 | **AUTO ALIGN** | Aligns the other tracks to the selected one, see below |
 | **PHASE ALIGN** | Puts microphones on the same source in phase (delay + polarity), see below |
+| **DECLIP** | Rebuilds the peaks cut off by clipping, in the selected tracks or in all of them, see below |
 | **UNDO / REDO** (Ctrl+Z / Ctrl+Y) | Up to 100 steps |
 | Double-click the name | Renames the track, in the mixer too |
 
@@ -166,6 +180,16 @@ Turn it off to edit only the selected tracks.
 It shows delay and confidence for each track. Only offsets above 20 ms are preselected, i.e.
 recorders started at different times. Below that it is usually the acoustic delay between
 microphones, which is part of the sound.
+
+**DECLIP** repairs digital clipping: when an input overloads, the converter flattens the peaks (several
+samples in a row at the maximum value). Each flattened stretch is rebuilt from the healthy samples before
+and after it, redrawing the peak that was cut off. Only flat stretches at the top of the track are touched:
+a rounded peak of a low note is not mistaken for clipping, and the rest of the audio stays bit-identical.
+It is **non-destructive**: the result is written next to the original as `<name> declip.wav`
+(32-bit float, so rebuilt peaks above 0 dBFS are kept), the track switches to that file and UNDO
+(Ctrl+Z) switches back. Short clipping (up to a few milliseconds) is repaired very well; long, heavy
+overload is reduced but cannot be fully recovered. On the REC screen the same button repairs the
+tracks of the last recording that clipped.
 
 **PHASE ALIGN** handles exactly those small delays. Two microphones on the same source at different
 distances arrive a few milliseconds apart (34 cm = 1 ms), sometimes with opposite polarity (snare
@@ -319,6 +343,8 @@ lre/master_player.py real-time master playback
 lre/track.py         track model, cache, project save
 lre/edl.py           non-destructive editing (segment list per track)
 lre/align.py         automatic alignment
+lre/phase.py         phase alignment (delay + polarity)
+lre/declip.py        declip (rebuilds clipped peaks)
 lre/recorder.py      audio interface/mixer detection, multitrack recording, device log
 lre/i18n.py          translations
 lre/ui/              interface (PySide6): main window, editor, REC, mastering, preferences
@@ -334,8 +360,10 @@ build_mac_app.command Mac .app + .dmg
 
 ## Releasing a version (GitHub)
 
-1. Update `__version__` in `lre/__init__.py`.
-2. `git commit -am "Version 1.8.0"`, then `git tag v1.8.0 && git push origin main v1.8.0`
+1. Update `__version__` in `lre/__init__.py` (the workflow stops with an error if it does not match the tag) and add a `## <version>` section to `CHANGELOG.md` and
+   `CHANGELOG.it.md`: it becomes the text of the GitHub Release (English, with the Italian version
+   in a collapsible block), followed by the install notes and the license note.
+2. `git commit -am "Version 1.8.1"`, then `git tag v1.8.1 && git push origin main v1.8.1`
 3. GitHub Actions builds `Live-Recording-Editor-<version>-Windows.exe` and the Mac `.dmg` files
    (Apple Silicon and Intel) and attaches them to the Release. You can also start it by hand from
    **Actions > Build and release > Run workflow** (nothing is published: the files stay in the
@@ -343,6 +371,10 @@ build_mac_app.command Mac .app + .dmg
 
 If you make the first commit from Windows, mark the Mac script as executable:
 `git update-index --chmod=+x build_mac_app.command run.sh`
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## Translations
 

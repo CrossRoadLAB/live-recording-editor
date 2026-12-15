@@ -203,6 +203,37 @@ class Track:
         finally:
             r.close()
 
+    def swap_source(self, path: str):
+        """La traccia legge un altro file della stessa durata (es. la versione con ELIMINA CLIP).
+        Montaggio, parametri e nome restano; il progetto salvato punta al nuovo file."""
+        info = sf.info(path)
+        if info.frames != self.frames or info.samplerate != self.sr:
+            raise ValueError("durata o frequenza diverse")
+        self.path = os.path.abspath(path)
+        self.source_path = self.path
+        self.channels = min(info.channels, 2)
+        self.comp_curve_key = None           # il compressore va ricalcolato sul nuovo audio
+        self.compute_peaks()
+        self._tl_version = None
+        self.refresh_overview()
+
+    def reload_grown(self):
+        """Il file e' cresciuto (registrazione ripresa dopo uno STOP): si legge la nuova durata e il pezzo
+        nuovo viene aggiunto in fondo al montaggio."""
+        info = sf.info(self.source_path)
+        old = self.frames
+        if info.frames <= old:
+            return
+        self.frames = info.frames
+        if self.edl.is_identity(old):
+            self.edl = Edl(self.frames)
+        else:
+            self.edl = Edl(segments=list(self.edl.segs) + [(old, self.frames - old)], cuts=list(self.edl.cuts))
+        self.comp_curve_key = None
+        self.compute_peaks()
+        self._tl_version = None
+        self.refresh_overview()
+
     def compute_peaks(self):
         ov = OverviewBuilder(self.frames, bucket=PEAK_BLOCK)
         with self.open() as f:

@@ -2,7 +2,7 @@
 
 *[English version](README.md)*
 
-Versione 1.8.0 · software open source (licenza MIT) · © 2026 CrossRoad LAB
+Versione 1.8.1 · software open source (licenza MIT) · © 2026 CrossRoad LAB
 
 Editor per il mix delle registrazioni multitraccia dei concerti. Il template predefinito è la
 "Scheda tecnica di mixaggio" (panning, volumi, EQ e compressori per batteria, basso, chitarre,
@@ -105,6 +105,13 @@ Registra il concerto direttamente dal mixer digitale o dalla scheda audio, una t
 - **Ingressi**: per ogni canale c'e' la casella per armarlo, nome, strumento (lo stesso tag del mixer, con pan e
   impostazioni del template), **ST** per unire due ingressi in un file stereo, meter con picco e CLIP.
   Nomi e scelte vengono ricordati per ogni dispositivo.
+- **ELIMINA CLIP** ripara le tracce registrate che hanno clippato: ricostruisce i picchi tagliati (in una
+  copia, vedi *Elimina clip* più sotto) e spegne le spie CLIP e i segni rossi sulla forma d'onda. Funziona
+  sia con le tracce caricate nel progetto sia senza; se poi continui la registrazione con REC, prosegue nei
+  file riparati. Durante la registrazione spegne solo le spie.
+- **ELIMINA TRACCIA**: clic sul numero IN (o sulla forma d'onda) di un canale registrato per selezionarlo,
+  poi ELIMINA TRACCIA. Dopo la conferma il file registrato va nel Cestino, la sua forma d'onda sparisce e
+  avanzamento e livello tornano a zero (il meter torna se riarmi l'ingresso), la traccia viene tolta dal progetto e l'ingresso viene disarmato, così REC può ancora continuare la registrazione con le altre tracce.
 - **Forma d'onda**: durante la registrazione ogni ingresso mostra la sua forma d'onda che si compone man mano
   (scala in dB, cosi' si vedono bene anche i canali bassi; giallo sopra -6 dBFS, rosso dove clippa).
   La finestra parte da 1 minuto e raddoppia quando si riempie, quindi si vede sempre tutto il concerto.
@@ -120,7 +127,12 @@ Registra il concerto direttamente dal mixer digitale o dalla scheda audio, una t
   nella cartella delle registrazioni: sistema, versione PortAudio, ASIO attivo, e per ogni scheda/mixer mai visto
   driver, nome esatto, ingressi, frequenze supportate, quando e' stato visto e l'ultimo errore. Utile per il supporto.
 - **Dopo lo STOP** le tracce entrano nel progetto (o, se c'e' gia' un progetto aperto, puoi scegliere nuovo progetto /
-  aggiungi / non caricare) e il progetto `.lrep` viene salvato nella cartella della sessione.
+  aggiungi / non caricare) e il progetto `.lrep` viene salvato nella cartella della sessione. La schermata
+  REC resta aperta, pronta per continuare; le tracce le trovi in MIXER ed EDITOR.
+- **STOP e poi di nuovo REC** continua la stessa registrazione dal punto in cui si era fermata: stessi file,
+  il tempo e la forma d'onda proseguono e le tracce già nel progetto si allungano. **NUOVA SESSIONE**
+  riparte da zero con file nuovi. Se cambi ingressi armati, qualità o dispositivo, REC inizia una
+  registrazione nuova (si può continuare con il WAV; i file FLAC non si possono riaprire per aggiungere audio).
 
 ## Editor (tasto EDITOR o F2)
 
@@ -145,6 +157,7 @@ ed export usano subito l'audio montato.
 | **SPOSTA** | Trascina una traccia nel tempo; se è divisa, sposta solo la clip sotto il mouse, dentro lo spazio vuoto, senza coprire altro audio |
 | **ALLINEA AUTO** | Allinea le altre tracce alla traccia selezionata, vedi sotto |
 | **IN FASE** | Mette in fase i microfoni della stessa sorgente (ritardo + polarità), vedi sotto |
+| **ELIMINA CLIP** | Ricostruisce i picchi tagliati dalla saturazione nelle tracce selezionate, o in tutte, vedi sotto |
 | **ANNULLA / RIPETI** (Ctrl+Z / Ctrl+Y) | Fino a 100 passi |
 | Doppio clic sul nome | Rinomina la traccia, anche nel mixer |
 
@@ -155,6 +168,16 @@ sincronizzate. Toglilo per modificare solo le tracce selezionate.
 campione. Mostra ritardo e confidenza per ogni traccia. Sono preselezionati solo gli spostamenti
 oltre 20 ms, cioè registratori partiti in momenti diversi. Sotto quella soglia di solito è il
 ritardo acustico tra microfoni, che fa parte del suono.
+
+**ELIMINA CLIP** ripara il clipping digitale: quando un ingresso satura, il convertitore spiana i picchi
+(più campioni di fila al valore massimo). Ogni tratto spianato viene ricostruito dai campioni sani prima e
+dopo, ridisegnando il picco tagliato. Vengono toccati solo i tratti piatti in cima alla traccia: il picco
+arrotondato di una nota grave non viene scambiato per clip, e il resto dell'audio resta identico.
+È **non distruttivo**: il risultato viene scritto accanto all'originale come `<nome> declip.wav`
+(32 bit float, così i picchi ricostruiti sopra 0 dBFS si conservano), la traccia passa a quel file e
+ANNULLA (Ctrl+Z) torna all'originale. Le clip brevi (fino a qualche millisecondo) si riparano molto bene;
+una saturazione lunga e pesante si attenua ma non si recupera del tutto. Nella schermata REC lo stesso tasto ripara
+le tracce dell'ultima registrazione che hanno clippato.
 
 **IN FASE** si occupa proprio di quei piccoli ritardi. Due microfoni sulla stessa sorgente a distanze
 diverse arrivano sfasati di qualche millisecondo (34 cm = 1 ms), a volte con polarità opposta
@@ -293,6 +316,10 @@ normalizzazione → drive → compressore → EQ scheda (HPF + campane) → EQ g
 - Esportazione MP3: usa `lameenc`. Se manca, usa `ffmpeg` quando è installato.
 - Riproduzione: usa `sounddevice` (PortAudio) sull'uscita audio predefinita del sistema.
 
+## Novità
+
+Vedi [CHANGELOG.it.md](CHANGELOG.it.md).
+
 ## Licenza
 
 Il codice sorgente è rilasciato con licenza **MIT** (vedi [LICENSE](LICENSE)).
@@ -316,6 +343,8 @@ lre/master_player.py ascolto in tempo reale del master
 lre/track.py         modello traccia, cache, salvataggio progetto
 lre/edl.py           montaggio non distruttivo (elenco di segmenti per traccia)
 lre/align.py         allineamento automatico
+lre/phase.py         messa in fase (ritardo + polarità)
+lre/declip.py        elimina clip (ricostruisce i picchi tagliati)
 lre/recorder.py      rilevamento schede audio/mixer, registrazione multitraccia, registro dispositivi
 lre/ui/editor.py     schermata editor
 lre/ui/record.py     schermata REC
@@ -328,8 +357,10 @@ assets/              icona
 
 ## Pubblicare una versione (GitHub)
 
-1. Aggiorna `__version__` in `lre/__init__.py`.
-2. `git commit -am "Versione 1.8.0"` e poi `git tag v1.8.0 && git push origin main v1.8.0`
+1. Aggiorna `__version__` in `lre/__init__.py` (se non corrisponde al tag il workflow si ferma con un errore) e aggiungi una sezione `## <versione>` in `CHANGELOG.md` e
+   `CHANGELOG.it.md`: diventa il testo della Release su GitHub (in inglese, con la versione italiana in
+   un riquadro apribile), seguito dalle istruzioni di installazione e dalla nota sulla licenza.
+2. `git commit -am "Versione 1.8.1"` e poi `git tag v1.8.1 && git push origin main v1.8.1`
 3. GitHub Actions costruisce da solo `Live-Recording-Editor-<versione>-Windows.exe` e i `.dmg` per Mac
    Apple Silicon e Intel, e li allega alla Release. Si può anche lanciare a mano dalla scheda
    **Actions > Build and release > Run workflow** (senza pubblicare: i file restano tra gli Artifacts).

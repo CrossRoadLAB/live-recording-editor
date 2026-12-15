@@ -27,7 +27,7 @@ from .editor import EditorPage, UndoStack
 from .master_window import MasterWindow
 from .prefs import PreferencesDialog
 from .record import RecordPage
-from .widgets import ChannelStrip, EqCurve, Job, LevelMeter, MixerBox, ProgressBar, WaveformView
+from .widgets import ChannelStrip, EqCurve, FlowLayout, Job, LevelMeter, MixerBox, ProgressBar, WaveformView
 from ..i18n import _
 
 APP_NAME = "Live Recording Editor"
@@ -504,9 +504,18 @@ class MainWindow(QMainWindow):
     def _build_header(self):
         h = QFrame()
         h.setObjectName("header")
-        lay = QHBoxLayout(h)
-        lay.setContentsMargins(10, 8, 10, 8)
-        lay.setSpacing(6)
+        flow = FlowLayout(h, hspacing=14, vspacing=6)   # su schermi stretti va a capo invece di tagliare i tasti
+        flow.setContentsMargins(10, 8, 10, 8)
+
+        def group():
+            w = QWidget()
+            gl = QHBoxLayout(w)
+            gl.setContentsMargins(0, 0, 0, 0)
+            gl.setSpacing(6)
+            flow.addWidget(w)
+            return w, gl
+
+        _g, lay = group()
         icon = QLabel()
         icon.setPixmap(QPixmap(asset("icon.png")).scaled(26, 26, Qt.AspectRatioMode.KeepAspectRatio,
                                                          Qt.TransformationMode.SmoothTransformation))
@@ -515,7 +524,7 @@ class MainWindow(QMainWindow):
         title.setFont(theme.mono_font(11, True))
         lay.addWidget(icon)
         lay.addWidget(title)
-        lay.addSpacing(14)
+        _g, lay = group()
         self.b_file = QPushButton(_("FILE  ▾"))
         self.b_file.setToolTip(_("Tracce e progetti"))
         self.file_menu = QMenu(self)
@@ -557,13 +566,9 @@ class MainWindow(QMainWindow):
                 b.clicked.connect(lambda _u=False, i=idx: self.show_view(i))
             lay.addWidget(b)
         self.v_mixer.setChecked(True)
-        lay.addSpacing(14)
 
         # --- strumenti del MIXER (nascosti in EDITOR e MASTER)
-        self.mixer_tools = QWidget()
-        ml = QHBoxLayout(self.mixer_tools)
-        ml.setContentsMargins(0, 0, 0, 0)
-        ml.setSpacing(6)
+        self.mixer_tools, ml = group()
 
         def btn(text, fn, tip="", primary=False):
             b = QPushButton(text)
@@ -579,7 +584,7 @@ class MainWindow(QMainWindow):
         self.b_auto = btn(_("3 MIX AUTO"), self.auto_mix, _("Applica la scheda: volumi, pan, EQ, compressori e master"), True)
         ml.addSpacing(14)
         self.b_exp = btn(_("ESPORTA"), self.export, _("WAV / FLAC / MP3, mix o tracce singole"))
-        ml.addStretch(1)
+        self.mixer_opts, ml = group()          # impostazioni del mixer: gruppo a parte, puo' andare a capo
 
         def lab(t):
             l = QLabel(t)
@@ -608,18 +613,13 @@ class MainWindow(QMainWindow):
         self.s_norm.setToolTip(_("Target della normalizzazione"))
         self.s_norm.valueChanged.connect(self._settings_changed)
         ml.addWidget(self.s_norm)
-        lay.addWidget(self.mixer_tools, 1)
 
         # --- strumenti del MASTER (i tasti della schermata di mastering, mostrati solo in MASTER)
-        self.master_tools = QWidget()
-        self.master_tools_lay = QHBoxLayout(self.master_tools)
-        self.master_tools_lay.setContentsMargins(0, 0, 0, 0)
-        self.master_tools_lay.setSpacing(6)
+        self.master_tools, self.master_tools_lay = group()
         self.master_tools.hide()
-        lay.addWidget(self.master_tools, 1)
-        self.header_fill = QWidget()                # in EDITOR la barra resta pulita
+        self.header_fill, _gl = group()            # in EDITOR la barra resta pulita
         self.header_fill.hide()
-        lay.addWidget(self.header_fill, 1)
+        h.setMinimumWidth(1)
         return h
 
     def _build_transport(self):
@@ -884,7 +884,8 @@ class MainWindow(QMainWindow):
         self.v_master.setChecked(i == 2)
         self.v_rec.setChecked(i == 3)
         # prima si nasconde quello che esce, poi si mostra quello che entra: mai due gruppi visibili insieme
-        groups = ((self.mixer_tools, i == 0), (self.master_tools, i == 2), (self.header_fill, i in (1, 3)))
+        groups = ((self.mixer_tools, i == 0), (self.mixer_opts, i == 0), (self.master_tools, i == 2),
+                  (self.header_fill, i in (1, 3)))
         for w_, show in groups:
             if not show:
                 w_.hide()
@@ -908,6 +909,64 @@ class MainWindow(QMainWindow):
             self.status(_('{label}.  Durata progetto {v2}').format(label=label, v2=fmt_time(self.engine.length / self.engine.sr)))
         if self.master_win.src:
             self.master_win.status(_("Il montaggio e' cambiato: premi AGGIORNA MIX per riportarlo nel mastering."))
+
+    def declip_tracks(self, tracks: list[Track], after=None):
+        """ELIMINA CLIP sulle tracce indicate: trova i picchi tagliati e li ricostruisce in un nuovo file
+        (l'originale resta intatto; ANNULLA torna all'originale)."""
+        from .. import declip
+        tracks = [t for t in tracks if t in self.engine.tracks]
+        if not tracks or self.job is not None:
+            return
+        self.player.pause()
+        self.master_win.player.pause()
+
+        def work(job):
+            out = []
+            n = len(tracks)
+            for i, t in enumerate(tracks):
+                if job.cancelled():
+                    break
+                job.progress.emit(i / n, _('Cerco le clip: {v1}').format(v1=t.p.name))
+                info = declip.scan(t.source_path, job.cancelled)
+                if not info or info["runs"] == 0:
+                    out.append((t, info, None))
+                    continue
+                dst = declip.output_path(t.path, CACHE_DIR)
+                job.progress.emit(i / n, _('Ricostruisco i picchi: {v1}').format(v1=t.p.name))
+                declip.declip_file(t.source_path, dst,
+                                   lambda f, i=i: job.progress.emit((i + f) / n, ""), job.cancelled)
+                out.append((t, info, dst))
+            return out
+
+        def done(res, cancelled):
+            if cancelled or not res:
+                self.status(_("Elimina clip annullato."))
+                return
+            fixed = [(t, info, dst) for t, info, dst in res if dst]
+            old_paths = {t.uid: t.path for t, _i, _d in fixed}
+            if fixed:
+                self.undo.push(self.engine.tracks, _("Elimina clip"))
+                for t, _info, dst in fixed:
+                    t.swap_source(dst)
+                self.on_edit([t for t, _i, _d in fixed])
+                self.editor.refresh()
+            lines = []
+            for t, info, dst in res:
+                if dst:
+                    lines.append(_("{v1}: {n} picchi tagliati ricostruiti ({ms:.0f} ms in tutto)").format(
+                        v1=t.p.name, n=info["runs"], ms=info["seconds"] * 1000))
+                else:
+                    lines.append(_("{v1}: nessuna clip").format(v1=t.p.name))
+            self.status(_("Elimina clip: {n} tracce riparate.").format(n=len(fixed)))
+            msg = "\n".join(lines)
+            if fixed:
+                msg += "\n\n" + _("I file originali non sono stati modificati: le tracce ora leggono le copie "
+                                     "'declip' accanto agli originali. ANNULLA (Ctrl+Z) torna agli originali.")
+            QMessageBox.information(self, _("Elimina clip"), msg)
+            if after:
+                after([(old_paths[t.uid], dst) for t, _i, dst in fixed])
+
+        self.run_job(work, done, _("Elimina clip..."))
 
     def move_track(self, t: Track, index: int):
         """Sposta una traccia nella posizione indicata (ordine dei canali e delle tracce esportate)."""

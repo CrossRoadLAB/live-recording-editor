@@ -1,0 +1,77 @@
+# Novità
+
+*[English version](CHANGELOG.md)*
+
+## 1.8.1
+
+### Nuovo
+- **La registrazione continua dopo lo STOP**: premendo di nuovo REC si prosegue la stessa registrazione
+  dal punto in cui si era fermata (stessi file, il tempo e la forma d'onda proseguono) e le tracce già
+  nel progetto si allungano. **NUOVA SESSIONE** riparte da zero con file nuovi. Funziona con il WAV; con
+  il FLAC, o dopo aver cambiato ingressi, qualità o dispositivo, REC inizia una registrazione nuova e la
+  schermata lo segnala.
+- **ELIMINA CLIP** (editor e schermata REC): ricostruisce i picchi tagliati dal clipping digitale.
+  Vengono toccati solo i tratti piatti in cima alla traccia; il resto dell'audio resta identico. Non
+  distruttivo: scrive `<nome> declip.wav` accanto all'originale e ANNULLA torna all'originale.
+- Nella schermata REC **ELIMINA CLIP sostituisce AZZERA CLIP**: un solo tasto ripara le tracce registrate
+  che hanno clippato (caricate nel progetto o no) e spegne spie CLIP e segni rossi; durante la
+  registrazione spegne solo le spie. Continuando la registrazione dopo la riparazione si prosegue nei file
+  riparati.
+- Dopo lo STOP l'app **resta nella schermata REC** invece di passare al mixer.
+- **ELIMINA TRACCIA** nella schermata REC: seleziona un canale registrato (clic sul numero IN o sulla
+  forma d'onda) ed elimina il suo file. Dopo la conferma il file va nel Cestino, la sua forma d'onda
+  sparisce, avanzamento e livello tornano a zero, la traccia viene tolta dal progetto e l'ingresso viene disarmato,
+  così la registrazione può continuare con le altre tracce.
+- Le note delle release ora vengono prese da questo file.
+
+### Corretto
+- Le spie CLIP, i valori di picco e i segni rossi ora si spengono davvero, anche con l'ingresso chiuso
+  (dopo lo STOP o con un driver ASIO generico).
+- I canali registrati senza nome venivano salvati tutti come `01 CH.wav`, `02 CH.wav`...: ora il nome del
+  file contiene il numero dell'ingresso (`01 CH 01.wav`).
+- Le barre dei tasti non tagliano più le scritte (per esempio "SU TUTTE LE TRACCE" e "ONDA NORMALIZZATA"
+  nell'editor, i tasti del mixer sugli schermi da 1366 pixel): quando lo spazio non basta, la barra
+  dell'editor e quella in alto vanno su una seconda riga.
+- Il tasto della cartella nella schermata REC mostrava solo un punto.
+
+## 1.8.0
+
+Prima versione pubblica.
+
+### Registrazione (REC)
+- Registrazione multitraccia da mixer digitali e schede audio, con rilevamento automatico dei
+  dispositivi (Soundcraft, Behringer/Midas, Allen & Heath, Yamaha, PreSonus, Zoom...). Scegli gli
+  ingressi, dai a ogni canale nome e strumento, unisci le coppie stereo.
+- Qualità 44.1–96 kHz, 16/24 bit o 32 bit float, WAV o FLAC; cartella di destinazione e nome della
+  sessione, con spazio libero e autonomia.
+- Forma d'onda dal vivo per ogni ingresso, meter con picco e spie CLIP.
+- Scrittura su disco sicura (thread separato, salvataggi periodici) e conteggio delle interruzioni; la
+  registrazione continua nelle altre schermate. Allo STOP le tracce entrano nel progetto.
+- ASIO su Windows solo se c'è il driver ASIO di un mixer o di una scheda: i driver generici (ASIO4ALL,
+  Realtek ASIO) non vengono mai aperti da soli, così cuffie e casse del PC continuano a funzionare.
+- Registro automatico dei dispositivi (`dispositivi.txt`) per l'assistenza.
+
+### Mixer
+- Scheda di mixaggio per band live: pan, livelli, EQ e apertura stereo per strumento, MIX AUTO.
+- **Compressore per strumento** (cassa, rullante, overhead, tom, basso, chitarre distorte, tastiera,
+  voce principale, cori): ratio, attack, release e riduzione obiettivo; la soglia viene calcolata sulla
+  registrazione. Prima EQ, poi compressore.
+- Tasto **Ø** (polarità) su ogni striscia.
+- Esportazione WAV 16/24, FLAC, MP3 128/256/320, come mix unico o tracce singole.
+
+### Editor
+- Montaggio non distruttivo: elimina, silenzio, ritaglia, dividi in clip, sposta, allinea auto,
+  annulla/ripeti.
+- **IN FASE**: mette in fase i microfoni della stessa sorgente (batteria con gli overhead, rullante
+  sopra/sotto, basso DI/ampli), con ritardi sotto il millisecondo e polarità.
+
+### Mastering
+- Catena di mastering con EQ grafico (automatico o manuale), compressore di gruppo, saturazione e
+  limiter true peak; 12 preset per genere, AUTO MASTER, confronto A/B allo stesso volume, traccia di
+  riferimento.
+- Esportazione per streaming, download, CD, vinile e MP3 con rapporto di qualità.
+
+### Altro
+- Interfaccia in 9 lingue (italiano, inglese, spagnolo, francese, tedesco, portoghese, russo, cinese,
+  giapponese), cambiabile senza riavviare.
+- `.exe` per Windows e `.dmg` per Mac (Apple Silicon e Intel); i progetti `.lrep` si aprono con doppio clic.

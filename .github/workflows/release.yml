@@ -2,8 +2,8 @@
 # anyone can run locally (build_exe.bat, build_mac_app.command).
 #
 # - Publish a version: update __version__ in lre/__init__.py, then
-#       git tag v1.8.0 && git push origin v1.8.0
-#   -> a "v1.8.0" Release is created with the files attached.
+#       git tag v1.8.1 && git push origin v1.8.1
+#   -> a "v1.8.1" Release is created with the files attached.
 # - Test build without publishing: Actions tab > "Build and release" > Run workflow
 #   -> download the files from the run page (Artifacts section).
 
@@ -18,7 +18,27 @@ permissions:
   contents: write
 
 jobs:
+  # Prima di costruire: il tag (v1.8.1) deve corrispondere a __version__ in lre/__init__.py,
+  # altrimenti i file e la finestra "Informazioni" dell'app avrebbero il numero sbagliato.
+  check-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag and app version must match
+        run: |
+          V=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' lre/__init__.py)
+          echo "App version (lre/__init__.py): $V"
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            T="${GITHUB_REF_NAME#v}"
+            echo "Tag: $T"
+            if [ "$T" != "$V" ]; then
+              echo "::error file=lre/__init__.py::The tag is v$T but lre/__init__.py says $V. Set __version__ = \"$T\", commit, then delete and push the tag again."
+              exit 1
+            fi
+          fi
+
   windows:
+    needs: check-version
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,9 +60,8 @@ jobs:
           path: out/*
 
   mac:
-    timeout-minutes: 60
+    needs: check-version
     strategy:
-      fail-fast: false              # one Mac failing does not cancel the other
       matrix:
         include:
           - runner: macos-15          # Apple Silicon (M1, M2, M3...)
@@ -68,22 +87,40 @@ jobs:
           path: out/*
 
   release:
-    # Publishes even if one Mac build failed: its .dmg can be added later with "Re-run failed jobs"
-    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') && needs.windows.result == 'success' }}
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: [windows, mac]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: out
           merge-multiple: true
+      - name: Release notes from CHANGELOG
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          # the "## <version>" section of each changelog, up to the next "## "
+          section() { awk -v v="## $V" '$0==v{f=1;next} /^## /{f=0} f' "$1"; }
+          {
+            section CHANGELOG.md
+            echo
+            echo "<details><summary>Italiano</summary>"
+            echo
+            section CHANGELOG.it.md
+            echo
+            echo "</details>"
+            echo
+            echo "---"
+            echo
+            echo "**Windows**: download the \`.exe\` and run it (Windows may show \"Windows protected your PC\": More info > Run anyway)."
+            echo "**Mac**: download the \`.dmg\` for your Mac (Apple Silicon = M1/M2/M3/M4, Intel = Macs up to 2020), drag the app to Applications and on first launch right-click > Open."
+            echo "To record from a USB mixer on Windows, install the manufacturer's ASIO driver."
+            echo
+            echo "**License**: the source code is MIT. The Windows \`.exe\` includes the Steinberg ASIO SDK, used under the GNU GPL v3, so the Windows executable as a whole is distributed under GPLv3 (see \`LICENSE\` and \`LICENSE-GPL-3.0.txt\`). The Mac builds are MIT."
+          } > notes.md
+          cat notes.md
       - uses: softprops/action-gh-release@v2
         with:
           files: out/*
+          body_path: notes.md
           generate_release_notes: true
-          body: |
-            **Windows**: download the `.exe` and run it (Windows may show "Windows protected your PC": More info > Run anyway).
-            **Mac**: download the `.dmg` for your Mac (Apple Silicon = M1/M2/M3/M4, Intel = Macs up to 2020), drag the app to Applications and on first launch right-click > Open.
-            To record from a USB mixer on Windows, install the manufacturer's ASIO driver.
-
-            **License**: the source code is MIT. The Windows `.exe` includes the Steinberg ASIO SDK, used under the GNU GPL v3, so the Windows executable as a whole is distributed under GPLv3 (see `LICENSE` and `LICENSE-GPL-3.0.txt`). The Mac builds are MIT.

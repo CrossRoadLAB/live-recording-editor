@@ -425,3 +425,35 @@
 422|retrasar {ms:.2f} ms
 423|adelantar {ms:.2f} ms
 424|Fase respecto a {v1}
+425|Apaga los indicadores CLIP y las marcas rojas de la forma de onda. No cambia el audio ya grabado: si un canal satura, baja su ganancia en el mezclador.
+426|ELIMINAR CLIP
+427|Reconstruye los picos recortados en las pistas de la última grabación que saturaron (crea una copia, los originales quedan intactos)
+428|No hay grabación que reparar: graba y pulsa STOP.
+429|Las pistas de la última grabación no están en el proyecto: cárgalas (al pulsar STOP o con FILE > Añadir pistas) y vuelve a intentarlo.
+430|Eliminar clip...
+431|Eliminar clip
+432|Eliminar clip cancelado.
+433|Los archivos originales no se han modificado: las pistas ahora leen las copias 'declip' junto a los originales. DESHACER (Ctrl+Z) vuelve a los originales.
+434|Eliminar clip: {n} pistas reparadas.
+435|Buscando clips: {v1}
+436|{v1}: sin clips
+437|Reconstruye los picos recortados por la saturación (clipping) en las pistas seleccionadas, o en todas. Crea una copia: los originales quedan intactos
+438|Reconstruyendo picos: {v1}
+439|{v1}: {n} picos recortados reconstruidos ({ms:.0f} ms en total)
+440|NUEVA SESIÓN
+441|Tras un STOP, REC continúa la misma grabación desde donde se detuvo. NUEVA SESIÓN vuelve a empezar desde cero con archivos nuevos.
+442|Grabación reanudada: pistas alargadas
+443|Ajustes cambiados: REC inicia una grabación nueva (archivos nuevos).
+444|REC continúa la grabación desde {t} en los mismos archivos. NUEVA SESIÓN para empezar desde cero.
+445|Clic para seleccionar la pista (ELIMINAR PISTA)
+446|ELIMINAR PISTA
+447|Elimina el archivo grabado de la pista seleccionada (clic en el número IN o en la forma de onda): va a la Papelera y se quita del proyecto
+448|Eliminar pista
+449|en la Papelera
+450|¿Eliminar la pista grabada "{v1}" ({file}, {t})?\n\nEl archivo va a la Papelera y la pista se quita del proyecto.
+451|eliminado
+452|Pista "{v1}" eliminada ({where}).
+453|Repara las pistas grabadas que saturaron: reconstruye los picos recortados (en una copia, el original se conserva) y apaga indicadores y marcas rojas. Durante la grabación solo apaga los indicadores.
+454|No hay clips en las pistas grabadas: indicadores reiniciados.
+455|Pistas grabadas cargadas en el proyecto: las encontrarás en MIXER y EDITOR.
+456|Indicadores reiniciados. Los clips se reparan después del STOP.

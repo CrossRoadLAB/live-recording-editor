@@ -285,6 +285,12 @@ class TakeResult:
     files: list = field(default_factory=list)       # (percorso, nome, tag, canali)
     seconds: float = 0.0
     overflows: int = 0
+    clipped: list = field(default_factory=list)     # per file: la spia CLIP si e' accesa durante la ripresa
+    cols: list = field(default_factory=list)        # ingressi di ogni file (per poter riprendere)
+    sr: int = 0
+    subtype: str = ""
+    fmt: str = "WAV"
+    device: str = ""                                # impostato dalla schermata REC
 
 
 WAVE_RATE = 20          # colonne di forma d'onda al secondo (una ogni 50 ms)
@@ -300,6 +306,7 @@ class WaveHistory:
         self.hop = max(1, int(sr // WAVE_RATE))
         self.data = np.zeros((1200, channels), dtype=np.float32)
         self.n = 0
+        self.clip_from = 0          # AZZERA CLIP: i segni rossi prima di questo punto non si mostrano piu'
         self._acc = np.zeros(channels, dtype=np.float32)
         self._acc_n = 0
 
@@ -346,6 +353,9 @@ class Recorder:
         self.take: TakeResult | None = None
         self.started_at = 0.0
         self.wave: WaveHistory | None = None             # forma d'onda della registrazione in corso / ultima
+        self.take_clips = np.zeros(0, dtype=bool)
+        self._plan_cols = []
+        self.offset = 0                                  # campioni gia' scritti prima di uno STOP (ripresa)
 
     # ------------------------------------------------------------------ ingresso
     @property
@@ -389,6 +399,7 @@ class Recorder:
         np.maximum(self.peaks, pk, out=self.peaks)
         self.clips |= pk >= 0.999
         if self.recording:
+            self.take_clips |= pk >= 0.999            # non si azzera con AZZERA CLIP: serve a ELIMINA CLIP
             self._q.put(indata.copy())
 
     def read_peaks(self) -> np.ndarray:
@@ -420,12 +431,26 @@ class Recorder:
         size = {"PCM_16": 2, "PCM_24": 3, "FLOAT": 4}.get(subtype, 3)
         return self.sr * n * size
 
-    def start(self, cfg: list[ChannelCfg], folder: str, session: str, subtype: str, fmt: str = "WAV") -> TakeResult:
+    def can_resume(self, take: TakeResult | None, cfg: list[ChannelCfg], subtype: str, fmt: str) -> bool:
+        """STOP e poi REC continua gli stessi file se nulla e' cambiato (ingressi armati, qualita', formato).
+        Solo WAV: il FLAC non si puo' riaprire per aggiungere audio."""
+        if take is None or not take.files or fmt != "WAV" or take.fmt != "WAV":
+            return False
+        if take.sr != self.sr or (take.subtype != subtype and take.subtype != "FLOAT"):
+            return False                  # dopo ELIMINA CLIP i file sono float: si puo' continuare a scriverci
+        if [cols for cols, _n, _t in self.plan(cfg)] != take.cols:
+            return False
+        return all(os.path.exists(p) for p, *_r in take.files)
+
+    def start(self, cfg: list[ChannelCfg], folder: str, session: str, subtype: str, fmt: str = "WAV",
+              resume: TakeResult | None = None) -> TakeResult:
         if not self.running:
             raise RuntimeError("Ingresso non aperto")
         plan = self.plan(cfg)
         if not plan:
             raise RuntimeError("Nessun canale armato")
+        if resume is not None and self.can_resume(resume, cfg, subtype, fmt):
+            return self._resume(resume)
         out_dir = os.path.join(folder, safe(session))
         os.makedirs(out_dir, exist_ok=True)
         ext = ".flac" if fmt == "FLAC" else ".wav"
@@ -435,7 +460,7 @@ class Recorder:
         self.take = TakeResult(folder=out_dir)
         used = set()
         for n, (cols, name, tag) in enumerate(plan, 1):
-            base = f"{n:02d} {safe(name) or f'CH {cols[0] + 1:02d}'}"
+            base = f"{n:02d} {safe(name or f'CH {cols[0] + 1:02d}')}"
             while base.lower() in used:
                 base += "_"
             used.add(base.lower())
@@ -446,11 +471,41 @@ class Recorder:
             f = sf.SoundFile(path, "w", self.sr, len(cols), subtype=subtype, format=fmt)
             self._files.append((cols, f))
             self.take.files.append((path, name or f"CH {cols[0] + 1:02d}", tag, len(cols)))
+        self.take.cols = [cols for cols, _n, _t in plan]
+        self.take.sr, self.take.subtype, self.take.fmt = self.sr, subtype, fmt
+        self.offset = 0
         self._q = queue.Queue()
         self.frames = 0
         self.overflows = 0
         self.reset_clips()
+        self.take_clips = np.zeros(self.channels, dtype=bool)
         self.wave = WaveHistory(self.channels, self.sr)
+        self._writer = threading.Thread(target=self._write_loop, daemon=True, name="lre-rec-writer")
+        self._writer.start()
+        self.started_at = time.monotonic()
+        self.recording = True
+        return self.take
+
+    def _resume(self, take: TakeResult) -> TakeResult:
+        """Riapre i file della ripresa precedente e continua a scrivere dalla fine: tempo, forma d'onda e
+        file proseguono da dove si era premuto STOP."""
+        self._files = []
+        frames = None
+        for cols, (path, *_r) in zip(take.cols, take.files):
+            f = sf.SoundFile(path, "r+")
+            f.seek(0, sf.SEEK_END)
+            frames = f.frames if frames is None else min(frames, f.frames)
+            self._files.append((cols, f))
+        self.take = take
+        self.offset = frames or 0
+        self._q = queue.Queue()
+        self.frames = 0
+        self.overflows = take.overflows
+        self.reset_clips()
+        if len(self.take_clips) != self.channels:
+            self.take_clips = np.zeros(self.channels, dtype=bool)
+        if self.wave is None or self.wave.channels != self.channels:
+            self.wave = WaveHistory(self.channels, self.sr)
         self._writer = threading.Thread(target=self._write_loop, daemon=True, name="lre-rec-writer")
         self._writer.start()
         self.started_at = time.monotonic()
@@ -493,6 +548,7 @@ class Recorder:
         self._q.put(_STOP)
         if self._writer is not None:
             self._writer.join(timeout=30)
+        self._plan_cols = list(self._files)
         for _c, f in self._files:
             try:
                 f.close()
@@ -501,8 +557,9 @@ class Recorder:
         self._files = []
         take = self.take
         if take is not None:
-            take.seconds = self.frames / self.sr
+            take.seconds = (self.offset + self.frames) / self.sr
             take.overflows = self.overflows
+            take.clipped = [bool(self.take_clips[cols].any()) for cols, _f in self._plan_cols]
         return take
 
     @property
@@ -516,7 +573,8 @@ class Recorder:
 
     @property
     def elapsed(self) -> float:
-        return self.frames / self.sr if self.sr else 0.0
+        """Durata della ripresa, comprese le parti prima di uno STOP se si e' ripreso."""
+        return (self.offset + self.frames) / self.sr if self.sr else 0.0
 
 
 _STOP = object()

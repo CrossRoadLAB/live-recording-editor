@@ -425,3 +425,35 @@
 422|retarder de {ms:.2f} ms
 423|avancer de {ms:.2f} ms
 424|Phase par rapport à {v1}
+425|Éteint les voyants CLIP et les marques rouges sur la forme d'onde. Ne modifie pas l'audio déjà enregistré : si une voie sature, baissez son gain sur la console.
+426|SUPPRIMER CLIP
+427|Reconstruit les crêtes écrêtées dans les pistes du dernier enregistrement qui ont saturé (crée une copie, les originaux restent intacts)
+428|Aucun enregistrement à réparer : enregistrez et appuyez sur STOP.
+429|Les pistes du dernier enregistrement ne sont pas dans le projet : chargez-les (au STOP ou avec FILE > Ajouter des pistes) et réessayez.
+430|Suppression du clip...
+431|Supprimer le clip
+432|Suppression du clip annulée.
+433|Les fichiers originaux n'ont pas été modifiés : les pistes lisent maintenant les copies « declip » à côté des originaux. ANNULER (Ctrl+Z) revient aux originaux.
+434|Supprimer le clip : {n} pistes réparées.
+435|Recherche de clip : {v1}
+436|{v1} : aucun clip
+437|Reconstruit les crêtes coupées par la saturation (écrêtage) dans les pistes sélectionnées, ou dans toutes. Crée une copie : les originaux restent intacts
+438|Reconstruction des crêtes : {v1}
+439|{v1} : {n} crêtes écrêtées reconstruites ({ms:.0f} ms au total)
+440|NOUVELLE SESSION
+441|Après un STOP, REC continue le même enregistrement là où il s'était arrêté. NOUVELLE SESSION repart de zéro avec de nouveaux fichiers.
+442|Enregistrement repris : pistes allongées
+443|Réglages modifiés : REC commence un nouvel enregistrement (nouveaux fichiers).
+444|REC continue l'enregistrement à partir de {t} dans les mêmes fichiers. NOUVELLE SESSION pour repartir de zéro.
+445|Clic pour sélectionner la piste (SUPPRIMER PISTE)
+446|SUPPRIMER PISTE
+447|Supprime le fichier enregistré de la piste sélectionnée (clic sur le numéro IN ou sur la forme d'onde) : il va dans la Corbeille et la piste est retirée du projet
+448|Supprimer la piste
+449|dans la Corbeille
+450|Supprimer la piste enregistrée « {v1} » ({file}, {t}) ?\n\nLe fichier va dans la Corbeille et la piste est retirée du projet.
+451|supprimé
+452|Piste « {v1} » supprimée ({where}).
+453|Répare les pistes enregistrées qui ont saturé : reconstruit les crêtes écrêtées (dans une copie, l'original est conservé) et éteint voyants et marques rouges. Pendant l'enregistrement, éteint seulement les voyants.
+454|Aucun clip dans les pistes enregistrées : voyants remis à zéro.
+455|Pistes enregistrées chargées dans le projet : vous les trouverez dans MIXER et EDITOR.
+456|Voyants remis à zéro. Les clips se réparent après le STOP.

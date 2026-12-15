@@ -425,3 +425,35 @@
 422|atrasar {ms:.2f} ms
 423|adiantar {ms:.2f} ms
 424|Fase em relação a {v1}
+425|Apaga os indicadores CLIP e as marcas vermelhas na forma de onda. Não altera o áudio já gravado: se um canal satura, abaixe o ganho na mesa.
+426|ELIMINAR CLIP
+427|Reconstrói os picos cortados nas faixas da última gravação que saturaram (cria uma cópia, os originais ficam intactos)
+428|Nenhuma gravação para reparar: grave e pressione STOP.
+429|As faixas da última gravação não estão no projeto: carregue-as (no STOP ou com FILE > Adicionar faixas) e tente de novo.
+430|Eliminar clip...
+431|Eliminar clip
+432|Eliminar clip cancelado.
+433|Os arquivos originais não foram modificados: as faixas agora leem as cópias 'declip' ao lado dos originais. DESFAZER (Ctrl+Z) volta aos originais.
+434|Eliminar clip: {n} faixas reparadas.
+435|Procurando clips: {v1}
+436|{v1}: nenhum clip
+437|Reconstrói os picos cortados pela saturação (clipping) nas faixas selecionadas, ou em todas. Cria uma cópia: os originais ficam intactos
+438|Reconstruindo picos: {v1}
+439|{v1}: {n} picos cortados reconstruídos ({ms:.0f} ms no total)
+440|NOVA SESSÃO
+441|Depois de um STOP, REC continua a mesma gravação de onde parou. NOVA SESSÃO recomeça do zero com arquivos novos.
+442|Gravação retomada: faixas prolongadas
+443|Configurações alteradas: REC inicia uma gravação nova (arquivos novos).
+444|REC continua a gravação a partir de {t} nos mesmos arquivos. NOVA SESSÃO para recomeçar do zero.
+445|Clique para selecionar a faixa (EXCLUIR FAIXA)
+446|EXCLUIR FAIXA
+447|Exclui o arquivo gravado da faixa selecionada (clique no número IN ou na forma de onda): vai para a Lixeira e é removida do projeto
+448|Excluir faixa
+449|na Lixeira
+450|Excluir a faixa gravada "{v1}" ({file}, {t})?\n\nO arquivo vai para a Lixeira e a faixa é removida do projeto.
+451|excluído
+452|Faixa "{v1}" excluída ({where}).
+453|Repara as faixas gravadas que saturaram: reconstrói os picos cortados (numa cópia, o original é mantido) e apaga indicadores e marcas vermelhas. Durante a gravação só apaga os indicadores.
+454|Nenhum clip nas faixas gravadas: indicadores zerados.
+455|Faixas gravadas carregadas no projeto: você as encontra em MIXER e EDITOR.
+456|Indicadores zerados. Os clips são reparados depois do STOP.

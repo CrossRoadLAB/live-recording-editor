@@ -425,3 +425,35 @@
 422|delay {ms:.2f} ms
 423|advance {ms:.2f} ms
 424|Phase against {v1}
+425|Turns off the CLIP lights and the red marks on the waveform. It does not change audio already recorded: if a channel clips, lower its gain on the mixer.
+426|DECLIP
+427|Rebuilds the clipped peaks in the tracks of the last recording that clipped (makes a copy, the originals stay untouched)
+428|No recording to repair: record and press STOP.
+429|The tracks of the last recording are not in the project: load them (at STOP or with FILE > Add tracks) and try again.
+430|Declip...
+431|Declip
+432|Declip cancelled.
+433|The original files were not modified: the tracks now read the 'declip' copies next to the originals. UNDO (Ctrl+Z) goes back to the originals.
+434|Declip: {n} tracks repaired.
+435|Looking for clipping: {v1}
+436|{v1}: no clipping
+437|Rebuilds the peaks cut off by clipping in the selected tracks, or in all of them. Makes a copy: the originals stay untouched
+438|Rebuilding peaks: {v1}
+439|{v1}: {n} clipped peaks rebuilt ({ms:.0f} ms in total)
+440|NEW SESSION
+441|After a STOP, REC continues the same recording from where it stopped. NEW SESSION starts again from zero with new files.
+442|Recording resumed: tracks extended
+443|Settings changed: REC starts a new recording (new files).
+444|REC continues the recording from {t} in the same files. NEW SESSION to start again from zero.
+445|Click to select the track (DELETE TRACK)
+446|DELETE TRACK
+447|Deletes the recorded file of the selected track (click the IN number or the waveform): it goes to the Recycle Bin and is removed from the project
+448|Delete track
+449|in the Recycle Bin
+450|Delete the recorded track "{v1}" ({file}, {t})?\n\nThe file goes to the Recycle Bin and the track is removed from the project.
+451|deleted
+452|Track "{v1}" deleted ({where}).
+453|Repairs the recorded tracks that clipped: rebuilds the clipped peaks (in a copy, the original stays) and turns off the lights and red marks. While recording it only turns off the lights.
+454|No clipping in the recorded tracks: lights reset.
+455|Recorded tracks loaded into the project: you will find them in MIXER and EDITOR.
+456|Lights reset. Clipping is repaired after STOP.

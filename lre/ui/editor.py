@@ -6,6 +6,8 @@ automaticamente l'audio montato.
 
 from __future__ import annotations
 
+import os
+
 import math
 
 import numpy as np
@@ -17,6 +19,7 @@ from PySide6.QtWidgets import (QCheckBox, QDialog, QSizePolicy, QDialogButtonBox
 from ..templates import TEMPLATES
 from ..track import PEAK_BLOCK, TimelineReader, Track
 from . import theme
+from .widgets import FlowLayout
 from ..i18n import _, _ctx
 
 HEADER_W = 200
@@ -46,17 +49,19 @@ class UndoStack:
 
     @staticmethod
     def snapshot(tracks) -> dict:
-        return {t.uid: (t.edl.copy(), t.p.name, t.p.polarity) for t in tracks}
+        return {t.uid: (t.edl.copy(), t.p.name, t.p.polarity, t.path) for t in tracks}
 
     @staticmethod
     def _restore(snap, tracks):
         changed = []
         for t in tracks:
             if t.uid in snap:
-                edl, name, pol = snap[t.uid]
+                edl, name, pol, path = snap[t.uid]
                 t.edl = edl.copy()
                 t.p.name = name
                 t.p.polarity = pol
+                if path != t.path and os.path.exists(path):
+                    t.swap_source(path)         # ELIMINA CLIP annullato/ripetuto: si torna all'altro file
                 changed.append(t)
         return changed
 
@@ -705,55 +710,68 @@ class EditorPage(QWidget):
 
         bar = QFrame()
         bar.setObjectName("header")
-        bl = QHBoxLayout(bar)
-        bl.setContentsMargins(10, 6, 10, 6)
-        bl.setSpacing(5)
+        flow = FlowLayout(bar, hspacing=15, vspacing=6)    # i gruppi vanno a capo invece di tagliare le scritte
+        flow.setContentsMargins(10, 6, 10, 6)
+        groups = []
+
+        def new_group():
+            g = QWidget()
+            gl = QHBoxLayout(g)
+            gl.setContentsMargins(0, 0, 0, 0)
+            gl.setSpacing(5)
+            flow.addWidget(g)
+            groups.append(gl)
+            return gl
+
+        new_group()
 
         def btn(text, fn, tip, checkable=False):
             b = QPushButton(text)
             b.setToolTip(tip)
             b.setCheckable(checkable)
             b.clicked.connect(fn)
-            bl.addWidget(b)
+            groups[-1].addWidget(b)
             return b
 
         self.b_sel = btn(_("SELEZIONE"), lambda: self.set_mode("select"), _("Seleziona un intervallo (trascina sulle tracce)"), True)
         self.b_shift = btn(_("SPOSTA"), lambda: self.set_mode("shift"), _("Trascina una traccia, o una clip creata con DIVIDI, nel tempo (allineamento manuale)"), True)
         self.b_sel.setChecked(True)
-        bl.addSpacing(10)
+        new_group()
         self.b_del = btn(_("ELIMINA"), self.delete, _("Elimina la selezione e richiude lo spazio  [Canc]"))
         self.b_sil = btn(_("SILENZIO"), self.silence, _("Sostituisce la selezione con silenzio  [Ctrl+L]"))
         self.b_trim = btn(_("RITAGLIA"), self.trim, _("Tiene solo la selezione  [Ctrl+T]"))
         self.b_split = btn(_("DIVIDI"), self.split, _("Divide le tracce nel punto del cursore (o ai bordi della selezione) "
                                                       "in clip separate, spostabili con SPOSTA  [Ctrl+B]"))
-        bl.addSpacing(10)
+        new_group()
         self.b_undo = btn(_ctx("undo", "ANNULLA"), self.undo, _("Annulla  [Ctrl+Z]"))
         self.b_redo = btn(_("RIPETI"), self.redo, _("Ripeti  [Ctrl+Y]"))
-        bl.addSpacing(10)
+        new_group()
         self.b_align = btn(_("ALLINEA AUTO"), self.auto_align, _("Allinea le tracce alla traccia selezionata (cross-correlazione)"))
+        self.b_declip = btn(_("ELIMINA CLIP"), self.declip,
+                            _("Ricostruisce i picchi tagliati dalla saturazione (clipping) nelle tracce selezionate, "
+                              "o in tutte. Crea una copia: gli originali restano intatti"))
         self.b_phase = btn(_("IN FASE"), self.phase_align,
                            _("Mette in fase i microfoni della stessa sorgente (batteria con gli overhead, rullante sopra/sotto, "
                              "basso DI/ampli): piccoli ritardi e polarita'. Riferimento: overhead o traccia selezionata"))
-        bl.addSpacing(10)
+        new_group()
         btn("−", lambda: self.view.zoom(0.5), _("Riduci zoom  [Ctrl+3]  (Ctrl+rotella)"))
         btn("+", lambda: self.view.zoom(2.0), _("Aumenta zoom  [Ctrl+1]  (Ctrl+rotella)"))
         btn(_("SEL"), self.view_zoom_sel, _("Zoom sulla selezione  [Ctrl+E]"))
         btn(_("TUTTO"), lambda: self.view.fit(), _("Mostra tutto  [Ctrl+F]"))
         btn("↕−", lambda: self.lane_height(-20), _("Corsie piu' basse"))
         btn("↕+", lambda: self.lane_height(20), _("Corsie piu' alte"))
-        bl.addSpacing(10)
+        new_group()
         self.all_tracks = QCheckBox(_("SU TUTTE LE TRACCE"))
         self.all_tracks.setChecked(True)
         self.all_tracks.setToolTip(_("Le modifiche si applicano a tutte le tracce (sincronia salva). "
                                    "Toglila per modificare solo le tracce selezionate."))
         self.all_tracks.toggled.connect(lambda _u: self.view.update())
-        bl.addWidget(self.all_tracks)
+        groups[-1].addWidget(self.all_tracks)
         self.c_norm = QCheckBox(_("ONDA NORMALIZZATA"))
         self.c_norm.setChecked(True)
         self.c_norm.setToolTip(_("Mostra ogni forma d'onda a tutta altezza (solo visualizzazione)"))
         self.c_norm.toggled.connect(self._norm_view)
-        bl.addWidget(self.c_norm)
-        bl.addStretch(1)
+        groups[-1].addWidget(self.c_norm)
         bar.setMinimumWidth(1)                  # non allarga la finestra sugli schermi stretti
         lay.addWidget(bar)
 
@@ -979,6 +997,10 @@ class EditorPage(QWidget):
             self.main.on_track_changed(t, "name")
         self.main.on_edit(changed, msg)
         self.refresh()
+
+    def declip(self):
+        sel = [t for t in self.main.engine.tracks if t.uid in self.view.sel_uids] if self.view.sel_uids else []
+        self.main.declip_tracks(sel or list(self.main.engine.tracks))
 
     def phase_align(self):
         main = self.main

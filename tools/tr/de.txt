@@ -425,3 +425,35 @@
 422|{ms:.2f} ms verzögern
 423|{ms:.2f} ms vorziehen
 424|Phase gegenüber {v1}
+425|Schaltet die CLIP-Anzeigen und die roten Markierungen in der Wellenform aus. Bereits aufgenommenes Audio bleibt unverändert: übersteuert ein Kanal, am Mischpult den Gain senken.
+426|CLIPPING ENTFERNEN
+427|Rekonstruiert die abgeschnittenen Spitzen in den Spuren der letzten Aufnahme, die übersteuert haben (erstellt eine Kopie, die Originale bleiben unverändert)
+428|Keine Aufnahme zu reparieren: aufnehmen und STOP drücken.
+429|Die Spuren der letzten Aufnahme sind nicht im Projekt: lade sie (bei STOP oder mit FILE > Spuren hinzufügen) und versuche es erneut.
+430|Clipping entfernen...
+431|Clipping entfernen
+432|Clipping entfernen abgebrochen.
+433|Die Originaldateien wurden nicht verändert: die Spuren lesen jetzt die „declip“-Kopien neben den Originalen. RÜCKGÄNGIG (Strg+Z) kehrt zu den Originalen zurück.
+434|Clipping entfernen: {n} Spuren repariert.
+435|Suche Clipping: {v1}
+436|{v1}: kein Clipping
+437|Rekonstruiert die durch Übersteuerung (Clipping) abgeschnittenen Spitzen in den ausgewählten Spuren oder in allen. Erstellt eine Kopie: die Originale bleiben unverändert
+438|Rekonstruiere Spitzen: {v1}
+439|{v1}: {n} abgeschnittene Spitzen rekonstruiert ({ms:.0f} ms insgesamt)
+440|NEUE SESSION
+441|Nach einem STOP setzt REC dieselbe Aufnahme an der Stelle fort, an der sie gestoppt wurde. NEUE SESSION beginnt mit neuen Dateien bei null.
+442|Aufnahme fortgesetzt: Spuren verlängert
+443|Einstellungen geändert: REC startet eine neue Aufnahme (neue Dateien).
+444|REC setzt die Aufnahme ab {t} in denselben Dateien fort. NEUE SESSION, um bei null zu beginnen.
+445|Klicken, um die Spur auszuwählen (SPUR LÖSCHEN)
+446|SPUR LÖSCHEN
+447|Löscht die aufgenommene Datei der ausgewählten Spur (Klick auf die IN-Nummer oder die Wellenform): sie kommt in den Papierkorb und wird aus dem Projekt entfernt
+448|Spur löschen
+449|im Papierkorb
+450|Die aufgenommene Spur „{v1}“ ({file}, {t}) löschen?\n\nDie Datei kommt in den Papierkorb und die Spur wird aus dem Projekt entfernt.
+451|gelöscht
+452|Spur „{v1}“ gelöscht ({where}).
+453|Repariert die aufgenommenen Spuren, die übersteuert haben: rekonstruiert die abgeschnittenen Spitzen (in einer Kopie, das Original bleibt) und schaltet Anzeigen und rote Markierungen aus. Während der Aufnahme werden nur die Anzeigen ausgeschaltet.
+454|Kein Clipping in den aufgenommenen Spuren: Anzeigen zurückgesetzt.
+455|Aufgenommene Spuren ins Projekt geladen: du findest sie in MIXER und EDITOR.
+456|Anzeigen zurückgesetzt. Clipping wird nach STOP repariert.
