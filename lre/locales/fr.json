@@ -455,5 +455,13 @@
  "Ripara le tracce registrate che hanno clippato: ricostruisce i picchi tagliati (in una copia, l'originale resta) e spegne spie e segni rossi. Durante la registrazione spegne solo le spie.": "Répare les pistes enregistrées qui ont saturé : reconstruit les crêtes écrêtées (dans une copie, l'original est conservé) et éteint voyants et marques rouges. Pendant l'enregistrement, éteint seulement les voyants.",
  "Nessuna clip nelle tracce registrate: spie azzerate.": "Aucun clip dans les pistes enregistrées : voyants remis à zéro.",
  "Tracce registrate caricate nel progetto: le trovi in MIXER ed EDITOR.": "Pistes enregistrées chargées dans le projet : vous les trouverez dans MIXER et EDITOR.",
- "Spie azzerate. La riparazione delle clip si fa dopo lo STOP.": "Voyants remis à zéro. Les clips se réparent après le STOP."
+ "Spie azzerate. La riparazione delle clip si fa dopo lo STOP.": "Voyants remis à zéro. Les clips se réparent après le STOP.",
+ "il disco o il computer non riuscivano a scrivere l'audio abbastanza in fretta": "le disque ou l'ordinateur n'arrivait pas à écrire l'audio assez vite",
+ "La registrazione si è fermata da sola: {why}.\n\nI file registrati fino a quel momento sono salvati e validi. Dettagli nel file registrazione.log nella cartella della sessione.": "L'enregistrement s'est arrêté tout seul : {why}.\n\nLes fichiers enregistrés jusque-là sont sauvegardés et valides. Détails dans le fichier registrazione.log du dossier de la session.",
+ "Tracce registrate in attesa: finisce prima il lavoro in corso.": "Pistes enregistrées en attente : le travail en cours se termine d'abord.",
+ "Stai registrando anche {names}.": "Vous enregistrez aussi {names}.",
+ "Non sono ingressi ma mix del mixer, già processati e in ritardo di qualche millisecondo rispetto ai microfoni: messi nel mix insieme alle altre tracce suonano sfasati. Gli ingressi del mixer sono IN 01 - IN 22 (canali USB 11-32).": "Ce ne sont pas des entrées mais des mixages de la console, déjà traités et en retard de quelques millisecondes sur les micros : mélangés aux autres pistes, ils sonnent déphasés. Les entrées de la console sont IN 01 - IN 22 (canaux USB 11-32).",
+ "SOLO GLI INGRESSI": "ENTRÉES SEULEMENT",
+ "REGISTRA TUTTO": "TOUT ENREGISTRER",
+ "Canale USB {n}: è un mix del mixer ({label}), già processato e in ritardo di qualche millisecondo rispetto agli ingressi. Non registrarlo insieme ai microfoni.": "Canal USB {n} : c'est un mixage de la console ({label}), déjà traité et en retard de quelques millisecondes sur les entrées. Ne l'enregistrez pas avec les micros."
 }

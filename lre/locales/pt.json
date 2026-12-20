@@ -455,5 +455,13 @@
  "Ripara le tracce registrate che hanno clippato: ricostruisce i picchi tagliati (in una copia, l'originale resta) e spegne spie e segni rossi. Durante la registrazione spegne solo le spie.": "Repara as faixas gravadas que saturaram: reconstrói os picos cortados (numa cópia, o original é mantido) e apaga indicadores e marcas vermelhas. Durante a gravação só apaga os indicadores.",
  "Nessuna clip nelle tracce registrate: spie azzerate.": "Nenhum clip nas faixas gravadas: indicadores zerados.",
  "Tracce registrate caricate nel progetto: le trovi in MIXER ed EDITOR.": "Faixas gravadas carregadas no projeto: você as encontra em MIXER e EDITOR.",
- "Spie azzerate. La riparazione delle clip si fa dopo lo STOP.": "Indicadores zerados. Os clips são reparados depois do STOP."
+ "Spie azzerate. La riparazione delle clip si fa dopo lo STOP.": "Indicadores zerados. Os clips são reparados depois do STOP.",
+ "il disco o il computer non riuscivano a scrivere l'audio abbastanza in fretta": "o disco ou o computador não conseguiam gravar o áudio rápido o bastante",
+ "La registrazione si è fermata da sola: {why}.\n\nI file registrati fino a quel momento sono salvati e validi. Dettagli nel file registrazione.log nella cartella della sessione.": "A gravação parou sozinha: {why}.\n\nOs arquivos gravados até aquele momento estão salvos e válidos. Detalhes no arquivo registrazione.log na pasta da sessão.",
+ "Tracce registrate in attesa: finisce prima il lavoro in corso.": "Faixas gravadas em espera: primeiro termina o trabalho em curso.",
+ "Stai registrando anche {names}.": "Também estás a gravar {names}.",
+ "Non sono ingressi ma mix del mixer, già processati e in ritardo di qualche millisecondo rispetto ai microfoni: messi nel mix insieme alle altre tracce suonano sfasati. Gli ingressi del mixer sono IN 01 - IN 22 (canali USB 11-32).": "Não são entradas, mas misturas da mesa, já processadas e com alguns milissegundos de atraso em relação aos microfones: misturadas com as outras faixas soam desfasadas. As entradas da mesa são IN 01 - IN 22 (canais USB 11-32).",
+ "SOLO GLI INGRESSI": "SÓ AS ENTRADAS",
+ "REGISTRA TUTTO": "GRAVAR TUDO",
+ "Canale USB {n}: è un mix del mixer ({label}), già processato e in ritardo di qualche millisecondo rispetto agli ingressi. Non registrarlo insieme ai microfoni.": "Canal USB {n}: é uma mistura da mesa ({label}), já processada e com alguns milissegundos de atraso em relação às entradas. Não a grave junto com os microfones."
 }

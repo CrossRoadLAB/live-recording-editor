@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -10,6 +12,19 @@ import numpy as np
 OVERVIEW_POINTS = 4000
 WORKERS = max(1, min(8, (os.cpu_count() or 2)))
 _POOL: ThreadPoolExecutor | None = None
+
+# Mentre si registra, i lavori pesanti in background (analisi, forme d'onda) si fermano: il disco
+# e i processori servono alla registrazione. Riprendono da soli allo STOP.
+RECORDING = threading.Event()
+
+
+def wait_if_recording(cancel=None) -> bool:
+    """Attende finche' e' in corso una registrazione. Ritorna True se nel frattempo il lavoro e' stato annullato."""
+    while RECORDING.is_set():
+        if cancel and cancel():
+            return True
+        time.sleep(0.2)
+    return bool(cancel and cancel())
 
 
 def pool() -> ThreadPoolExecutor:

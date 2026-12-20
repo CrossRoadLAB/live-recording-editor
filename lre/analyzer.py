@@ -85,8 +85,9 @@ def analyze_track(track, cancel=None, overview=None, progress=None) -> dict:
     rest = np.zeros((0, ch), dtype=np.float32)
     prev_clip_run = 0
 
+    from .stream import wait_if_recording
     for x in track.read_chunks(seg * 100):
-        if cancel and cancel():
+        if wait_if_recording(cancel):
             return {}
         x = x[:, :ch]
         if overview is not None:

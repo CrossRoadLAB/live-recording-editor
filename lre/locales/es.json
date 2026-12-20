@@ -455,5 +455,13 @@
  "Ripara le tracce registrate che hanno clippato: ricostruisce i picchi tagliati (in una copia, l'originale resta) e spegne spie e segni rossi. Durante la registrazione spegne solo le spie.": "Repara las pistas grabadas que saturaron: reconstruye los picos recortados (en una copia, el original se conserva) y apaga indicadores y marcas rojas. Durante la grabación solo apaga los indicadores.",
  "Nessuna clip nelle tracce registrate: spie azzerate.": "No hay clips en las pistas grabadas: indicadores reiniciados.",
  "Tracce registrate caricate nel progetto: le trovi in MIXER ed EDITOR.": "Pistas grabadas cargadas en el proyecto: las encontrarás en MIXER y EDITOR.",
- "Spie azzerate. La riparazione delle clip si fa dopo lo STOP.": "Indicadores reiniciados. Los clips se reparan después del STOP."
+ "Spie azzerate. La riparazione delle clip si fa dopo lo STOP.": "Indicadores reiniciados. Los clips se reparan después del STOP.",
+ "il disco o il computer non riuscivano a scrivere l'audio abbastanza in fretta": "el disco o el ordenador no conseguían escribir el audio lo bastante rápido",
+ "La registrazione si è fermata da sola: {why}.\n\nI file registrati fino a quel momento sono salvati e validi. Dettagli nel file registrazione.log nella cartella della sessione.": "La grabación se detuvo sola: {why}.\n\nLos archivos grabados hasta ese momento están guardados y son válidos. Detalles en el archivo registrazione.log de la carpeta de la sesión.",
+ "Tracce registrate in attesa: finisce prima il lavoro in corso.": "Pistas grabadas en espera: primero termina el trabajo en curso.",
+ "Stai registrando anche {names}.": "También estás grabando {names}.",
+ "Non sono ingressi ma mix del mixer, già processati e in ritardo di qualche millisecondo rispetto ai microfoni: messi nel mix insieme alle altre tracce suonano sfasati. Gli ingressi del mixer sono IN 01 - IN 22 (canali USB 11-32).": "No son entradas sino mezclas del mezclador, ya procesadas y con unos milisegundos de retraso respecto a los micrófonos: mezcladas con las demás pistas suenan desfasadas. Las entradas del mezclador son IN 01 - IN 22 (canales USB 11-32).",
+ "SOLO GLI INGRESSI": "SOLO LAS ENTRADAS",
+ "REGISTRA TUTTO": "GRABAR TODO",
+ "Canale USB {n}: è un mix del mixer ({label}), già processato e in ritardo di qualche millisecondo rispetto agli ingressi. Non registrarlo insieme ai microfoni.": "Canal USB {n}: es una mezcla del mezclador ({label}), ya procesada y con unos milisegundos de retraso respecto a las entradas. No la grabes junto con los micrófonos."
 }

@@ -2,7 +2,7 @@
 
 *[English version](README.md)*
 
-Versione 1.8.1 · software open source (licenza MIT) · © 2026 CrossRoad LAB
+Versione 1.8.2 · software open source (licenza MIT) · © 2026 CrossRoad LAB
 
 Editor per il mix delle registrazioni multitraccia dei concerti. Il template predefinito è la
 "Scheda tecnica di mixaggio" (panning, volumi, EQ e compressori per batteria, basso, chitarre,
@@ -103,7 +103,12 @@ Registra il concerto direttamente dal mixer digitale o dalla scheda audio, una t
   Windows mentre sono aperti: non vengono mai scelti da soli e si aprono solo premendo REC. WDM-KS non viene
   mostrato per lo stesso motivo.
 - **Ingressi**: per ogni canale c'e' la casella per armarlo, nome, strumento (lo stesso tag del mixer, con pan e
-  impostazioni del template), **ST** per unire due ingressi in un file stereo, meter con picco e CLIP.
+  impostazioni del template), meter con picco e CLIP. Ogni ingresso diventa un file mono: una tastiera
+  con due uscite (L/R) diventa due tracce.
+- **Soundcraft Ui24R**: i canali USB 1-10 sono Main L/R e Aux 1-8 del mixer (mix processati, in ritardo
+  di qualche ms), gli ingressi 1-22 sono sui canali USB 11-32. Le righe si chiamano MAIN L, MAIN R,
+  AUX 1-8, IN 01-22, ARMA TUTTI arma solo gli ingressi e REC avvisa prima di registrare un mix insieme
+  ai microfoni.
   Nomi e scelte vengono ricordati per ogni dispositivo.
 - **ELIMINA CLIP** ripara le tracce registrate che hanno clippato: ricostruisce i picchi tagliati (in una
   copia, vedi *Elimina clip* più sotto) e spegne le spie CLIP e i segni rossi sulla forma d'onda. Funziona
@@ -122,6 +127,10 @@ Registra il concerto direttamente dal mixer digitale o dalla scheda audio, una t
   e non vengono mai sovrascritti. Sono indicati spazio libero e autonomia residua.
 - **Sicurezza**: la scrittura su disco avviene in un thread separato con buffer ampio e i file vengono salvati
   periodicamente: in caso di blackout si perde al massimo qualche secondo. Le interruzioni dell'audio vengono contate.
+  Se il disco non sta al passo per 2 minuti o una scrittura fallisce, la registrazione si ferma in modo
+  pulito e i file restano validi. I file WAV oltre i 4 GB diventano automaticamente RF64.
+  `registrazione.log` nella cartella della sessione annota avvio, stop, errori e una riga di stato al minuto. Se l'interfaccia smette di rispondere per
+  20 secondi, `blocchi.log` nella cartella delle registrazioni annota dove si era fermato il programma.
   La registrazione continua anche se passi a MIXER/EDITOR; la barra spaziatrice non ha effetto nella schermata REC.
 - **Registro dispositivi automatico**: a ogni rilevamento l'app aggiorna `dispositivi.txt` (e `dispositivi.json`)
   nella cartella delle registrazioni: sistema, versione PortAudio, ASIO attivo, e per ogni scheda/mixer mai visto

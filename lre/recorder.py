@@ -66,6 +66,22 @@ def brand(name: str) -> str:
     return ""
 
 
+def channel_layout(dev: dict | None) -> list[tuple[str, str]] | None:
+    """Nomi dei canali USB per i mixer che non mandano solo gli ingressi. Restituisce (etichetta, tipo)
+    per ogni canale, tipo "main", "aux" o "in"; None se i canali sono semplicemente 1..N.
+
+    Soundcraft Ui24R: sui 32 canali USB i primi 10 sono Main L/R e Aux 1-8 (mix gia' processati dal DSP,
+    in ritardo di qualche ms rispetto agli ingressi), gli ingressi 1-22 sono sui canali 11-32.
+    Il driver Soundcraft non dice il modello: 32 ingressi con driver Soundcraft = Ui24R."""
+    if not dev:
+        return None
+    b = (dev.get("brand") or brand(dev.get("name", ""))).lower()
+    if "soundcraft" in b and "signature" not in b and int(dev.get("channels", 0)) == 32:
+        return ([("MAIN L", "main"), ("MAIN R", "main")] + [(f"AUX {i}", "aux") for i in range(1, 9)]
+                + [(f"IN {i:02d}", "in") for i in range(1, 23)])
+    return None
+
+
 def clean_name(name: str) -> str:
     """Nomi Windows WDM-KS come "Cuffia (@System32\\drivers\\bthhfenum.sys,#2;%1 Hands-Free%0\\r\\n;(LOSC BT))"
     -> "Cuffia (Hands-Free LOSC BT)". Toglie anche a capo e spazi doppi."""
@@ -345,6 +361,7 @@ class Recorder:
         self.frames = 0
         self.overflows = 0
         self.error = SD_ERROR
+        self.labels: list[str] | None = None             # nomi dei canali del dispositivo (es. Ui24R)
         self._q: queue.Queue = queue.Queue()
         self._writer = None
         self._files = []
@@ -356,6 +373,8 @@ class Recorder:
         self.take_clips = np.zeros(0, dtype=bool)
         self._plan_cols = []
         self.offset = 0                                  # campioni gia' scritti prima di uno STOP (ripresa)
+        self._queued = 0                                 # campioni in coda non ancora scritti
+        self.error = None                                # errore che ha fermato la registrazione
 
     # ------------------------------------------------------------------ ingresso
     @property
@@ -400,6 +419,12 @@ class Recorder:
         self.clips |= pk >= 0.999
         if self.recording:
             self.take_clips |= pk >= 0.999            # non si azzera con AZZERA CLIP: serve a ELIMINA CLIP
+            if self._queued > MAX_BACKLOG_S * self.sr:
+                # il disco (o il PC) non sta al passo da troppo tempo: si ferma qui, i file restano validi
+                self.error = "backlog"
+                self.recording = False
+                return
+            self._queued += frames
             self._q.put(indata.copy())
 
     def read_peaks(self) -> np.ndarray:
@@ -411,20 +436,17 @@ class Recorder:
         self.clips[:] = False
 
     # ------------------------------------------------------------------ registrazione
+    def default_name(self, col: int) -> str:
+        """Nome di un canale senza nome: quello del dispositivo (es. "MAIN L", "IN 03") o "CH NN"."""
+        if self.labels and col < len(self.labels):
+            return self.labels[col]
+        return f"CH {col + 1:02d}"
+
     @staticmethod
     def plan(cfg: list[ChannelCfg]) -> list[tuple[list[int], str, str]]:
-        """File da scrivere: (ingressi, nome, tag). Una coppia stereo usa l'ingresso dopo come canale destro."""
-        out, skip = [], set()
-        by_idx = {c.index: c for c in cfg}
-        for c in cfg:
-            if c.index in skip or not c.armed:
-                continue
-            if c.stereo and (c.index + 1) in by_idx:
-                out.append(([c.index, c.index + 1], c.name, c.tag))
-                skip.add(c.index + 1)
-            else:
-                out.append(([c.index], c.name, c.tag))
-        return out
+        """File da scrivere: (ingressi, nome, tag). Ogni ingresso armato e' un file mono a se'
+        (una tastiera con uscite L/R diventa due tracce separate)."""
+        return [([c.index], c.name, c.tag) for c in cfg if c.armed]
 
     def bytes_per_second(self, cfg: list[ChannelCfg], subtype: str) -> float:
         n = sum(len(cols) for cols, _n, _t in self.plan(cfg))
@@ -440,7 +462,17 @@ class Recorder:
             return False                  # dopo ELIMINA CLIP i file sono float: si puo' continuare a scriverci
         if [cols for cols, _n, _t in self.plan(cfg)] != take.cols:
             return False
-        return all(os.path.exists(p) for p, *_r in take.files)
+        for p, *_r in take.files:
+            if not os.path.exists(p):
+                return False
+            try:
+                with open(p, "rb") as fh:
+                    riff = fh.read(4) == b"RIFF"
+                if riff and os.path.getsize(p) > WAV_SAFE_BYTES:
+                    return False                 # WAV classico vicino ai 4 GB: si continua in file nuovi
+            except OSError:
+                return False
+        return True
 
     def start(self, cfg: list[ChannelCfg], folder: str, session: str, subtype: str, fmt: str = "WAV",
               resume: TakeResult | None = None) -> TakeResult:
@@ -460,7 +492,7 @@ class Recorder:
         self.take = TakeResult(folder=out_dir)
         used = set()
         for n, (cols, name, tag) in enumerate(plan, 1):
-            base = f"{n:02d} {safe(name or f'CH {cols[0] + 1:02d}')}"
+            base = f"{n:02d} {safe(name or self.default_name(cols[0]))}"
             while base.lower() in used:
                 base += "_"
             used.add(base.lower())
@@ -468,13 +500,15 @@ class Recorder:
             if os.path.exists(path):                        # mai sovrascrivere una registrazione
                 stamp = datetime.datetime.now().strftime("%H%M%S")
                 path = os.path.join(out_dir, f"{base} {stamp}{ext}")
-            f = sf.SoundFile(path, "w", self.sr, len(cols), subtype=subtype, format=fmt)
+            f = open_for_writing(path, self.sr, len(cols), subtype, fmt)
             self._files.append((cols, f))
-            self.take.files.append((path, name or f"CH {cols[0] + 1:02d}", tag, len(cols)))
+            self.take.files.append((path, name or self.default_name(cols[0]), tag, len(cols)))
         self.take.cols = [cols for cols, _n, _t in plan]
         self.take.sr, self.take.subtype, self.take.fmt = self.sr, subtype, fmt
         self.offset = 0
         self._q = queue.Queue()
+        self._queued = 0
+        self.error = None
         self.frames = 0
         self.overflows = 0
         self.reset_clips()
@@ -499,6 +533,8 @@ class Recorder:
         self.take = take
         self.offset = frames or 0
         self._q = queue.Queue()
+        self._queued = 0
+        self.error = None
         self.frames = 0
         self.overflows = take.overflows
         self.reset_clips()
@@ -512,28 +548,75 @@ class Recorder:
         self.recording = True
         return self.take
 
+    def _log(self, text: str):
+        try:
+            if self.take is not None:
+                with open(os.path.join(self.take.folder, "registrazione.log"), "a", encoding="utf-8") as f:
+                    f.write(f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S}  {text}\n")
+        except Exception:
+            pass
+
     def _write_loop(self):
-        last_flush = time.monotonic()
-        while True:
+        """Scrive su disco a pezzi di ~mezzo secondo: con i driver ASIO arrivano centinaia di blocchi piccoli al
+        secondo, e scriverli uno per uno su 20-30 file consumava troppa CPU (in qualche ora l'audio in attesa
+        cresceva fino a bloccare il PC)."""
+        last_flush = last_log = time.monotonic()
+        self._log(f"REC  {len(self._files)} file, {self.channels} ingressi, {self.sr} Hz, da {self.offset} campioni")
+        stop = False
+        while not stop:
             try:
-                block = self._q.get(timeout=0.5)
+                first = self._q.get(timeout=0.5)
             except queue.Empty:
-                block = None
-            if block is None and not self.recording and self._q.empty():
+                first = None
+            if first is None and not self.recording and self._q.empty():
                 break
-            if block is not None:
-                if block is _STOP:
-                    if self._q.empty():
-                        break
-                    continue
-                for cols, f in self._files:
-                    f.write(block[:, cols] if len(cols) > 1 else block[:, cols[0]])
-                self.frames += len(block)
+            blocks = []
+            if first is _STOP:
+                stop = True
+            elif first is not None:
+                blocks.append(first)
+            # raccoglie tutto quello che e' gia' in coda (fino a ~BATCH_S secondi)
+            n = sum(len(b) for b in blocks)
+            while n < BATCH_S * self.sr:
                 try:
-                    self.wave.add(block)                    # dopo la scrittura: il disco ha la precedenza
+                    b = self._q.get_nowait()
+                except queue.Empty:
+                    break
+                if b is _STOP:
+                    stop = True
+                    continue
+                blocks.append(b)
+                n += len(b)
+            if stop:                                    # dopo lo STOP si scrive tutto quello che resta
+                while True:
+                    try:
+                        b = self._q.get_nowait()
+                    except queue.Empty:
+                        break
+                    if b is not _STOP:
+                        blocks.append(b)
+            if blocks:
+                chunk = blocks[0] if len(blocks) == 1 else np.concatenate(blocks)
+                try:
+                    for cols, f in self._files:
+                        f.write(chunk[:, cols] if len(cols) > 1 else chunk[:, cols[0]])
+                except Exception as e:                  # disco pieno, rimosso, file troppo grande...
+                    self.error = f"{type(e).__name__}: {e}"
+                    self.recording = False
+                    self._log(f"ERRORE di scrittura: {self.error}")
+                    break
+                self.frames += len(chunk)
+                self._queued = max(0, self._queued - len(chunk))
+                try:
+                    self.wave.add(chunk)                # dopo la scrittura: il disco ha la precedenza
                 except Exception:
                     pass
-            if time.monotonic() - last_flush > FLUSH_EVERY:
+            now = time.monotonic()
+            if now - last_log > LOG_EVERY:
+                self._log(f"{self.elapsed / 60:7.1f} min  in attesa {self.backlog_seconds:5.1f} s  "
+                          f"interruzioni {self.overflows}  memoria {process_memory_mb():.0f} MB")
+                last_log = now
+            if now - last_flush > FLUSH_EVERY:
                 for _c, f in self._files:
                     try:
                         f.flush()                           # aggiorna l'intestazione: file leggibile anche dopo un crash
@@ -542,12 +625,16 @@ class Recorder:
                 last_flush = time.monotonic()
 
     def stop(self) -> TakeResult | None:
-        if not self.recording:
+        """Ferma e chiude i file. Funziona anche se la registrazione si e' gia' fermata da sola per un errore."""
+        if not self.recording and not self._files:
             return None
         self.recording = False
         self._q.put(_STOP)
         if self._writer is not None:
-            self._writer.join(timeout=30)
+            self._writer.join(timeout=60)
+            self._writer = None
+        self._log("STOP  " + (f"fermata da errore: {self.error}" if self.error else "normale") +
+                  f"  durata {self.elapsed / 60:.1f} min  interruzioni {self.overflows}")
         self._plan_cols = list(self._files)
         for _c, f in self._files:
             try:
@@ -566,10 +653,9 @@ class Recorder:
     def backlog_seconds(self) -> float:
         """Audio in attesa di essere scritto (se cresce, il disco non sta al passo)."""
         try:
-            n = self._q.qsize()
+            return self._queued / self.sr if self.sr else 0.0
         except Exception:
-            n = 0
-        return n * 0.02
+            return 0.0
 
     @property
     def elapsed(self) -> float:
@@ -578,6 +664,52 @@ class Recorder:
 
 
 _STOP = object()
+MAX_BACKLOG_S = 120.0      # audio in attesa oltre questo limite: si ferma in modo pulito invece di esaurire la RAM
+BATCH_S = 0.5              # il thread di scrittura raccoglie i blocchi e scrive a pezzi di ~mezzo secondo
+LOG_EVERY = 60.0           # una riga di stato al minuto in "registrazione.log" nella cartella della sessione
+WAV_SAFE_BYTES = 3_900_000_000   # oltre ~4 GB un file WAV classico non si puo' piu' allungare
+
+
+def process_memory_mb() -> float:
+    """Memoria usata dal programma (per il registro di registrazione). 0 se non disponibile."""
+    try:
+        if os.name == "nt":
+            import ctypes
+            from ctypes import wintypes
+
+            class PMC(ctypes.Structure):
+                _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD),
+                            ("PeakWorkingSetSize", ctypes.c_size_t), ("WorkingSetSize", ctypes.c_size_t),
+                            ("QuotaPeakPagedPoolUsage", ctypes.c_size_t), ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                            ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                            ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                            ("PagefileUsage", ctypes.c_size_t), ("PeakPagefileUsage", ctypes.c_size_t)]
+            c = PMC()
+            c.cb = ctypes.sizeof(PMC)
+            ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.windll.kernel32.GetCurrentProcess(),
+                                                      ctypes.byref(c), c.cb)
+            return c.WorkingSetSize / 1e6
+        with open("/proc/self/statm") as f:
+            return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE") / 1e6
+    except Exception:
+        try:
+            import resource
+            return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1e3 if os.name != "darwin" else 1e6)
+        except Exception:
+            return 0.0
+
+
+def open_for_writing(path: str, sr: int, channels: int, subtype: str, fmt: str) -> sf.SoundFile:
+    """WAV: scritto come RF64 con "downgrade" automatico. Finche' resta sotto i 4 GB e' un WAV normale;
+    se una registrazione lunga li supera diventa RF64 invece di rompersi (il WAV classico si ferma a 4 GB)."""
+    if fmt == "WAV":
+        try:
+            f = sf.SoundFile(path, "w", sr, channels, subtype=subtype, format="RF64")
+            sf._snd.sf_command(f._file, 0x1210, sf._ffi.NULL, 1)     # SFC_RF64_AUTO_DOWNGRADE
+            return f
+        except Exception:
+            pass
+    return sf.SoundFile(path, "w", sr, channels, subtype=subtype, format=fmt)
 
 
 def free_space(path: str) -> int:

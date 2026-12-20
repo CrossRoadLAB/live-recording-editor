@@ -188,9 +188,11 @@ class Track:
 
     def read_chunks(self, chunk: int = READ_CHUNK):
         """Audio della timeline a blocchi (con i tagli applicati)."""
+        from .stream import wait_if_recording
         if self.edl.is_identity(self.frames):
             with self.open() as f:            # caso comune: lettura sequenziale diretta
                 while True:
+                    wait_if_recording()       # durante la REC il disco serve alla registrazione
                     x = f.read(chunk, dtype="float32", always_2d=True)
                     if len(x) == 0:
                         break
@@ -199,6 +201,7 @@ class Track:
         r = TimelineReader(self)
         try:
             for pos in range(0, self.length, chunk):
+                wait_if_recording()
                 yield r.read(pos, min(chunk, self.length - pos))
         finally:
             r.close()
@@ -236,8 +239,10 @@ class Track:
 
     def compute_peaks(self):
         ov = OverviewBuilder(self.frames, bucket=PEAK_BLOCK)
+        from .stream import wait_if_recording
         with self.open() as f:
             while True:
+                wait_if_recording()
                 x = f.read(READ_CHUNK, dtype="float32", always_2d=True)
                 if len(x) == 0:
                     break

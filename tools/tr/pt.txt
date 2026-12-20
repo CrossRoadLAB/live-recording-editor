@@ -457,3 +457,11 @@
 454|Nenhum clip nas faixas gravadas: indicadores zerados.
 455|Faixas gravadas carregadas no projeto: você as encontra em MIXER e EDITOR.
 456|Indicadores zerados. Os clips são reparados depois do STOP.
+457|o disco ou o computador não conseguiam gravar o áudio rápido o bastante
+458|A gravação parou sozinha: {why}.\n\nOs arquivos gravados até aquele momento estão salvos e válidos. Detalhes no arquivo registrazione.log na pasta da sessão.
+459|Faixas gravadas em espera: primeiro termina o trabalho em curso.
+460|Também estás a gravar {names}.
+461|Não são entradas, mas misturas da mesa, já processadas e com alguns milissegundos de atraso em relação aos microfones: misturadas com as outras faixas soam desfasadas. As entradas da mesa são IN 01 - IN 22 (canais USB 11-32).
+462|SÓ AS ENTRADAS
+463|GRAVAR TUDO
+464|Canal USB {n}: é uma mistura da mesa ({label}), já processada e com alguns milissegundos de atraso em relação às entradas. Não a grave junto com os microfones.

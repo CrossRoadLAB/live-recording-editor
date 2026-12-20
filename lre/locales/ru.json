@@ -455,5 +455,13 @@
  "Ripara le tracce registrate che hanno clippato: ricostruisce i picchi tagliati (in una copia, l'originale resta) e spegne spie e segni rossi. Durante la registrazione spegne solo le spie.": "Исправляет записанные дорожки с клиппингом: восстанавливает срезанные пики (в копии, оригинал остаётся) и гасит индикаторы и красные отметки. Во время записи только гасит индикаторы.",
  "Nessuna clip nelle tracce registrate: spie azzerate.": "В записанных дорожках клиппинга нет: индикаторы сброшены.",
  "Tracce registrate caricate nel progetto: le trovi in MIXER ed EDITOR.": "Записанные дорожки загружены в проект: они в разделах MIXER и EDITOR.",
- "Spie azzerate. La riparazione delle clip si fa dopo lo STOP.": "Индикаторы сброшены. Клиппинг исправляется после STOP."
+ "Spie azzerate. La riparazione delle clip si fa dopo lo STOP.": "Индикаторы сброшены. Клиппинг исправляется после STOP.",
+ "il disco o il computer non riuscivano a scrivere l'audio abbastanza in fretta": "диск или компьютер не успевали записывать звук",
+ "La registrazione si è fermata da sola: {why}.\n\nI file registrati fino a quel momento sono salvati e validi. Dettagli nel file registrazione.log nella cartella della sessione.": "Запись остановилась сама: {why}.\n\nФайлы, записанные до этого момента, сохранены и исправны. Подробности в файле registrazione.log в папке сессии.",
+ "Tracce registrate in attesa: finisce prima il lavoro in corso.": "Записанные дорожки ждут: сначала завершится текущая задача.",
+ "Stai registrando anche {names}.": "Вы также записываете {names}.",
+ "Non sono ingressi ma mix del mixer, già processati e in ritardo di qualche millisecondo rispetto ai microfoni: messi nel mix insieme alle altre tracce suonano sfasati. Gli ingressi del mixer sono IN 01 - IN 22 (canali USB 11-32).": "Это не входы, а миксы с пульта, уже обработанные и отстающие от микрофонов на несколько миллисекунд: вместе с другими дорожками они звучат в противофазе. Входы пульта — IN 01 - IN 22 (каналы USB 11-32).",
+ "SOLO GLI INGRESSI": "ТОЛЬКО ВХОДЫ",
+ "REGISTRA TUTTO": "ЗАПИСАТЬ ВСЁ",
+ "Canale USB {n}: è un mix del mixer ({label}), già processato e in ritardo di qualche millisecondo rispetto agli ingressi. Non registrarlo insieme ai microfoni.": "Канал USB {n}: это микс с пульта ({label}), уже обработанный и отстающий от входов на несколько миллисекунд. Не записывайте его вместе с микрофонами."
 }

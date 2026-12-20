@@ -455,5 +455,13 @@
  "Ripara le tracce registrate che hanno clippato: ricostruisce i picchi tagliati (in una copia, l'originale resta) e spegne spie e segni rossi. Durante la registrazione spegne solo le spie.": "Repariert die aufgenommenen Spuren, die übersteuert haben: rekonstruiert die abgeschnittenen Spitzen (in einer Kopie, das Original bleibt) und schaltet Anzeigen und rote Markierungen aus. Während der Aufnahme werden nur die Anzeigen ausgeschaltet.",
  "Nessuna clip nelle tracce registrate: spie azzerate.": "Kein Clipping in den aufgenommenen Spuren: Anzeigen zurückgesetzt.",
  "Tracce registrate caricate nel progetto: le trovi in MIXER ed EDITOR.": "Aufgenommene Spuren ins Projekt geladen: du findest sie in MIXER und EDITOR.",
- "Spie azzerate. La riparazione delle clip si fa dopo lo STOP.": "Anzeigen zurückgesetzt. Clipping wird nach STOP repariert."
+ "Spie azzerate. La riparazione delle clip si fa dopo lo STOP.": "Anzeigen zurückgesetzt. Clipping wird nach STOP repariert.",
+ "il disco o il computer non riuscivano a scrivere l'audio abbastanza in fretta": "die Festplatte oder der Computer konnte das Audio nicht schnell genug schreiben",
+ "La registrazione si è fermata da sola: {why}.\n\nI file registrati fino a quel momento sono salvati e validi. Dettagli nel file registrazione.log nella cartella della sessione.": "Die Aufnahme hat von selbst angehalten: {why}.\n\nDie bis dahin aufgenommenen Dateien sind gespeichert und gültig. Details in der Datei registrazione.log im Session-Ordner.",
+ "Tracce registrate in attesa: finisce prima il lavoro in corso.": "Aufgenommene Spuren warten: Zuerst wird der laufende Vorgang beendet.",
+ "Stai registrando anche {names}.": "Du nimmst auch {names} auf.",
+ "Non sono ingressi ma mix del mixer, già processati e in ritardo di qualche millisecondo rispetto ai microfoni: messi nel mix insieme alle altre tracce suonano sfasati. Gli ingressi del mixer sono IN 01 - IN 22 (canali USB 11-32).": "Das sind keine Eingänge, sondern Mischungen des Mischpults, bereits bearbeitet und einige Millisekunden später als die Mikrofone: Zusammen mit den anderen Spuren klingen sie phasenverschoben. Die Eingänge des Mischpults sind IN 01 - IN 22 (USB-Kanäle 11-32).",
+ "SOLO GLI INGRESSI": "NUR EINGÄNGE",
+ "REGISTRA TUTTO": "ALLES AUFNEHMEN",
+ "Canale USB {n}: è un mix del mixer ({label}), già processato e in ritardo di qualche millisecondo rispetto agli ingressi. Non registrarlo insieme ai microfoni.": "USB-Kanal {n}: eine Mischung des Mischpults ({label}), bereits bearbeitet und einige Millisekunden später als die Eingänge. Nicht zusammen mit den Mikrofonen aufnehmen."
 }

@@ -2,8 +2,8 @@
 # anyone can run locally (build_exe.bat, build_mac_app.command).
 #
 # - Publish a version: update __version__ in lre/__init__.py, then
-#       git tag v1.8.1 && git push origin v1.8.1
-#   -> a "v1.8.1" Release is created with the files attached.
+#       git tag v1.8.2 && git push origin v1.8.2
+#   -> a "v1.8.2" Release is created with the files attached.
 # - Test build without publishing: Actions tab > "Build and release" > Run workflow
 #   -> download the files from the run page (Artifacts section).
 

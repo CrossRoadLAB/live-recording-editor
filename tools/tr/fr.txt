@@ -457,3 +457,11 @@
 454|Aucun clip dans les pistes enregistrées : voyants remis à zéro.
 455|Pistes enregistrées chargées dans le projet : vous les trouverez dans MIXER et EDITOR.
 456|Voyants remis à zéro. Les clips se réparent après le STOP.
+457|le disque ou l'ordinateur n'arrivait pas à écrire l'audio assez vite
+458|L'enregistrement s'est arrêté tout seul : {why}.\n\nLes fichiers enregistrés jusque-là sont sauvegardés et valides. Détails dans le fichier registrazione.log du dossier de la session.
+459|Pistes enregistrées en attente : le travail en cours se termine d'abord.
+460|Vous enregistrez aussi {names}.
+461|Ce ne sont pas des entrées mais des mixages de la console, déjà traités et en retard de quelques millisecondes sur les micros : mélangés aux autres pistes, ils sonnent déphasés. Les entrées de la console sont IN 01 - IN 22 (canaux USB 11-32).
+462|ENTRÉES SEULEMENT
+463|TOUT ENREGISTRER
+464|Canal USB {n} : c'est un mixage de la console ({label}), déjà traité et en retard de quelques millisecondes sur les entrées. Ne l'enregistrez pas avec les micros.

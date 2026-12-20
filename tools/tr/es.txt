@@ -457,3 +457,11 @@
 454|No hay clips en las pistas grabadas: indicadores reiniciados.
 455|Pistas grabadas cargadas en el proyecto: las encontrarás en MIXER y EDITOR.
 456|Indicadores reiniciados. Los clips se reparan después del STOP.
+457|el disco o el ordenador no conseguían escribir el audio lo bastante rápido
+458|La grabación se detuvo sola: {why}.\n\nLos archivos grabados hasta ese momento están guardados y son válidos. Detalles en el archivo registrazione.log de la carpeta de la sesión.
+459|Pistas grabadas en espera: primero termina el trabajo en curso.
+460|También estás grabando {names}.
+461|No son entradas sino mezclas del mezclador, ya procesadas y con unos milisegundos de retraso respecto a los micrófonos: mezcladas con las demás pistas suenan desfasadas. Las entradas del mezclador son IN 01 - IN 22 (canales USB 11-32).
+462|SOLO LAS ENTRADAS
+463|GRABAR TODO
+464|Canal USB {n}: es una mezcla del mezclador ({label}), ya procesada y con unos milisegundos de retraso respecto a las entradas. No la grabes junto con los micrófonos.

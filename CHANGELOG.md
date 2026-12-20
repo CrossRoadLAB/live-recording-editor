@@ -2,6 +2,47 @@
 
 *[Versione italiana](CHANGELOG.it.md)*
 
+## 1.8.2
+
+### Fixed
+- **Long recordings (several hours) could freeze the app.** Three causes, all fixed:
+  - the live waveform was recalculated from the start of the recording several times per second, so
+    after hours on many channels it took more and more CPU away from writing the audio; it is now
+    updated incrementally (at 3 hours on 32 channels: from about 14 ms to 0.1 ms per update);
+  - audio was written to disk in hundreds of tiny pieces per second (one per ASIO buffer, for every
+    file); it is now written in half-second chunks, about 3 times less CPU;
+  - if the disk could not keep up, audio waiting to be written kept piling up in memory until the
+    computer froze.
+- If the disk cannot keep up for 2 minutes, or a write fails (disk full, drive removed), the
+  recording now **stops cleanly** with a message: the files recorded up to that point are saved and
+  valid.
+- WAV files over 4 GB (very long recordings or 32-bit float) no longer break: they automatically
+  become RF64 (a WAV for large files); below 4 GB they stay normal WAV files.
+- After NEW SESSION the waveform could reuse calculations from the previous session.
+- Several sessions in a row with many channels (e.g. 32): after STOP the app loads and analyses the
+  tracks just recorded, which with hours of audio takes minutes and uses the disk heavily. If the next
+  session started meanwhile, recording and analysis fought over the disk. Now loading and analysis
+  pause by themselves while recording and resume at STOP. Tracks recorded while an earlier load is
+  still running wait their turn instead of being lost.
+
+### New
+- `blocchi.log` in the recordings folder: if the interface stops responding for 20 seconds, the app
+  writes where each part of the program was at that moment, plus the last recording events. It does not
+  change how the app works; it is there to find the cause of a freeze.
+- `registrazione.log` in the session folder: start, stop, errors and one status line per minute
+  (time, audio waiting to be written, dropouts, memory used), to find the cause if something goes wrong.
+
+### Changed
+- REC with a **Soundcraft Ui24R**: the 32 USB channels are not all inputs. Channels 1-10 carry the
+  mixer's Main L/R and Aux 1-8 (mixes already processed by the DSP, a few ms late), the inputs 1-22
+  are on channels 11-32. The rows are now named **MAIN L, MAIN R, AUX 1-8, IN 01-22** (also in the
+  file names), Main/Aux are shown in italics, ARM ALL arms only the inputs, and REC warns if Main or
+  Aux are armed together with the inputs (recording them with the microphones makes the mix sound
+  out of phase).
+- REC: removed the **ST** box that joined two inputs into one stereo file. Every input is now always
+  recorded as its own mono file: a keyboard with two outputs (L/R) becomes two separate tracks, to pan
+  left and right in the mixer.
+
 ## 1.8.1
 
 ### New

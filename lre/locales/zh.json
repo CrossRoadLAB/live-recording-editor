@@ -455,5 +455,13 @@
  "Ripara le tracce registrate che hanno clippato: ricostruisce i picchi tagliati (in una copia, l'originale resta) e spegne spie e segni rossi. Durante la registrazione spegne solo le spie.": "修复出现削波的录制音轨：重建被削平的峰值（生成副本，原文件保留），并熄灭指示灯和红色标记。录音期间仅熄灭指示灯。",
  "Nessuna clip nelle tracce registrate: spie azzerate.": "录制音轨中没有削波：指示灯已重置。",
  "Tracce registrate caricate nel progetto: le trovi in MIXER ed EDITOR.": "录制的音轨已载入项目：可在 MIXER 和 EDITOR 中找到。",
- "Spie azzerate. La riparazione delle clip si fa dopo lo STOP.": "指示灯已重置。削波在 STOP 后修复。"
+ "Spie azzerate. La riparazione delle clip si fa dopo lo STOP.": "指示灯已重置。削波在 STOP 后修复。",
+ "il disco o il computer non riuscivano a scrivere l'audio abbastanza in fretta": "磁盘或电脑写入音频的速度不够快",
+ "La registrazione si è fermata da sola: {why}.\n\nI file registrati fino a quel momento sono salvati e validi. Dettagli nel file registrazione.log nella cartella della sessione.": "录音已自动停止：{why}。\n\n到此为止录制的文件已保存且有效。详情见会话文件夹中的 registrazione.log 文件。",
+ "Tracce registrate in attesa: finisce prima il lavoro in corso.": "录制的音轨正在等待：先完成当前任务。",
+ "Stai registrando anche {names}.": "你还在录制 {names}。",
+ "Non sono ingressi ma mix del mixer, già processati e in ritardo di qualche millisecondo rispetto ai microfoni: messi nel mix insieme alle altre tracce suonano sfasati. Gli ingressi del mixer sono IN 01 - IN 22 (canali USB 11-32).": "这些不是输入，而是调音台的混音，已经过处理，比麦克风晚几毫秒：与其他音轨混在一起会产生相位问题。调音台的输入是 IN 01 - IN 22（USB 通道 11-32）。",
+ "SOLO GLI INGRESSI": "仅输入",
+ "REGISTRA TUTTO": "全部录制",
+ "Canale USB {n}: è un mix del mixer ({label}), già processato e in ritardo di qualche millisecondo rispetto agli ingressi. Non registrarlo insieme ai microfoni.": "USB 通道 {n}：这是调音台的混音（{label}），已经过处理，比输入晚几毫秒。不要与麦克风一起录制。"
 }

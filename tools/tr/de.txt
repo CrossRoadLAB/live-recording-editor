@@ -457,3 +457,11 @@
 454|Kein Clipping in den aufgenommenen Spuren: Anzeigen zurückgesetzt.
 455|Aufgenommene Spuren ins Projekt geladen: du findest sie in MIXER und EDITOR.
 456|Anzeigen zurückgesetzt. Clipping wird nach STOP repariert.
+457|die Festplatte oder der Computer konnte das Audio nicht schnell genug schreiben
+458|Die Aufnahme hat von selbst angehalten: {why}.\n\nDie bis dahin aufgenommenen Dateien sind gespeichert und gültig. Details in der Datei registrazione.log im Session-Ordner.
+459|Aufgenommene Spuren warten: Zuerst wird der laufende Vorgang beendet.
+460|Du nimmst auch {names} auf.
+461|Das sind keine Eingänge, sondern Mischungen des Mischpults, bereits bearbeitet und einige Millisekunden später als die Mikrofone: Zusammen mit den anderen Spuren klingen sie phasenverschoben. Die Eingänge des Mischpults sind IN 01 - IN 22 (USB-Kanäle 11-32).
+462|NUR EINGÄNGE
+463|ALLES AUFNEHMEN
+464|USB-Kanal {n}: eine Mischung des Mischpults ({label}), bereits bearbeitet und einige Millisekunden später als die Eingänge. Nicht zusammen mit den Mikrofonen aufnehmen.

@@ -2,6 +2,48 @@
 
 *[English version](CHANGELOG.md)*
 
+## 1.8.2
+
+### Corretto
+- **Le registrazioni lunghe (qualche ora) potevano bloccare l'app.** Tre cause, tutte risolte:
+  - la forma d'onda dal vivo veniva ricalcolata dall'inizio della registrazione più volte al secondo:
+    dopo ore su molti canali toglieva sempre più CPU alla scrittura dell'audio; ora si aggiorna solo
+    con la parte nuova (a 3 ore su 32 canali: da circa 14 ms a 0,1 ms per aggiornamento);
+  - l'audio veniva scritto su disco in centinaia di pezzetti al secondo (uno per ogni buffer ASIO, per
+    ogni file); ora viene scritto a blocchi di mezzo secondo, con circa un terzo della CPU;
+  - se il disco non stava al passo, l'audio in attesa di essere scritto si accumulava in memoria fino a
+    bloccare il computer.
+- Se il disco non sta al passo per 2 minuti, o una scrittura fallisce (disco pieno, unità scollegata), la
+  registrazione ora **si ferma in modo pulito** con un messaggio: i file registrati fino a quel momento
+  sono salvati e validi.
+- I file WAV oltre i 4 GB (registrazioni molto lunghe o a 32 bit float) non si rompono più:
+  diventano automaticamente RF64 (il WAV per i file grandi); sotto i 4 GB restano normali WAV.
+- Dopo NUOVA SESSIONE la forma d'onda poteva riusare calcoli della sessione precedente.
+- Più sessioni di fila con molti canali (es. 32): dopo lo STOP l'app carica e analizza le tracce
+  appena registrate, operazione che con ore di audio richiede minuti e usa molto il disco. Se intanto
+  partiva la sessione successiva, registrazione e analisi si contendevano il disco. Ora caricamento e
+  analisi si mettono in pausa da soli durante la registrazione e riprendono allo STOP. Le tracce
+  registrate mentre è ancora in corso un caricamento precedente aspettano il loro turno invece di
+  andare perse.
+
+### Nuovo
+- `blocchi.log` nella cartella delle registrazioni: se l'interfaccia non risponde per 20 secondi, l'app
+  scrive dove si trovava in quel momento ogni parte del programma, insieme agli ultimi eventi di
+  registrazione. Non cambia il funzionamento dell'app: serve a trovare la causa di un blocco.
+- `registrazione.log` nella cartella della sessione: avvio, stop, errori e una riga di stato al minuto
+  (tempo, audio in attesa di scrittura, interruzioni, memoria usata), per capire la causa se qualcosa
+  va storto.
+
+### Modificato
+- REC con il **Soundcraft Ui24R**: i 32 canali USB non sono tutti ingressi. I canali 1-10 portano Main
+  L/R e Aux 1-8 del mixer (mix già processati dal DSP, in ritardo di qualche ms), gli ingressi 1-22
+  sono sui canali 11-32. Ora le righe si chiamano **MAIN L, MAIN R, AUX 1-8, IN 01-22** (anche nei
+  nomi dei file), Main e Aux sono in corsivo, ARMA TUTTI arma solo gli ingressi e REC avvisa se Main o
+  Aux sono armati insieme agli ingressi (registrati con i microfoni fanno suonare il mix sfasato).
+- REC: tolta la casella **ST** che univa due ingressi in un file stereo. Ogni ingresso ora viene sempre
+  registrato in un file mono a sé: una tastiera con due uscite (L/R) diventa due tracce separate, da
+  aprire a sinistra e a destra nel mixer.
+
 ## 1.8.1
 
 ### Nuovo

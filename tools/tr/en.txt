@@ -457,3 +457,11 @@
 454|No clipping in the recorded tracks: lights reset.
 455|Recorded tracks loaded into the project: you will find them in MIXER and EDITOR.
 456|Lights reset. Clipping is repaired after STOP.
+457|the disk or the computer could not write the audio fast enough
+458|The recording stopped by itself: {why}.\n\nThe files recorded up to that point are saved and valid. Details in the registrazione.log file in the session folder.
+459|Recorded tracks waiting: the current job finishes first.
+460|You are also recording {names}.
+461|These are not inputs but mixes from the mixer, already processed and a few milliseconds late compared with the microphones: mixed with the other tracks they sound out of phase. The mixer inputs are IN 01 - IN 22 (USB channels 11-32).
+462|INPUTS ONLY
+463|RECORD ALL
+464|USB channel {n}: this is a mix from the mixer ({label}), already processed and a few milliseconds late compared with the inputs. Do not record it together with the microphones.

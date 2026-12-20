@@ -75,6 +75,14 @@ def main():
     w = MainWindow()
     app._lre_main = w
     w.show_initial()
+    # sentinella contro i blocchi: se l'interfaccia resta ferma, "blocchi.log" dice dove
+    from lre import __version__, watchdog
+    from lre import recorder as _rec
+    folder = str(QSettings("LiveRecordingEditor", "LiveRecordingEditor").value("rec/folder", "") or _rec.default_folder())
+    watchdog.start(folder, __version__)
+    app._lre_beat = QTimer()
+    app._lre_beat.timeout.connect(watchdog.beat)
+    app._lre_beat.start(3000)
     register()                      # Windows: doppio clic su un .lrep apre il progetto
     files = sys.argv[1:] + app._pending
     app._pending = []

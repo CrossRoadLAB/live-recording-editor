@@ -455,5 +455,13 @@
  "Ripara le tracce registrate che hanno clippato: ricostruisce i picchi tagliati (in una copia, l'originale resta) e spegne spie e segni rossi. Durante la registrazione spegne solo le spie.": "クリップした録音トラックを修復します：削られたピークを復元し（コピーを作成、元はそのまま）、ランプと赤い印を消します。録音中はランプを消すだけです。",
  "Nessuna clip nelle tracce registrate: spie azzerate.": "録音トラックにクリップはありません：ランプをリセットしました。",
  "Tracce registrate caricate nel progetto: le trovi in MIXER ed EDITOR.": "録音トラックをプロジェクトに読み込みました：MIXER と EDITOR にあります。",
- "Spie azzerate. La riparazione delle clip si fa dopo lo STOP.": "ランプをリセットしました。クリップの修復は STOP の後に行います。"
+ "Spie azzerate. La riparazione delle clip si fa dopo lo STOP.": "ランプをリセットしました。クリップの修復は STOP の後に行います。",
+ "il disco o il computer non riuscivano a scrivere l'audio abbastanza in fretta": "ディスクまたはコンピューターが音声を十分な速さで書き込めませんでした",
+ "La registrazione si è fermata da sola: {why}.\n\nI file registrati fino a quel momento sono salvati e validi. Dettagli nel file registrazione.log nella cartella della sessione.": "録音が自動的に停止しました：{why}。\n\nそれまでに録音されたファイルは保存されており有効です。詳細はセッションフォルダの registrazione.log ファイルを参照してください。",
+ "Tracce registrate in attesa: finisce prima il lavoro in corso.": "録音したトラックは待機中：先に実行中の処理が終わります。",
+ "Stai registrando anche {names}.": "{names} も録音しています。",
+ "Non sono ingressi ma mix del mixer, già processati e in ritardo di qualche millisecondo rispetto ai microfoni: messi nel mix insieme alle altre tracce suonano sfasati. Gli ingressi del mixer sono IN 01 - IN 22 (canali USB 11-32).": "これらは入力ではなくミキサーのミックスで、処理済みのためマイクより数ミリ秒遅れています。他のトラックと混ぜると位相がずれて聞こえます。ミキサーの入力は IN 01 - IN 22（USB チャンネル 11-32）です。",
+ "SOLO GLI INGRESSI": "入力のみ",
+ "REGISTRA TUTTO": "すべて録音",
+ "Canale USB {n}: è un mix del mixer ({label}), già processato e in ritardo di qualche millisecondo rispetto agli ingressi. Non registrarlo insieme ai microfoni.": "USB チャンネル {n}：ミキサーのミックス（{label}）で、処理済みのため入力より数ミリ秒遅れています。マイクと一緒に録音しないでください。"
 }

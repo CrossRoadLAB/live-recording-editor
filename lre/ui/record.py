@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QFileDialog, QGridLayout, Q
                                QLineEdit, QMessageBox, QPushButton, QScrollArea, QVBoxLayout, QWidget)
 
 from .. import recorder as R
+from .. import watchdog
 from ..dsp import lin2db
 from ..i18n import _
 from ..templates import TEMPLATES, guess_tag, template_pan
@@ -110,7 +111,8 @@ class RecWave(QWidget):
 
 
 class ChannelRow:
-    """Una riga di ingresso: arma, numero, nome, strumento, coppia stereo, meter."""
+    """Una riga di ingresso: arma, numero, nome, strumento, meter. Ogni ingresso e' sempre un file mono
+    (una tastiera con due uscite L/R diventa due tracce separate)."""
 
     def __init__(self, page: "RecordPage", cfg: R.ChannelCfg, grid: QGridLayout, row: int):
         self.cfg = cfg
@@ -119,18 +121,17 @@ class ChannelRow:
         self.arm.setChecked(cfg.armed)
         self.arm.setToolTip(_("Registra questo ingresso"))
         self.arm.toggled.connect(self._armed)
-        self.num = QLabel(f"IN {cfg.index + 1:02d}")
+        lay = page.layout_info(cfg.index)
+        self.kind = lay[1] if lay else "in"
+        self.label = lay[0] if lay else f"IN {cfg.index + 1:02d}"
+        self.num = QLabel(self.label)
         self.num.setFont(theme.mono_font(9, True))
         self.name = QLineEdit(cfg.name)
-        self.name.setPlaceholderText(f"CH {cfg.index + 1:02d}")
+        self.name.setPlaceholderText(self.label if lay else f"CH {cfg.index + 1:02d}")
         self.name.editingFinished.connect(self._named)
         self.tag = TagCombo()
         self.tag.setCurrentIndex(max(0, self.tag.findData(cfg.tag if cfg.tag in TEMPLATES else "other")))
         self.tag.currentIndexChanged.connect(self._tagged)
-        self.st = QCheckBox("ST")
-        self.st.setToolTip(_("Coppia stereo con l'ingresso successivo: un solo file stereo (tastiere, overhead...)"))
-        self.st.setChecked(cfg.stereo)
-        self.st.toggled.connect(self._stereo)
         self.wave = RecWave()
         self.meter = LevelMeter(1, horizontal=True)
         self.meter.setFixedWidth(110)
@@ -141,7 +142,7 @@ class ChannelRow:
         self.clip.setFont(theme.mono_font(7.5, True))
         self.clip.setFixedWidth(34)
         self.clip.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        for c, w in enumerate((self.arm, self.num, self.name, self.tag, self.st, self.wave, self.meter, self.peak,
+        for c, w in enumerate((self.arm, self.num, self.name, self.tag, self.wave, self.meter, self.peak,
                                self.clip)):
             grid.addWidget(w, row, c)
         self.hold = 0.0
@@ -150,11 +151,16 @@ class ChannelRow:
         for w in (self.num, self.wave):
             w.setCursor(Qt.CursorShape.PointingHandCursor)
             w.mousePressEvent = lambda e, s=self: s.page.select_row(s)
-        self.num.setToolTip(_("Clic per selezionare la traccia (ELIMINA TRACCIA)"))
+        tip = _("Clic per selezionare la traccia (ELIMINA TRACCIA)")
+        if self.kind != "in":
+            tip = _("Canale USB {n}: è un mix del mixer ({label}), già processato e in ritardo di qualche "
+                    "millisecondo rispetto agli ingressi. Non registrarlo insieme ai microfoni.").format(
+                n=cfg.index + 1, label=self.label) + "\n" + tip
+        self.num.setToolTip(tip)
         self.update_style()
 
     def widgets(self):
-        return (self.arm, self.num, self.name, self.tag, self.st, self.wave, self.meter, self.peak, self.clip)
+        return (self.arm, self.num, self.name, self.tag, self.wave, self.meter, self.peak, self.clip)
 
     def _armed(self, v):
         self.cfg.armed = v
@@ -178,16 +184,13 @@ class ChannelRow:
                 self.cfg.name = short
         self.page.config_changed()
 
-    def _stereo(self, v):
-        self.cfg.stereo = v
-        self.page.config_changed()
-        self.page.refresh_pairs()
-
     def update_style(self, paired=False):
         on = self.cfg.armed
         sel = f"background:{theme.SEL};border-radius:2px;" if getattr(self, "selected", False) else ""
-        self.num.setStyleSheet(f"color:{theme.CLIP if on and not paired else (theme.DIM if paired else theme.TEXT)};{sel}")
-        for w in (self.name, self.tag, self.st):
+        mix = self.kind != "in"
+        col = theme.CLIP if on and not paired else (theme.DIM if paired or mix else theme.TEXT)
+        self.num.setStyleSheet(f"color:{col};{'font-style:italic;' if mix else ''}{sel}")
+        for w in (self.name, self.tag):
             w.setEnabled(not paired)
         self.arm.setEnabled(not paired)
 
@@ -228,6 +231,9 @@ class RecordPage(QWidget):
         self._outer.setContentsMargins(0, 0, 0, 0)
         self._content = None
         self._wave_dirty = True
+        self._ui_recording = False
+        self._wave_cache = None
+        self._wave_gen = 0                 # cambia quando la forma d'onda gia' disegnata va ricalcolata
         self.last_take = None
         self.cleared = set()           # ingressi la cui traccia e' stata eliminata: niente forma d'onda
         st = QSettings(*SETTINGS)
@@ -411,7 +417,7 @@ class RecordPage(QWidget):
         self.grid = QGridLayout(self.grid_box)
         self.grid.setHorizontalSpacing(8)
         self.grid.setVerticalSpacing(4)
-        self.grid.setColumnStretch(5, 1)
+        self.grid.setColumnStretch(4, 1)
         self.grid.setColumnMinimumWidth(5, 160)
         self.scroll.setWidget(self.grid_box)
         l.addWidget(self.scroll, 1)
@@ -556,11 +562,13 @@ class RecordPage(QWidget):
             saved = {int(k): v for k, v in json.loads(raw).items()} if raw else {}
         except (ValueError, TypeError):
             saved = {}
+        self.chan_layout = R.channel_layout(d)
+        self.rec.labels = [lab for lab, _k in self.chan_layout] if self.chan_layout else None
         self.cfg = []
         for i in range(d["channels"]):
             s = saved.get(i, {})
             self.cfg.append(R.ChannelCfg(i, s.get("name", ""), s.get("tag", "other"),
-                                         bool(s.get("armed", False)), bool(s.get("stereo", False))))
+                                         bool(s.get("armed", False)), False))   # sempre mono
         self._build_rows(d["channels"])
 
     def _save_cfg(self):
@@ -568,7 +576,7 @@ class RecordPage(QWidget):
         d = self._dev(self.c_dev.currentData())
         if d is None:
             return
-        data = {c.index: {"name": c.name, "tag": c.tag, "armed": c.armed, "stereo": c.stereo} for c in self.cfg}
+        data = {c.index: {"name": c.name, "tag": c.tag, "armed": c.armed} for c in self.cfg}
         QSettings(*SETTINGS).setValue(self._cfg_key(d), json.dumps(data))
 
     def _build_rows(self, n):
@@ -580,7 +588,7 @@ class RecordPage(QWidget):
                 w.setParent(None)
                 w.deleteLater()
         self.rows = []
-        heads = ("", _("IN"), _("NOME"), _("STRUMENTO"), "", "", _("LIVELLO"), "dBFS", "")
+        heads = ("", _("IN"), _("NOME"), _("STRUMENTO"), "", _("LIVELLO"), "dBFS", "")
         for c, h in enumerate(heads):
             if h:
                 self.grid.addWidget(dim(h), 0, c)
@@ -592,7 +600,7 @@ class RecordPage(QWidget):
         wh.addWidget(self.scale_lbl)
         whw = QWidget()
         whw.setLayout(wh)
-        self.grid.addWidget(whw, 0, 5)
+        self.grid.addWidget(whw, 0, 4)
         for i, c in enumerate(self.cfg[:n]):
             self.rows.append(ChannelRow(self, c, self.grid, i + 1))
         self.grid.setRowStretch(n + 1, 1)
@@ -610,9 +618,14 @@ class RecordPage(QWidget):
         for r in self.rows:
             r.update_style(paired=r.cfg.index in paired)
 
+    def layout_info(self, i: int):
+        lay = getattr(self, "chan_layout", None)
+        return lay[i] if lay and i < len(lay) else None
+
     def _arm_all(self, v):
+        """ARMA TUTTI arma solo gli ingressi veri (sull'Ui24R non i Main/Aux); NESSUNO disarma tutto."""
         for r in self.rows:
-            r.arm.setChecked(v)
+            r.arm.setChecked(v and r.kind == "in")
 
     # ------------------------------------------------------------------ elimina traccia registrata
     def select_row(self, row):
@@ -675,6 +688,7 @@ class RecordPage(QWidget):
             for c in cols:
                 if c < self.rec.wave.channels:
                     self.rec.wave.data[:, c] = 0.0
+            self._wave_gen += 1
         for rr in self.rows:
             if rr.cfg.index in cols:
                 rr.clear_level()
@@ -687,7 +701,6 @@ class RecordPage(QWidget):
         for rr in self.rows:
             if rr.cfg.index in cols:
                 rr.arm.setChecked(False)
-                rr.st.setChecked(False)
         if not take.files:
             self.last_take = None
         if main.project_path and main.engine.tracks:
@@ -835,6 +848,28 @@ class RecordPage(QWidget):
         if not R.Recorder.plan(self.cfg):
             QMessageBox.information(self, "REC", _("Arma almeno un ingresso (casella a sinistra del numero)."))
             return
+        mixes = [r.label for r in self.rows if r.cfg.armed and r.kind != "in"]
+        if mixes and any(r.cfg.armed and r.kind == "in" for r in self.rows):
+            box = QMessageBox(self)
+            box.setWindowTitle("REC")
+            box.setIcon(QMessageBox.Icon.Warning)
+            box.setText(_("Stai registrando anche {names}.").format(names=", ".join(mixes)))
+            box.setInformativeText(_(
+                "Non sono ingressi ma mix del mixer, già processati e in ritardo di qualche millisecondo rispetto "
+                "ai microfoni: messi nel mix insieme alle altre tracce suonano sfasati. Gli ingressi del mixer "
+                "sono IN 01 - IN 22 (canali USB 11-32)."))
+            b_in = box.addButton(_("SOLO GLI INGRESSI"), QMessageBox.ButtonRole.AcceptRole)
+            box.addButton(_("REGISTRA TUTTO"), QMessageBox.ButtonRole.DestructiveRole)
+            b_no = box.addButton(_("ANNULLA"), QMessageBox.ButtonRole.RejectRole)
+            box.setDefaultButton(b_in)
+            box.exec()
+            clicked = box.clickedButton()
+            if clicked is b_no or clicked is None:
+                return
+            if clicked is b_in:
+                for r in self.rows:
+                    if r.kind != "in":
+                        r.arm.setChecked(False)
         self.main.player.pause()
         self.main.master_win.player.pause()
         session = self.e_session.text().strip() or R.default_session()
@@ -847,13 +882,25 @@ class RecordPage(QWidget):
             return
         if resume is None:
             self.cleared.clear()
+            self._wave_gen += 1             # forma d'onda nuova: niente calcoli riusati dalla ripresa prima
+            self._wave_cache = None
         self._set_recording_ui(True)
+        watchdog.note(f"REC {'ripresa' if resume is not None else 'nuova'}: {len(take.files)} file in {take.folder}")
         self.main.status(_("Registrazione in corso: {n} file in {folder}").format(n=len(take.files), folder=take.folder))
 
     def stop_rec(self):
-        if not self.rec.recording:
+        if not self.rec.recording and not self._ui_recording:
             return
+        error = self.rec.error
+        watchdog.note("STOP richiesto" + (f" (errore: {error})" if error else ""))
         take = self.rec.stop()
+        watchdog.note("STOP completato")
+        if error:
+            why = (_("il disco o il computer non riuscivano a scrivere l'audio abbastanza in fretta")
+                   if error == "backlog" else error)
+            QMessageBox.warning(self, "REC", _(
+                "La registrazione si è fermata da sola: {why}.\n\nI file registrati fino a quel momento sono "
+                "salvati e validi. Dettagli nel file registrazione.log nella cartella della sessione.").format(why=why))
         if take is not None:
             d0 = self._dev(self.c_dev.currentData())
             take.device = d0["name"] if d0 else ""
@@ -896,6 +943,8 @@ class RecordPage(QWidget):
         self.cleared.clear()
         self.rec.wave = None
         self.rec.offset = 0
+        self._wave_gen += 1                 # mai riusare i calcoli della sessione precedente
+        self._wave_cache = None
         self.e_session.setText(R.default_session())
         self.time_lbl.setText("0:00:00")
         self._update_delete_button()
@@ -903,12 +952,20 @@ class RecordPage(QWidget):
         self._update_waves()
 
     def _set_recording_ui(self, on: bool):
+        self._ui_recording = on
+        from ..stream import RECORDING
+        if on:
+            RECORDING.set()             # analisi e caricamenti in background in pausa
+            if self.main.job is not None:
+                watchdog.note("lavoro in background messo in pausa durante la registrazione")
+        else:
+            RECORDING.clear()
         self.b_rec.setStyleSheet(f"background:{theme.CLIP}; color:{theme.BG}; border-color:{theme.CLIP};" if on else "")
         self.b_rec.setText(_("● REGISTRAZIONE") if on else _("● REC"))
         for w in (self.c_api, self.c_dev, self.c_sr, self.c_bits, self.c_fmt, self.e_folder, self.e_session, self.b_new):
             w.setEnabled(not on)
         for r in self.rows:
-            for w in (r.arm, r.st, r.tag):
+            for w in (r.arm, r.tag):
                 w.setEnabled(not on)
         if not on:
             self.refresh_pairs()
@@ -917,6 +974,13 @@ class RecordPage(QWidget):
     def load_take(self, take: R.TakeResult):
         """Le tracce registrate entrano nel progetto, con nome e strumento scelti nella schermata REC."""
         main = self.main
+        if main.job is not None:
+            # c'e' ancora un caricamento/analisi in corso (es. la sessione precedente): si aspetta
+            # che finisca invece di perdere le tracce registrate
+            self.main.status(_("Tracce registrate in attesa: finisce prima il lavoro in corso."))
+            QTimer.singleShot(1000, lambda: self.load_take(take))
+            return
+        watchdog.note(f"carico {len(take.files)} tracce nel progetto (gia' presenti: {len(main.engine.tracks)})")
         paths = {os.path.normcase(os.path.abspath(p)) for p, *_r in take.files}
         already = [t for t in main.engine.tracks if os.path.normcase(t.path) in paths]
         if already:
@@ -999,13 +1063,7 @@ class RecordPage(QWidget):
         per_px = span * R.WAVE_RATE / width            # colonne dello storico per pixel
         k = min(width, int(np.ceil(n / per_px))) if n else 0
         if k:
-            edges = np.minimum((np.arange(k) * per_px).astype(np.int64), n - 1)
-            cols = np.maximum.reduceat(data, edges, axis=0)       # (k, canali): picco per pixel
-            db = 20 * np.log10(np.maximum(cols, 1e-6))
-            lev = np.clip((db - WAVE_FLOOR_DB) / -WAVE_FLOOR_DB, 0, 1).astype(np.float32)
-            hot = data >= 0.999
-            hot[:min(wv.clip_from, n)] = False                    # azzerati con AZZERA CLIP
-            clp = np.logical_or.reduceat(hot, edges, axis=0)
+            lev, clp = self._wave_columns(wv, data, n, k, per_px, width, span)
         cursor = k if n else -1
         for r in self.rows:
             i = r.cfg.index
@@ -1017,11 +1075,47 @@ class RecordPage(QWidget):
             else:
                 r.wave.set_data(np.zeros(0, np.float32), np.zeros(0, bool), -1, r.cfg.armed, False)
 
+    def _wave_columns(self, wv, data, n, k, per_px, width, span):
+        """Colonne della forma d'onda (livello 0..1 e clip) calcolate in modo incrementale: le colonne gia'
+        complete restano in memoria e a ogni aggiornamento si elabora solo l'audio nuovo. Prima si
+        rielaborava tutto lo storico 6 volte al secondo: dopo ore di registrazione su molti canali
+        diventava pesante e rubava tempo alla scrittura su disco."""
+        key = (id(wv), width, span, wv.clip_from, self._wave_gen, wv.channels)
+        c = self._wave_cache
+        if c is None or c["key"] != key:
+            c = self._wave_cache = {"key": key, "done": 0,
+                                    "lev": np.zeros((0, wv.channels), np.float32),
+                                    "clp": np.zeros((0, wv.channels), bool)}
+        done = c["done"]
+        true_edges = (np.arange(k + 1) * per_px).astype(np.int64)
+        edges = np.minimum(true_edges, n)
+        start = int(edges[done]) if done < k else n
+        if done < k and start < n:
+            sub = data[start:n]
+            local = np.minimum(edges[done:k] - start, len(sub) - 1)
+            cols = np.maximum.reduceat(sub, local, axis=0)
+            hot = sub >= 0.999
+            cf = wv.clip_from - start
+            if cf > 0:
+                hot[:min(cf, len(sub))] = False              # azzerati con ELIMINA CLIP
+            clp_new = np.logical_or.reduceat(hot, local, axis=0)
+            db = 20 * np.log10(np.maximum(cols, 1e-6))
+            lev_new = np.clip((db - WAVE_FLOOR_DB) / -WAVE_FLOOR_DB, 0, 1).astype(np.float32)
+            lev = np.concatenate([c["lev"][:done], lev_new])
+            clp = np.concatenate([c["clp"][:done], clp_new])
+            # colonne chiuse (non riceveranno piu' audio): quelle che finiscono prima della fine dello storico
+            complete = int(np.searchsorted(true_edges[1:k + 1], n, side="right"))
+            c["lev"], c["clp"], c["done"] = lev, clp, max(done, complete)
+        return c["lev"][:k], c["clp"][:k]
+
     def _paired(self, i: int) -> bool:
         """Canale destro di una coppia stereo armata."""
         return i > 0 and self.cfg[i - 1].stereo and self.cfg[i - 1].armed
 
     def _tick(self):
+        if self._ui_recording and not self.rec.recording:
+            self.stop_rec()                 # fermata da sola (errore di scrittura o PC troppo lento)
+            return
         if not self.isVisible() and not self.rec.recording:
             return
         self._ticks = getattr(self, "_ticks", 0) + 1

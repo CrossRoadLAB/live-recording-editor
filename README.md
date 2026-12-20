@@ -2,7 +2,7 @@
 
 *[Versione italiana](README.it.md)*
 
-Version 1.8.1 · open source software (MIT license) · © 2026 CrossRoad LAB
+Version 1.8.2 · open source software (MIT license) · © 2026 CrossRoad LAB
 
 Record, edit, mix and master multitrack live concert recordings. Record straight from a digital
 mixer or audio interface, cut and align the tracks, mix them with a template built for live bands
@@ -112,8 +112,11 @@ Record the concert straight from the digital mixer or audio interface, one track
 - **Mac**: most USB mixers (X32, Qu/SQ/CQ, Signature, Ui24R...) need no driver and show up as
   Core Audio devices.
 - **Inputs**: each channel has an arm checkbox, name, instrument (the same tag used by the mixer,
-  with the template's pan and settings), **ST** to join two inputs into one stereo file, and a meter
-  with peak and CLIP. Names and choices are remembered for each device.
+  with the template's pan and settings) and a meter with peak and CLIP. Every input is recorded as
+  its own mono file: a keyboard with two outputs (L/R) becomes two tracks.
+- **Soundcraft Ui24R**: USB channels 1-10 are the mixer's Main L/R and Aux 1-8 (processed mixes, a few
+  ms late), the inputs 1-22 are on USB 11-32. The rows are named MAIN L, MAIN R, AUX 1-8, IN 01-22,
+  ARM ALL arms only the inputs, and REC warns before recording a mix together with the microphones. Names and choices are remembered for each device.
 - **DECLIP** repairs the recorded tracks that clipped: it rebuilds the clipped peaks (in a copy, see
   *Declip* below) and turns off the CLIP lights and the red marks on the waveform. It works whether or
   not the tracks are loaded in the project; if you continue the recording with REC, it goes on in the
@@ -133,6 +136,10 @@ Record the concert straight from the digital mixer or audio interface, one track
   time are shown.
 - **Safety**: disk writing runs in a separate thread with a large buffer, and the files are saved
   every few seconds: after a power cut you lose at most a few seconds. Audio dropouts are counted.
+  If the disk cannot keep up for 2 minutes or a write fails, the recording stops cleanly and the files
+  stay valid. WAV files over 4 GB automatically become RF64. `registrazione.log` in the session folder
+  records start, stop, errors and one status line per minute. If the interface ever stops responding for
+  20 seconds, `blocchi.log` in the recordings folder records where the program was stuck.
   Recording keeps going if you switch to MIXER/EDITOR; the space bar does nothing on the REC screen.
 - **Automatic device log**: every time devices are detected the app updates `dispositivi.txt`
   (and `dispositivi.json`) in the recordings folder: system, PortAudio version, ASIO on/off, and
