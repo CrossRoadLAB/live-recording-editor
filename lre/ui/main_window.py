@@ -406,6 +406,9 @@ class MainWindow(QMainWindow):
         self.undo = state.get("undo") or UndoStack()
         self.master_win = MasterWindow(self)       # pagina MASTER (resta viva anche quando cambia la lingua)
         self.record_page = RecordPage(self)        # pagina REC
+        from .update import Updater
+        self.updates = Updater(self)
+        self.pending_update = None
 
         self.setWindowTitle(APP_NAME)
         self.setWindowIcon(QIcon(asset("icon.png")))
@@ -540,6 +543,7 @@ class MainWindow(QMainWindow):
                                                   QKeySequence("Ctrl+Shift+S"))
         self.file_menu.addSeparator()
         self.file_menu.addAction(_("RIPARA WAV REGISTRATI"), lambda: self.repair_wavs())
+        self.file_menu.addAction(_("CERCA AGGIORNAMENTI"), lambda: self.updates.check(manual=True))
         self.file_menu.addSeparator()
         self.file_menu.addAction(_("PREFERENZE"), lambda: self.open_preferences(), QKeySequence("Ctrl+,"))
         self.file_menu.addSeparator()
@@ -1451,6 +1455,8 @@ class MainWindow(QMainWindow):
             self.show()
         else:
             self.showMaximized()
+        # controllo aggiornamenti qualche secondo dopo l'avvio (si disattiva nelle preferenze)
+        QTimer.singleShot(6000, lambda: self.updates.check(manual=False))
 
     def closeEvent(self, e):
         if self.record_page.rec.recording:
@@ -1472,3 +1478,11 @@ class MainWindow(QMainWindow):
                 except OSError:
                     pass
         super().closeEvent(e)
+        if e.isAccepted() and getattr(self, "pending_update", None):
+            from .. import updater
+            path, kind = self.pending_update
+            self.pending_update = None
+            try:
+                updater.launch(path, kind)       # il setup / Installer aggiorna l'app appena chiusa
+            except OSError as err:
+                QMessageBox.warning(None, APP_NAME, str(err))

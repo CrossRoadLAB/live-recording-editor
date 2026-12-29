@@ -2,6 +2,23 @@
 
 *[English version](CHANGELOG.md)*
 
+## 1.9.0
+
+### Nuovo
+- **Installer per Windows** (`…-Windows-Setup.exe`): installa l'app in Programmi con la voce nel menu
+  Start, l'icona sul desktop (facoltativa), i progetti `.lrep` che si aprono con doppio clic e il
+  disinstallatore. Il setup di una versione più nuova aggiorna l'app installata al suo posto,
+  lasciando impostazioni e registrazioni. La versione in un unico file resta come
+  `…-Windows-Portable.exe`.
+- **Installer per Mac** (`…-Mac-AppleSilicon.pkg` / `…-Mac-Intel.pkg`): installa o aggiorna l'app in
+  Applicazioni. Il `.dmg` resta disponibile.
+- **Aggiornamenti automatici**: qualche secondo dopo l'avvio l'app chiede a GitHub se c'è una versione
+  più nuova e mostra le novità. AGGIORNA ORA la scarica e, con l'installer (Windows) o il `.pkg` (Mac),
+  chiude l'app, la aggiorna e la riapre. Ci sono anche SALTA QUESTA VERSIONE e PIÙ TARDI, il controllo
+  si disattiva nelle Preferenze e FILE > CERCA AGGIORNAMENTI (anche nelle Preferenze) controlla subito. Non interrompe mai
+  una registrazione.
+- GitHub Actions costruisce installer, exe portatile, `.pkg` e `.dmg` a ogni release.
+
 ## 1.8.3
 
 ### Corretto

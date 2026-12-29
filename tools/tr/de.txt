@@ -469,3 +469,25 @@
 466|Ordner mit den zu reparierenden WAV-Dateien
 467|{n} Dateien repariert: Sie lassen sich jetzt auch in anderen Audioprogrammen öffnen.
 468|Keine Dateien zum Reparieren in diesem Ordner.
+469|Update verfügbar
+470|Live Recording Editor {new} ist verfügbar (du verwendest {cur}).
+471|Keine Hinweise zu dieser Version.
+472|Die App schließt sich, aktualisiert sich und öffnet sich wieder. Einstellungen und Aufnahmen bleiben, wie sie sind.
+473|Das ist die portable Version: Die neue wird in den Ordner Downloads geladen; dann diese schließen und die neue starten. Mit dem Installer laufen Updates von selbst.
+474|Der Installer für deinen Mac wird geladen: Das Installationsprogramm öffnet sich, die App schließt sich und wird in Programme aktualisiert. Einstellungen und Aufnahmen bleiben, wie sie sind.
+475|Du verwendest die App aus dem Quellcode: Die Release-Seite auf GitHub wird geöffnet.
+476|DIESE VERSION ÜBERSPRINGEN
+477|SPÄTER
+478|JETZT AKTUALISIEREN
+479|Updates
+480|Updates konnten nicht geprüft werden: {err}
+481|Du verwendest die neueste Version ({v}).
+482|Aufnahme läuft: Das Update ist nach STOP möglich.
+483|Lade {name}…
+484|Update
+485|Download fehlgeschlagen: {err}
+486|Die neue Version liegt in {folder}. Diese schließen und die neue starten.
+487|UPDATES
+488|Beim Start nach Updates suchen
+489|JETZT PRÜFEN
+490|NACH UPDATES SUCHEN

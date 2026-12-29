@@ -7,7 +7,7 @@ import sys
 
 from PySide6.QtCore import QSettings, Qt, QTimer
 from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import (QComboBox, QDialog, QFrame, QGroupBox, QHBoxLayout, QLabel, QMessageBox,
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFrame, QGroupBox, QHBoxLayout, QLabel, QMessageBox,
                                QPlainTextEdit, QPushButton, QVBoxLayout)
 
 from .. import __author__, __license__, __version__
@@ -121,6 +121,19 @@ class PreferencesDialog(QDialog):
             note.setWordWrap(True)
             gal.addWidget(note)
             lay.addWidget(ga)
+
+        # --- aggiornamenti
+        from .update import auto_check_enabled, set_auto_check
+        gu = QGroupBox(_("AGGIORNAMENTI"))
+        gul = QHBoxLayout(gu)
+        self.c_upd = QCheckBox(_("Controlla gli aggiornamenti all'avvio"))
+        self.c_upd.setChecked(auto_check_enabled())
+        self.c_upd.toggled.connect(set_auto_check)
+        gul.addWidget(self.c_upd, 1)
+        b_now = QPushButton(_("CERCA AGGIORNAMENTI"))
+        b_now.clicked.connect(lambda: main.updates.check(manual=True))
+        gul.addWidget(b_now)
+        lay.addWidget(gu)
 
         # --- licenza
         g2 = QGroupBox(_("LICENZA"))

@@ -2,7 +2,7 @@
 
 *[Versione italiana](README.it.md)*
 
-Version 1.8.3 · open source software (MIT license) · © 2026 CrossRoad LAB
+Version 1.9.0 · open source software (MIT license) · © 2026 CrossRoad LAB
 
 Record, edit, mix and master multitrack live concert recordings. Record straight from a digital
 mixer or audio interface, cut and align the tracks, mix them with a template built for live bands
@@ -16,8 +16,19 @@ Chinese and Japanese.
 
 ## Getting started
 
-**Ready-made builds:** download the Windows `.exe` or the Mac `.dmg` from the
-[Releases](../../releases) page.
+**Install** (from the [Releases](../../releases) page)
+- **Windows:** `Live-Recording-Editor-<version>-Windows-Setup.exe` installs the app in Program Files,
+  with Start menu entry, optional desktop icon, `.lrep` files opening with a double-click and an
+  uninstaller. `…-Windows-Portable.exe` is the same app as a single file that runs without installing.
+- **Mac:** `…-Mac-AppleSilicon.pkg` (M1/M2/M3/M4) or `…-Mac-Intel.pkg` installs the app in
+  Applications. The `.dmg` contains the same app to drag to Applications by hand. The app is not
+  signed by Apple: if macOS blocks it, System Settings > Privacy & Security > Open Anyway.
+
+**Updates:** a few seconds after starting, the app checks GitHub for a newer version (one request to
+the public GitHub API, nothing is sent; it can be turned off in Preferences, and CHECK FOR UPDATES, in Preferences
+and in the FILE menu, checks right away). If there is one, it shows what is new and with UPDATE NOW downloads it:
+the Windows installer and the Mac `.pkg` close the app, update it in place and keep settings and
+recordings. The portable version downloads the new `.exe` to the Downloads folder.
 
 **Run from source**
 - **Windows:** double-click `run.bat`. The first time it creates the `.venv` environment and installs
@@ -28,10 +39,13 @@ Chinese and Japanese.
 **Build it yourself**
 - **Windows (.exe):** `build_exe.bat` creates a single file, `dist\Live Recording Editor.exe`.
   `build_exe_folder.bat` creates the folder version instead, which starts faster.
+- **Windows installer:** `build_installer.bat` builds the folder version and packs it into
+  `dist\Live-Recording-Editor-<version>-Windows-Setup.exe` with [Inno Setup 6.3+](https://jrsoftware.org/isdl.php)
+  (free; the script is `installer\windows.iss`).
 - **Mac (.app + .dmg):** on the Mac, double-click `build_mac_app.command` (or run
   `bash build_mac_app.command` in Terminal). Requires Python 3.10 or newer (python.org or
   `brew install python@3.12`). It creates `dist/Live Recording Editor.app` and a `.dmg` to distribute,
-  for the architecture of the Mac you build on (Apple Silicon or Intel). The app asks for microphone
+  for the architecture of the Mac you build on (Apple Silicon or Intel), plus a `.pkg` installer. The app asks for microphone
   permission on the first recording and opens `.lrep` projects with a double-click in the Finder.
   Since it is not signed by Apple, on another Mac the first launch needs right-click > Open.
 
@@ -371,9 +385,10 @@ build_mac_app.command Mac .app + .dmg
 1. Update `__version__` in `lre/__init__.py` (the workflow stops with an error if it does not match the tag) and add a `## <version>` section to `CHANGELOG.md` and
    `CHANGELOG.it.md`: it becomes the text of the GitHub Release (English, with the Italian version
    in a collapsible block), followed by the install notes and the license note.
-2. `git commit -am "Version 1.8.1"`, then `git tag v1.8.1 && git push origin main v1.8.1`
-3. GitHub Actions builds `Live-Recording-Editor-<version>-Windows.exe` and the Mac `.dmg` files
-   (Apple Silicon and Intel) and attaches them to the Release. You can also start it by hand from
+2. `git commit -am "Version 1.9.0"`, then `git tag v1.9.0 && git push origin main v1.9.0`
+3. GitHub Actions builds the Windows installer (`…-Windows-Setup.exe`) and portable exe
+   (`…-Windows-Portable.exe`) and the Mac `.pkg` and `.dmg` files (Apple Silicon and Intel) and
+   attaches them to the Release. Apps already installed find the new version by themselves. You can also start it by hand from
    **Actions > Build and release > Run workflow** (nothing is published: the files stay in the
    run's Artifacts).
 

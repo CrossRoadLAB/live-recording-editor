@@ -1,5 +1,6 @@
-# Builds the Windows exe and the Mac .dmg files (Apple Silicon and Intel) with the same scripts
-# anyone can run locally (build_exe.bat, build_mac_app.command).
+# Builds the Windows installer and portable exe, and the Mac .pkg installers and .dmg files (Apple Silicon
+# and Intel), with the same scripts anyone can run locally (build_installer.bat, build_exe.bat,
+# build_mac_app.command).
 #
 # - Publish a version: update __version__ in lre/__init__.py, then
 #       git tag v1.8.3 && git push origin v1.8.3
@@ -45,15 +46,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build exe
+      - name: Inno Setup
+        shell: cmd
+        run: choco install innosetup -y --no-progress
+      - name: Build portable exe
         shell: cmd
         run: build_exe.bat
-      - name: File name
+      - name: Build installer
+        shell: cmd
+        run: build_installer.bat
+      - name: File names
         shell: bash
         run: |
           V=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' lre/__init__.py)
           mkdir -p out
-          cp "dist/Live Recording Editor.exe" "out/Live-Recording-Editor-$V-Windows.exe"
+          cp "dist/Live Recording Editor.exe" "out/Live-Recording-Editor-$V-Windows-Portable.exe"
+          cp "dist/Live-Recording-Editor-$V-Windows-Setup.exe" out/
       - uses: actions/upload-artifact@v4
         with:
           name: windows
@@ -74,12 +82,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build app and dmg
+      - name: Build app, pkg and dmg
         run: bash build_mac_app.command
-      - name: File name
+      - name: File names
         run: |
           V=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' lre/__init__.py)
           mkdir -p out
+          cp dist/*.pkg "out/Live-Recording-Editor-$V-Mac-${{ matrix.arch }}.pkg"
           cp dist/*.dmg "out/Live-Recording-Editor-$V-Mac-${{ matrix.arch }}.dmg"
       - uses: actions/upload-artifact@v4
         with:
@@ -112,8 +121,9 @@ jobs:
             echo
             echo "---"
             echo
-            echo "**Windows**: download the \`.exe\` and run it (Windows may show \"Windows protected your PC\": More info > Run anyway)."
-            echo "**Mac**: download the \`.dmg\` for your Mac (Apple Silicon = M1/M2/M3/M4, Intel = Macs up to 2020), drag the app to Applications and on first launch right-click > Open."
+            echo "**Windows**: download \`…-Windows-Setup.exe\` and run it: it installs the app (Start menu, desktop, .lrep files) or updates the installed one. \`…-Windows-Portable.exe\` runs without installing. Windows may show \"Windows protected your PC\": More info > Run anyway."
+            echo "**Mac**: download the \`.pkg\` for your Mac (Apple Silicon = M1/M2/M3/M4, Intel = Macs up to 2020) and open it: it installs or updates the app in Applications (if macOS blocks it: System Settings > Privacy & Security > Open Anyway). The \`.dmg\` is the same app to drag to Applications."
+            echo "From version 1.9.0 the app checks for updates by itself and installs them (CHECK FOR UPDATES in Preferences)."
             echo "To record from a USB mixer on Windows, install the manufacturer's ASIO driver."
             echo
             echo "**License**: the source code is MIT. The Windows \`.exe\` includes the Steinberg ASIO SDK, used under the GNU GPL v3, so the Windows executable as a whole is distributed under GPLv3 (see \`LICENSE\` and \`LICENSE-GPL-3.0.txt\`). The Mac builds are MIT."

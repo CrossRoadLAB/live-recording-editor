@@ -2,7 +2,7 @@
 
 *[English version](README.md)*
 
-Versione 1.8.3 · software open source (licenza MIT) · © 2026 CrossRoad LAB
+Versione 1.9.0 · software open source (licenza MIT) · © 2026 CrossRoad LAB
 
 Editor per il mix delle registrazioni multitraccia dei concerti. Il template predefinito è la
 "Scheda tecnica di mixaggio" (panning, volumi, EQ e compressori per batteria, basso, chitarre,
@@ -12,6 +12,23 @@ tastiera e voci).
 
 ## Avvio
 
+**Installare** (dalla pagina [Releases](../../releases))
+- **Windows:** `Live-Recording-Editor-<versione>-Windows-Setup.exe` installa l'app in Programmi, con la
+  voce nel menu Start, l'icona sul desktop (facoltativa), i progetti `.lrep` che si aprono con doppio
+  clic e il disinstallatore. `…-Windows-Portable.exe` è la stessa app in un unico file, senza installare.
+- **Mac:** `…-Mac-AppleSilicon.pkg` (M1/M2/M3/M4) o `…-Mac-Intel.pkg` installa l'app in Applicazioni. Il
+  `.dmg` contiene la stessa app da trascinare a mano in Applicazioni. L'app non è firmata da Apple: se
+  macOS la blocca, Impostazioni di Sistema > Privacy e sicurezza > Apri comunque.
+
+**Aggiornamenti:** qualche secondo dopo l'avvio l'app chiede a GitHub se c'è una versione più nuova
+(una sola richiesta all'API pubblica di GitHub, non viene inviato niente; si disattiva nelle
+Preferenze, e CERCA AGGIORNAMENTI, nelle Preferenze e nel menu FILE, controlla subito). Se c'è, mostra le novità e con AGGIORNA
+ORA la scarica: l'installer di Windows e il `.pkg` per Mac chiudono l'app, la aggiornano al suo posto e
+lasciano impostazioni e registrazioni come sono. La versione portatile scarica il nuovo `.exe` nella
+cartella Download.
+
+**Dal codice sorgente**
+
 **Windows:** doppio clic su `run.bat`. La prima volta crea l'ambiente `.venv` e installa le
 dipendenze (serve Python 3.10 o superiore, da python.org).
 
@@ -20,10 +37,14 @@ dipendenze (serve Python 3.10 o superiore, da python.org).
 **Eseguibile Windows (.exe):** `build_exe.bat` crea un unico file
 `dist\Live Recording Editor.exe`. `build_exe_folder.bat` crea invece la versione a cartella, che si avvia più in fretta.
 
+**Installer per Windows:** `build_installer.bat` costruisce la versione a cartella e la impacchetta in
+`dist\Live-Recording-Editor-<versione>-Windows-Setup.exe` con [Inno Setup 6.3+](https://jrsoftware.org/isdl.php)
+(gratuito; lo script è `installer\windows.iss`).
+
 **App per Mac (.app + .dmg):** sul Mac, doppio clic su `build_mac_app.command` (oppure da Terminale
 `bash build_mac_app.command`). Serve Python 3.10 o superiore (python.org o `brew install python@3.12`).
-Crea `dist/Live Recording Editor.app` e un `.dmg` da distribuire, per l'architettura del Mac usato
-(Apple Silicon o Intel). L'app chiede il permesso del microfono alla prima registrazione e apre i
+Crea `dist/Live Recording Editor.app`, un `.dmg` da distribuire e un installer `.pkg`, per l'architettura
+del Mac usato (Apple Silicon o Intel). L'app chiede il permesso del microfono alla prima registrazione e apre i
 progetti `.lrep` con doppio clic nel Finder. Non essendo firmata da Apple, su un altro Mac al primo
 avvio serve tasto destro > Apri. Su Mac i mixer USB (X32, Qu/SQ/CQ, Signature, Ui24R...) di solito
 non richiedono driver: compaiono come dispositivi Core Audio.
@@ -370,9 +391,10 @@ assets/              icona
 1. Aggiorna `__version__` in `lre/__init__.py` (se non corrisponde al tag il workflow si ferma con un errore) e aggiungi una sezione `## <versione>` in `CHANGELOG.md` e
    `CHANGELOG.it.md`: diventa il testo della Release su GitHub (in inglese, con la versione italiana in
    un riquadro apribile), seguito dalle istruzioni di installazione e dalla nota sulla licenza.
-2. `git commit -am "Versione 1.8.1"` e poi `git tag v1.8.1 && git push origin main v1.8.1`
-3. GitHub Actions costruisce da solo `Live-Recording-Editor-<versione>-Windows.exe` e i `.dmg` per Mac
-   Apple Silicon e Intel, e li allega alla Release. Si può anche lanciare a mano dalla scheda
+2. `git commit -am "Versione 1.9.0"` e poi `git tag v1.9.0 && git push origin main v1.9.0`
+3. GitHub Actions costruisce da solo l'installer per Windows (`…-Windows-Setup.exe`), l'exe portatile
+   (`…-Windows-Portable.exe`) e i `.pkg` e `.dmg` per Mac Apple Silicon e Intel, e li allega alla Release.
+   Le app già installate trovano da sole la nuova versione. Si può anche lanciare a mano dalla scheda
    **Actions > Build and release > Run workflow** (senza pubblicare: i file restano tra gli Artifacts).
 
 Se fai il primo commit da Windows, rendi eseguibile lo script per Mac:

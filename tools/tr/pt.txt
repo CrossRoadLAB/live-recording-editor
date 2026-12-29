@@ -469,3 +469,25 @@
 466|Pasta com os WAV a reparar
 467|{n} ficheiros reparados: agora abrem também noutros programas de áudio.
 468|Nenhum ficheiro a reparar nesta pasta.
+469|Atualização disponível
+470|O Live Recording Editor {new} está disponível (está a usar a {cur}).
+471|Sem notas para esta versão.
+472|A app fecha, atualiza-se e volta a abrir sozinha. Definições e gravações ficam como estão.
+473|Esta é a versão portátil: a nova é descarregada para a pasta Transferências; depois feche esta e abra aquela. Com o instalador as atualizações são automáticas.
+474|É descarregado o instalador para o seu Mac: abre-se o Instalador, a app fecha e é atualizada em Aplicações. Definições e gravações ficam como estão.
+475|Está a usar a app a partir do código-fonte: abre-se a página da versão no GitHub.
+476|IGNORAR ESTA VERSÃO
+477|MAIS TARDE
+478|ATUALIZAR AGORA
+479|Atualizações
+480|Não foi possível verificar as atualizações: {err}
+481|Está a usar a versão mais recente ({v}).
+482|Gravação em curso: poderá atualizar depois do STOP.
+483|A descarregar {name}…
+484|Atualização
+485|Falha na transferência: {err}
+486|A nova versão está em {folder}. Feche esta e abra aquela.
+487|ATUALIZAÇÕES
+488|Verificar atualizações ao iniciar
+489|VERIFICAR AGORA
+490|VERIFICAR ATUALIZAÇÕES

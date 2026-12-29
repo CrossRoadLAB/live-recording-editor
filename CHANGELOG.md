@@ -2,6 +2,22 @@
 
 *[Versione italiana](CHANGELOG.it.md)*
 
+## 1.9.0
+
+### New
+- **Windows installer** (`…-Windows-Setup.exe`): installs the app in Program Files with Start menu
+  entry, optional desktop icon, `.lrep` files opening with a double-click and an uninstaller. Running
+  the setup of a newer version updates the installed app in place, keeping settings and recordings.
+  The single-file version is still there as `…-Windows-Portable.exe`.
+- **Mac installer** (`…-Mac-AppleSilicon.pkg` / `…-Mac-Intel.pkg`): installs or updates the app in
+  Applications. The `.dmg` is still available.
+- **Automatic updates**: a few seconds after starting, the app checks GitHub for a newer version and
+  shows what is new. UPDATE NOW downloads it and, with the installer (Windows) or the `.pkg` (Mac),
+  closes the app, updates it and reopens it. SKIP THIS VERSION and LATER are there too, the check can
+  be turned off in Preferences, and CHECK FOR UPDATES (in Preferences and in the FILE menu) checks right away. It never interrupts a
+  recording.
+- GitHub Actions builds installer, portable exe, `.pkg` and `.dmg` for every release.
+
 ## 1.8.3
 
 ### Fixed

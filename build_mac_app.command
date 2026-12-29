@@ -105,10 +105,38 @@ cp -R "dist/$APP.app" build/dmg/
 ln -s /Applications build/dmg/Applications
 hdiutil create -volname "$APP" -srcfolder build/dmg -ov -format UDZO "$DMG" >/dev/null
 
+# --- 8. .pkg installer: installs (or updates) the app in /Applications ----------------------
+# Installing a newer .pkg over an older one replaces the app; settings (~/Library/Preferences)
+# and recordings are not touched.
+PKG="dist/$APP $VERSION ($(uname -m)).pkg"
+rm -rf build/pkgroot "$PKG" && mkdir -p build/pkgroot
+cp -R "dist/$APP.app" build/pkgroot/
+pkgbuild --analyze --root build/pkgroot build/component.plist >/dev/null
+# always to /Applications, even if a copy of the app is somewhere else
+/usr/libexec/PlistBuddy -c "Set :0:BundleIsRelocatable false" build/component.plist
+pkgbuild --root build/pkgroot --component-plist build/component.plist \
+  --install-location /Applications --identifier "$BUNDLE_ID" --version "$VERSION" \
+  build/component.pkg >/dev/null
+cat > build/distribution.xml <<XML
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+  <title>$APP $VERSION</title>
+  <license file="LICENSE.txt"/>
+  <options customize="never" require-scripts="false" hostArchitectures="$(uname -m)"/>
+  <domains enable_localSystem="true"/>
+  <choices-outline><line choice="app"/></choices-outline>
+  <choice id="app" title="$APP"><pkg-ref id="$BUNDLE_ID"/></choice>
+  <pkg-ref id="$BUNDLE_ID" version="$VERSION" onConclusion="none">component.pkg</pkg-ref>
+</installer-gui-script>
+XML
+mkdir -p build/pkgres && cp LICENSE build/pkgres/LICENSE.txt
+productbuild --distribution build/distribution.xml --package-path build --resources build/pkgres "$PKG" >/dev/null
+
 echo
 echo "Done:"
 echo "  app:  dist/$APP.app   (drag it to Applications)"
 echo "  dmg:  $DMG"
+echo "  pkg:  $PKG   (installer: installs or updates the app in Applications)"
 echo
 echo "First launch on another Mac: right-click the app > Open (the app is not signed by Apple)."
 if [ -z "$CI" ]; then read -n 1 -s -r -p "Press any key to close..."; echo; fi
