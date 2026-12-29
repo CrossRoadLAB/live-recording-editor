@@ -463,5 +463,9 @@
  "Non sono ingressi ma mix del mixer, già processati e in ritardo di qualche millisecondo rispetto ai microfoni: messi nel mix insieme alle altre tracce suonano sfasati. Gli ingressi del mixer sono IN 01 - IN 22 (canali USB 11-32).",
  "SOLO GLI INGRESSI",
  "REGISTRA TUTTO",
- "Canale USB {n}: è un mix del mixer ({label}), già processato e in ritardo di qualche millisecondo rispetto agli ingressi. Non registrarlo insieme ai microfoni."
+ "Canale USB {n}: è un mix del mixer ({label}), già processato e in ritardo di qualche millisecondo rispetto agli ingressi. Non registrarlo insieme ai microfoni.",
+ "RIPARA WAV REGISTRATI",
+ "Cartella con i WAV da riparare",
+ "{n} file riparati: ora si aprono anche negli altri programmi audio.",
+ "Nessun file da riparare in questa cartella."
 ]

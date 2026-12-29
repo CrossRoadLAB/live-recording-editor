@@ -24,6 +24,8 @@ from dataclasses import dataclass, field
 import numpy as np
 import soundfile as sf
 
+from . import wavfix
+
 try:
     import sounddevice as sd
     SD_ERROR = None
@@ -641,6 +643,12 @@ class Recorder:
                 f.close()
             except Exception:
                 pass
+            # intestazione WAV classica: senza, molti programmi audio non aprono il file
+            try:
+                if f.name.lower().endswith(".wav"):
+                    wavfix.fix_wav_header(f.name)
+            except Exception as e:
+                self._log(f"intestazione WAV non corretta per {os.path.basename(f.name)}: {e}")
         self._files = []
         take = self.take
         if take is not None:
@@ -700,8 +708,9 @@ def process_memory_mb() -> float:
 
 
 def open_for_writing(path: str, sr: int, channels: int, subtype: str, fmt: str) -> sf.SoundFile:
-    """WAV: scritto come RF64 con "downgrade" automatico. Finche' resta sotto i 4 GB e' un WAV normale;
-    se una registrazione lunga li supera diventa RF64 invece di rompersi (il WAV classico si ferma a 4 GB)."""
+    """WAV: scritto come RF64 con "downgrade" automatico, cosi' una registrazione oltre i 4 GB diventa RF64
+    invece di rompersi (il WAV classico si ferma a 4 GB). Allo STOP wavfix riscrive l'intestazione in
+    forma classica, che tutti i programmi audio aprono."""
     if fmt == "WAV":
         try:
             f = sf.SoundFile(path, "w", sr, channels, subtype=subtype, format="RF64")

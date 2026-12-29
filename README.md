@@ -2,7 +2,7 @@
 
 *[Versione italiana](README.it.md)*
 
-Version 1.8.2 · open source software (MIT license) · © 2026 CrossRoad LAB
+Version 1.8.3 · open source software (MIT license) · © 2026 CrossRoad LAB
 
 Record, edit, mix and master multitrack live concert recordings. Record straight from a digital
 mixer or audio interface, cut and align the tracks, mix them with a template built for live bands
@@ -137,7 +137,8 @@ Record the concert straight from the digital mixer or audio interface, one track
 - **Safety**: disk writing runs in a separate thread with a large buffer, and the files are saved
   every few seconds: after a power cut you lose at most a few seconds. Audio dropouts are counted.
   If the disk cannot keep up for 2 minutes or a write fails, the recording stops cleanly and the files
-  stay valid. WAV files over 4 GB automatically become RF64. `registrazione.log` in the session folder
+  stay valid. Recorded WAV files get a classic header that every audio program opens; files over 4 GB
+  automatically become RF64. FILE > REPAIR RECORDED WAVS fixes recordings made with earlier versions. `registrazione.log` in the session folder
   records start, stop, errors and one status line per minute. If the interface ever stops responding for
   20 seconds, `blocchi.log` in the recordings folder records where the program was stuck.
   Recording keeps going if you switch to MIXER/EDITOR; the space bar does nothing on the REC screen.

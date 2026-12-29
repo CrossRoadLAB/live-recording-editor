@@ -465,3 +465,7 @@
 462|ENTRÉES SEULEMENT
 463|TOUT ENREGISTRER
 464|Canal USB {n} : c'est un mixage de la console ({label}), déjà traité et en retard de quelques millisecondes sur les entrées. Ne l'enregistrez pas avec les micros.
+465|RÉPARER LES WAV ENREGISTRÉS
+466|Dossier contenant les WAV à réparer
+467|{n} fichiers réparés : ils s'ouvrent maintenant aussi dans les autres logiciels audio.
+468|Aucun fichier à réparer dans ce dossier.

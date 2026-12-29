@@ -465,3 +465,7 @@
 462|SÓ AS ENTRADAS
 463|GRAVAR TUDO
 464|Canal USB {n}: é uma mistura da mesa ({label}), já processada e com alguns milissegundos de atraso em relação às entradas. Não a grave junto com os microfones.
+465|REPARAR WAV GRAVADOS
+466|Pasta com os WAV a reparar
+467|{n} ficheiros reparados: agora abrem também noutros programas de áudio.
+468|Nenhum ficheiro a reparar nesta pasta.

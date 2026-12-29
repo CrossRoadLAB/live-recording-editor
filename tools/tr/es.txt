@@ -465,3 +465,7 @@
 462|SOLO LAS ENTRADAS
 463|GRABAR TODO
 464|Canal USB {n}: es una mezcla del mezclador ({label}), ya procesada y con unos milisegundos de retraso respecto a las entradas. No la grabes junto con los micrófonos.
+465|REPARAR WAV GRABADOS
+466|Carpeta con los WAV que reparar
+467|{n} archivos reparados: ahora se abren también en otros programas de audio.
+468|No hay archivos que reparar en esta carpeta.

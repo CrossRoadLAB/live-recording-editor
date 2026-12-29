@@ -539,6 +539,8 @@ class MainWindow(QMainWindow):
         self.a_save_as = self.file_menu.addAction(_("SALVA CON NOME"), lambda: self.save_project(ask=True),
                                                   QKeySequence("Ctrl+Shift+S"))
         self.file_menu.addSeparator()
+        self.file_menu.addAction(_("RIPARA WAV REGISTRATI"), lambda: self.repair_wavs())
+        self.file_menu.addSeparator()
         self.file_menu.addAction(_("PREFERENZE"), lambda: self.open_preferences(), QKeySequence("Ctrl+,"))
         self.file_menu.addSeparator()
         self.file_menu.addAction(_("ESCI"), lambda: self.close(), QKeySequence("Ctrl+Q"))
@@ -909,6 +911,28 @@ class MainWindow(QMainWindow):
             self.status(_('{label}.  Durata progetto {v2}').format(label=label, v2=fmt_time(self.engine.length / self.engine.sr)))
         if self.master_win.src:
             self.master_win.status(_("Il montaggio e' cambiato: premi AGGIORNA MIX per riportarlo nel mastering."))
+
+    def repair_wavs(self, folder: str | None = None):
+        """Riscrive in forma classica l'intestazione dei WAV di una cartella (registrazioni delle versioni
+        precedenti o interrotte da un crash), cosi' si aprono anche negli altri programmi audio."""
+        from .. import wavfix
+        if folder is None:
+            from .. import recorder as R
+            start = str(QSettings("LiveRecordingEditor", "LiveRecordingEditor").value("rec/folder", "")
+                        or R.default_folder())
+            folder = QFileDialog.getExistingDirectory(self, _("Cartella con i WAV da riparare"), start)
+            if not folder:
+                return
+        try:
+            fixed = wavfix.fix_folder(folder)
+        except OSError as e:
+            QMessageBox.warning(self, _("RIPARA WAV REGISTRATI"), str(e))
+            return
+        if fixed:
+            msg = _("{n} file riparati: ora si aprono anche negli altri programmi audio.").format(n=len(fixed))
+        else:
+            msg = _("Nessun file da riparare in questa cartella.")
+        QMessageBox.information(self, _("RIPARA WAV REGISTRATI"), msg)
 
     def declip_tracks(self, tracks: list[Track], after=None):
         """ELIMINA CLIP sulle tracce indicate: trova i picchi tagliati e li ricostruisce in un nuovo file

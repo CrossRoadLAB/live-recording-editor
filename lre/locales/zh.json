@@ -463,5 +463,9 @@
  "Non sono ingressi ma mix del mixer, già processati e in ritardo di qualche millisecondo rispetto ai microfoni: messi nel mix insieme alle altre tracce suonano sfasati. Gli ingressi del mixer sono IN 01 - IN 22 (canali USB 11-32).": "这些不是输入，而是调音台的混音，已经过处理，比麦克风晚几毫秒：与其他音轨混在一起会产生相位问题。调音台的输入是 IN 01 - IN 22（USB 通道 11-32）。",
  "SOLO GLI INGRESSI": "仅输入",
  "REGISTRA TUTTO": "全部录制",
- "Canale USB {n}: è un mix del mixer ({label}), già processato e in ritardo di qualche millisecondo rispetto agli ingressi. Non registrarlo insieme ai microfoni.": "USB 通道 {n}：这是调音台的混音（{label}），已经过处理，比输入晚几毫秒。不要与麦克风一起录制。"
+ "Canale USB {n}: è un mix del mixer ({label}), già processato e in ritardo di qualche millisecondo rispetto agli ingressi. Non registrarlo insieme ai microfoni.": "USB 通道 {n}：这是调音台的混音（{label}），已经过处理，比输入晚几毫秒。不要与麦克风一起录制。",
+ "RIPARA WAV REGISTRATI": "修复录制的 WAV",
+ "Cartella con i WAV da riparare": "包含要修复的 WAV 的文件夹",
+ "{n} file riparati: ora si aprono anche negli altri programmi audio.": "已修复 {n} 个文件：现在也可以在其他音频软件中打开。",
+ "Nessun file da riparare in questa cartella.": "此文件夹中没有需要修复的文件。"
 }

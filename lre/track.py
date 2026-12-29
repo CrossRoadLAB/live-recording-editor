@@ -108,6 +108,15 @@ class Track:
     def load(cls, path: str, project_sr: int | None, params: TrackParams | None = None,
              progress=None, analyze: bool = False, cancel=None, on_progress=None, edl=None,
              cuts=None) -> "Track":
+        if path.lower().endswith(".wav"):
+            # registrazioni delle versioni precedenti (o interrotte da un crash): intestazione classica,
+            # cosi' il file si apre anche negli altri programmi. Tocca solo i primi byte del file.
+            try:
+                from . import wavfix
+                if wavfix.needs_fix(path):
+                    wavfix.fix_wav_header(path)
+            except OSError:
+                pass
         info = sf.info(path)
         source = path
         if project_sr and info.samplerate != project_sr:

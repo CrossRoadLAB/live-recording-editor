@@ -2,7 +2,7 @@
 
 *[English version](README.md)*
 
-Versione 1.8.2 · software open source (licenza MIT) · © 2026 CrossRoad LAB
+Versione 1.8.3 · software open source (licenza MIT) · © 2026 CrossRoad LAB
 
 Editor per il mix delle registrazioni multitraccia dei concerti. Il template predefinito è la
 "Scheda tecnica di mixaggio" (panning, volumi, EQ e compressori per batteria, basso, chitarre,
@@ -129,7 +129,8 @@ Registra il concerto direttamente dal mixer digitale o dalla scheda audio, una t
   periodicamente: in caso di blackout si perde al massimo qualche secondo. Le interruzioni dell'audio vengono contate.
   Se il disco non sta al passo per 2 minuti o una scrittura fallisce, la registrazione si ferma in modo
   pulito e i file restano validi. I file WAV oltre i 4 GB diventano automaticamente RF64.
-  `registrazione.log` nella cartella della sessione annota avvio, stop, errori e una riga di stato al minuto. Se l'interfaccia smette di rispondere per
+  I WAV registrati hanno un'intestazione classica che tutti i programmi audio aprono; FILE > RIPARA WAV
+  REGISTRATI corregge le registrazioni fatte con le versioni precedenti. `registrazione.log` nella cartella della sessione annota avvio, stop, errori e una riga di stato al minuto. Se l'interfaccia smette di rispondere per
   20 secondi, `blocchi.log` nella cartella delle registrazioni annota dove si era fermato il programma.
   La registrazione continua anche se passi a MIXER/EDITOR; la barra spaziatrice non ha effetto nella schermata REC.
 - **Registro dispositivi automatico**: a ogni rilevamento l'app aggiorna `dispositivi.txt` (e `dispositivi.json`)

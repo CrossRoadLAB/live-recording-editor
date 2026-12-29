@@ -463,5 +463,9 @@
  "Non sono ingressi ma mix del mixer, già processati e in ritardo di qualche millisecondo rispetto ai microfoni: messi nel mix insieme alle altre tracce suonano sfasati. Gli ingressi del mixer sono IN 01 - IN 22 (canali USB 11-32).": "Ce ne sont pas des entrées mais des mixages de la console, déjà traités et en retard de quelques millisecondes sur les micros : mélangés aux autres pistes, ils sonnent déphasés. Les entrées de la console sont IN 01 - IN 22 (canaux USB 11-32).",
  "SOLO GLI INGRESSI": "ENTRÉES SEULEMENT",
  "REGISTRA TUTTO": "TOUT ENREGISTRER",
- "Canale USB {n}: è un mix del mixer ({label}), già processato e in ritardo di qualche millisecondo rispetto agli ingressi. Non registrarlo insieme ai microfoni.": "Canal USB {n} : c'est un mixage de la console ({label}), déjà traité et en retard de quelques millisecondes sur les entrées. Ne l'enregistrez pas avec les micros."
+ "Canale USB {n}: è un mix del mixer ({label}), già processato e in ritardo di qualche millisecondo rispetto agli ingressi. Non registrarlo insieme ai microfoni.": "Canal USB {n} : c'est un mixage de la console ({label}), déjà traité et en retard de quelques millisecondes sur les entrées. Ne l'enregistrez pas avec les micros.",
+ "RIPARA WAV REGISTRATI": "RÉPARER LES WAV ENREGISTRÉS",
+ "Cartella con i WAV da riparare": "Dossier contenant les WAV à réparer",
+ "{n} file riparati: ora si aprono anche negli altri programmi audio.": "{n} fichiers réparés : ils s'ouvrent maintenant aussi dans les autres logiciels audio.",
+ "Nessun file da riparare in questa cartella.": "Aucun fichier à réparer dans ce dossier."
 }

@@ -463,5 +463,9 @@
  "Non sono ingressi ma mix del mixer, già processati e in ritardo di qualche millisecondo rispetto ai microfoni: messi nel mix insieme alle altre tracce suonano sfasati. Gli ingressi del mixer sono IN 01 - IN 22 (canali USB 11-32).": "これらは入力ではなくミキサーのミックスで、処理済みのためマイクより数ミリ秒遅れています。他のトラックと混ぜると位相がずれて聞こえます。ミキサーの入力は IN 01 - IN 22（USB チャンネル 11-32）です。",
  "SOLO GLI INGRESSI": "入力のみ",
  "REGISTRA TUTTO": "すべて録音",
- "Canale USB {n}: è un mix del mixer ({label}), già processato e in ritardo di qualche millisecondo rispetto agli ingressi. Non registrarlo insieme ai microfoni.": "USB チャンネル {n}：ミキサーのミックス（{label}）で、処理済みのため入力より数ミリ秒遅れています。マイクと一緒に録音しないでください。"
+ "Canale USB {n}: è un mix del mixer ({label}), già processato e in ritardo di qualche millisecondo rispetto agli ingressi. Non registrarlo insieme ai microfoni.": "USB チャンネル {n}：ミキサーのミックス（{label}）で、処理済みのため入力より数ミリ秒遅れています。マイクと一緒に録音しないでください。",
+ "RIPARA WAV REGISTRATI": "録音した WAV を修復",
+ "Cartella con i WAV da riparare": "修復する WAV のあるフォルダー",
+ "{n} file riparati: ora si aprono anche negli altri programmi audio.": "{n} 個のファイルを修復しました。他のオーディオソフトでも開けます。",
+ "Nessun file da riparare in questa cartella.": "このフォルダーに修復するファイルはありません。"
 }

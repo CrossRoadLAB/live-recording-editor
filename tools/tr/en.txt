@@ -465,3 +465,7 @@
 462|INPUTS ONLY
 463|RECORD ALL
 464|USB channel {n}: this is a mix from the mixer ({label}), already processed and a few milliseconds late compared with the inputs. Do not record it together with the microphones.
+465|REPAIR RECORDED WAVS
+466|Folder with the WAV files to repair
+467|{n} files repaired: they now open in other audio programs too.
+468|No files to repair in this folder.

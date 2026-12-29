@@ -463,5 +463,9 @@
  "Non sono ingressi ma mix del mixer, già processati e in ritardo di qualche millisecondo rispetto ai microfoni: messi nel mix insieme alle altre tracce suonano sfasati. Gli ingressi del mixer sono IN 01 - IN 22 (canali USB 11-32).": "Это не входы, а миксы с пульта, уже обработанные и отстающие от микрофонов на несколько миллисекунд: вместе с другими дорожками они звучат в противофазе. Входы пульта — IN 01 - IN 22 (каналы USB 11-32).",
  "SOLO GLI INGRESSI": "ТОЛЬКО ВХОДЫ",
  "REGISTRA TUTTO": "ЗАПИСАТЬ ВСЁ",
- "Canale USB {n}: è un mix del mixer ({label}), già processato e in ritardo di qualche millisecondo rispetto agli ingressi. Non registrarlo insieme ai microfoni.": "Канал USB {n}: это микс с пульта ({label}), уже обработанный и отстающий от входов на несколько миллисекунд. Не записывайте его вместе с микрофонами."
+ "Canale USB {n}: è un mix del mixer ({label}), già processato e in ritardo di qualche millisecondo rispetto agli ingressi. Non registrarlo insieme ai microfoni.": "Канал USB {n}: это микс с пульта ({label}), уже обработанный и отстающий от входов на несколько миллисекунд. Не записывайте его вместе с микрофонами.",
+ "RIPARA WAV REGISTRATI": "ИСПРАВИТЬ ЗАПИСАННЫЕ WAV",
+ "Cartella con i WAV da riparare": "Папка с WAV-файлами для исправления",
+ "{n} file riparati: ora si aprono anche negli altri programmi audio.": "Исправлено файлов: {n}. Теперь они открываются и в других аудиопрограммах.",
+ "Nessun file da riparare in questa cartella.": "В этой папке нечего исправлять."
 }

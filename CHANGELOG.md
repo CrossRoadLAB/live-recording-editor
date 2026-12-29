@@ -2,6 +2,23 @@
 
 *[Versione italiana](CHANGELOG.it.md)*
 
+## 1.8.3
+
+### Fixed
+- **Recorded WAV files would not open in other audio programs.** To survive recordings over 4 GB the
+  files are written as RF64 that turns into WAV, and that left an unusual header: a JUNK chunk before
+  "fmt ", the "extensible" format even for mono files, an unneeded "fact" chunk (and a "PAD " chunk
+  after resuming). It is allowed by the standard, but many players and programs refuse it. At STOP the
+  header is now rewritten in the classic form (fmt first, plain PCM or float); only the first ~100
+  bytes change, the audio stays where it is, so it is instant even on files of hours. Files over 4 GB
+  stay RF64.
+- Recordings interrupted by a crash kept a zero length in the header, so they looked empty: the
+  length is now taken from the file itself.
+
+### New
+- **FILE > REPAIR RECORDED WAVS**: fixes the header of every WAV in a folder (recordings made with
+  earlier versions or interrupted). Tracks opened in a project are also fixed automatically.
+
 ## 1.8.2
 
 ### Fixed

@@ -2,6 +2,24 @@
 
 *[English version](CHANGELOG.md)*
 
+## 1.8.3
+
+### Corretto
+- **I WAV registrati non si aprivano negli altri programmi audio.** Per reggere registrazioni oltre i
+  4 GB i file sono scritti come RF64 che diventa WAV, e questo lasciava un'intestazione insolita: un
+  chunk JUNK prima di "fmt ", il formato "extensible" anche per i file mono, un chunk "fact" inutile (e
+  un chunk "PAD " dopo una ripresa). Lo standard lo permette, ma molti lettori e programmi lo
+  rifiutano. Allo STOP l'intestazione ora viene riscritta in forma classica (prima "fmt ", PCM o float
+  semplice): cambiano solo i primi ~100 byte e l'audio resta dov'è, quindi è istantaneo anche su file
+  di ore. I file oltre i 4 GB restano RF64.
+- Le registrazioni interrotte da un crash avevano lunghezza zero nell'intestazione e sembravano vuote:
+  ora la lunghezza viene ricavata dal file stesso.
+
+### Nuovo
+- **FILE > RIPARA WAV REGISTRATI**: corregge l'intestazione di tutti i WAV di una cartella
+  (registrazioni fatte con le versioni precedenti o interrotte). Anche le tracce aperte in un progetto
+  vengono corrette in automatico.
+
 ## 1.8.2
 
 ### Corretto

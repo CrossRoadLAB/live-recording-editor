@@ -465,3 +465,7 @@
 462|NUR EINGÄNGE
 463|ALLES AUFNEHMEN
 464|USB-Kanal {n}: eine Mischung des Mischpults ({label}), bereits bearbeitet und einige Millisekunden später als die Eingänge. Nicht zusammen mit den Mikrofonen aufnehmen.
+465|AUFGENOMMENE WAVS REPARIEREN
+466|Ordner mit den zu reparierenden WAV-Dateien
+467|{n} Dateien repariert: Sie lassen sich jetzt auch in anderen Audioprogrammen öffnen.
+468|Keine Dateien zum Reparieren in diesem Ordner.
